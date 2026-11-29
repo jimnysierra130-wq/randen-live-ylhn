@@ -929,7 +929,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')gcClose();})
 var RP={};
 function rpInit(px){RP[px]=[document.getElementById(px+'GA1').value,document.getElementById(px+'GA2').value];}
 function rpSync(px){var g=function(i){return document.getElementById(px+i);},a1=g('GA1').value,a2=g('GA2').value,b1=g('GB1'),b2=g('GB2'),o=RP[px]||['',''];
-  if((b1.value===''||b1.value===o[1])&&(b2.value===''||b2.value===o[0])){b1.value=a2;b2.value=a1;}
+  /* 往路を入力・変更したら、復路は常に往路の逆に入れ直す（2026-11-29 ユーザー指示）。別の復路にしたい時は、往路の後で復路を直す */
+  b1.value=a2;b2.value=a1;
   RP[px]=[a1,a2];garoon(px);}
 ['g','k'].forEach(function(px){rpInit(px);['GA1','GA2'].forEach(function(f){var el=document.getElementById(px+f);
   el.addEventListener('input',function(){rpSync(px);});el.addEventListener('change',function(){rpSync(px);});});});

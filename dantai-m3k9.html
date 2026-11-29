@@ -349,13 +349,6 @@ body{-webkit-text-size-adjust:100%;}
 </div>
 </div>
 </div>
-<div id="gcalov"></div>
-<div id="gcal" role="dialog" aria-label="乗車年月日を選ぶ">
-  <div id="gcalhd"><button type="button" id="gcPrev" aria-label="前の月">◀</button><div class="ttl" id="gcTtl"></div><button type="button" id="gcNext" aria-label="次の月">▶</button><button type="button" id="gcClose" aria-label="閉じる">✕</button></div>
-  <div id="gcalbody"></div>
-  <div class="glegend"><i></i>＝今日　<s></s>＝選択中　※◀▶で月を送れます（表示中の月から12か月分）</div>
-</div>
-<datalist id="rainList"><option value="雨天決行"><option value="雨天中止"><option value="小雨決行"><option value="前日に連絡あり"><option value="当日朝に連絡あり"></datalist>
 <div class="card notes nx">
 <h3>① 年齢区分（人数の数え方）</h3>
 <table>
@@ -521,6 +514,13 @@ body{-webkit-text-size-adjust:100%;}
 </div>
 </div>
 
+<div id="gcalov"></div>
+<div id="gcal" role="dialog" aria-label="乗車年月日を選ぶ">
+  <div id="gcalhd"><button type="button" id="gcPrev" aria-label="前の月">◀</button><div class="ttl" id="gcTtl"></div><button type="button" id="gcNext" aria-label="次の月">▶</button><button type="button" id="gcClose" aria-label="閉じる">✕</button></div>
+  <div id="gcalbody"></div>
+  <div class="glegend"><i></i>＝今日　<s></s>＝選択中　※◀▶で月を送れます（表示中の月から12か月分）</div>
+</div>
+<datalist id="rainList"><option value="雨天決行"><option value="雨天中止"><option value="小雨決行"><option value="前日に連絡あり"><option value="当日朝に連絡あり"></datalist>
 <script>
 'use strict';
 var KOPX_GD='<div class="opx"><div class="ot">ガイド電車（6,000円）でできること</div><ul><li>電車ガイドが乗車し、嵐山本線の沿線の見どころを紹介しながら約24分間ご案内</li><li>マイク・アンプ込み（音響の追加は不要）</li><li>飲みもの・食べものの持ち込み自由</li><li>最大着席35席／最大乗車90名（1両）</li></ul></div>';
@@ -830,7 +830,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   clr.addEventListener('click',function(){
     if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');},3000);return;}
     clearTimeout(armed);armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');
-    FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=el.getAttribute('value')||''; /* hidden入力はdefaultValueが現在値になるため属性で戻す */if(el.tagName==='SELECT')el.selectedIndex=0;});
+    FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=(el.type==='hidden')?'':(el.getAttribute('value')||''); /* hidden入力（乗車年月日）は値＝属性になるため空に戻す */if(el.tagName==='SELECT')el.selectedIndex=0;});
     document.querySelectorAll('#'+px+'GChips .gch').forEach(function(e){e.classList.remove('on');});
     /* 計算の入力欄も初期状態へ（2026-11-29 ユーザー指示） */
     var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};

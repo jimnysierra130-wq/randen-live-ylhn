@@ -237,6 +237,9 @@ body{-webkit-text-size-adjust:100%;}
 .grrt input[type=time]{flex:0 1 92px;}
 .grclr{margin:4px 0 0 8px;font:inherit;font-size:11.5px;font-weight:700;color:#90a4ae;background:#fff;border:1px solid #cfd8dc;border-radius:6px;padding:3px 9px;cursor:pointer;}
 .grclr.arm{color:#fff;background:#c62828;border-color:#c62828;}
+.grbr{display:none;}
+.grrt input[type=time]{flex:0 1 110px;}
+@media(max-width:520px){.grbr{display:block;flex-basis:100%;height:0;}.grrt input[type=time]{flex:1 1 40%;}}
 </style>
 </head>
 <body>
@@ -305,8 +308,8 @@ body{-webkit-text-size-adjust:100%;}
     <label class="w2">団体名<input id="gGNm" placeholder="〇〇小学校 6年生"></label>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
     <label>代表者 ☎<input id="gGTel" inputmode="tel" placeholder="075-000-0000"></label>
-    <div class="w2 grrt"><span class="grl">往路</span><input id="gGA1" value="" placeholder="乗車駅"><span>〜</span><input id="gGA2" value="" placeholder="降車駅"><input type="time" id="gGA3"><span>〜</span><input type="time" id="gGA4"></div>
-    <div class="w2 grrt"><span class="grl">復路</span><input id="gGB1" value="" placeholder="乗車駅"><span>〜</span><input id="gGB2" value="" placeholder="降車駅"><input type="time" id="gGB3"><span>〜</span><input type="time" id="gGB4"></div>
+    <div class="w2 grrt"><span class="grl">往路</span><input id="gGA1" value="" placeholder="乗車駅"><span>〜</span><input id="gGA2" value="" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="gGA3"><span>〜</span><input type="time" id="gGA4"></div>
+    <div class="w2 grrt"><span class="grl">復路</span><input id="gGB1" value="" placeholder="乗車駅"><span>〜</span><input id="gGB2" value="" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="gGB3"><span>〜</span><input type="time" id="gGB4"></div>
     <label>雨天の場合<input id="gGRain" list="rainList" placeholder="雨天決行"></label>
     <label>受付者<input id="gGUk" placeholder="横田"></label>
     <label class="w2">お支払方法等（いつ・どこで）<select id="gGPay"><option>当日、乗車前に四条大宮駅にて精算</option><option>当日、乗車前に帷子ノ辻駅にて精算</option><option>当日、乗車前に嵐山駅にて精算</option><option>後日請求書</option><option>その他（備考に記入）</option></select></label>
@@ -413,8 +416,8 @@ body{-webkit-text-size-adjust:100%;}
     <label class="w2">団体名<input id="kGNm" placeholder="〇〇小学校 6年生"></label>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 ☎<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
-    <div class="w2 grrt"><span class="grl">往路</span><input id="kGA1" value="四条大宮" placeholder="乗車駅"><span>〜</span><input id="kGA2" value="嵐山" placeholder="降車駅"><input type="time" id="kGA3"><span>〜</span><input type="time" id="kGA4"></div>
-    <div class="w2 grrt"><span class="grl">復路</span><input id="kGB1" value="嵐山" placeholder="乗車駅"><span>〜</span><input id="kGB2" value="四条大宮" placeholder="降車駅"><input type="time" id="kGB3"><span>〜</span><input type="time" id="kGB4"></div>
+    <div class="w2 grrt"><span class="grl">往路</span><input id="kGA1" value="四条大宮" placeholder="乗車駅"><span>〜</span><input id="kGA2" value="嵐山" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="kGA3"><span>〜</span><input type="time" id="kGA4"></div>
+    <div class="w2 grrt"><span class="grl">復路</span><input id="kGB1" value="嵐山" placeholder="乗車駅"><span>〜</span><input id="kGB2" value="四条大宮" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="kGB3"><span>〜</span><input type="time" id="kGB4"></div>
     <label>雨天の場合<input id="kGRain" list="rainList" placeholder="雨天決行"></label>
     <label>受付者<input id="kGUk" placeholder="横田"></label>
     <label class="w2">お支払方法等（いつ・どこで）<select id="kGPay"><option>当日、乗車前に四条大宮駅にて精算</option><option>当日、乗車前に帷子ノ辻駅にて精算</option><option>当日、乗車前に嵐山駅にて精算</option><option>後日請求書</option><option>その他（備考に記入）</option></select></label>
@@ -727,7 +730,7 @@ function _wd(v){if(!v)return '';var a=v.split('-');var d=new Date(+a[0],a[1]-1,+
 function _sama(t){t=(t||'').trim();return !t?'':(/(様|さま|殿)$/.test(t)?t:t+' 様');}
 function _route(px,L,R){var v=function(id){return (document.getElementById(px+id).value||'').trim();};
   var a=v(L+'1'),b=v(L+'2'),t1=v(L+'3'),t2=v(L+'4'); if(!a&&!b&&!t1&&!t2)return '';
-  return (a||'　')+' 〜 '+(b||'　')+((t1||t2)?'　'+(t1||'')+' 〜 '+(t2||''):'');}
+  return (a||'　')+' 〜 '+(b||'　')+(t1&&t2?'　'+t1+' 〜 '+t2:t1?'　'+t1+'発':t2?'　'+t2+'着':'');}
 function garoon(px){
   var card=document.getElementById(px+'Gr'), box=document.getElementById(px==='g'?'gRes':'kRes');
   var on=box&&box.style.display==='block'; card.style.display=on?'':'none'; if(!on)return;
@@ -741,6 +744,7 @@ function garoon(px){
   }
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');L.push('【人　数】　'+KD.nn+'名');}
   var r1=_route(px,'GA'),r2=_route(px,'GB');
+  if(px==='k'&&KD&&KD.kt==='片道'&&!v('GB3')&&!v('GB4'))r2=''; /* 片道貸切は復路を出さない（時刻を入れた時だけ出す） */
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路 '+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路 '+r2:''));
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　☎'+v('GTel').trim():''));
   if(v('GRain').trim())L.push('【雨天の場合】　'+v('GRain').trim());

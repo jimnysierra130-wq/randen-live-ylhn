@@ -798,7 +798,8 @@ function garoon(px){
   }
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');L.push('【人　数】　'+KD.nn+'名');}
   var r1=_route(px,'GA'),r2=_route(px,'GB');
-  if(px==='k'&&KD&&KD.kt==='片道'&&!v('GB3')&&!v('GB4'))r2=''; /* 片道貸切は復路を出さない（時刻を入れた時だけ出す） */
+  if(px==='k'&&KD&&KD.kt==='片道'&&!v('GB3')&&!v('GB4'))r2='';
+  if(px==='g'&&st.gOw===1&&!v('GB3')&&!v('GB4'))r2=''; /* 片道貸切は復路を出さない（時刻を入れた時だけ出す） */
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路 '+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路 '+r2:''));
   if(px==='g'&&GD){var d=GD;
     L.push('【運　賃】　総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
@@ -858,7 +859,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;
       st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
       st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
-    render();saveDraft();});
+    rpInit(px);render();saveDraft();});
 });
 
 // 学校名プルダウン：選ぶと団体名の先頭に入る（学年などは続けて手打ち）
@@ -897,10 +898,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')gcClose();})
   bx.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gcOpen(px);}});});
 
 // 往路を選ぶと、復路が空なら逆向きを自動で入れる
-['g','k'].forEach(function(px){['GA1','GA2'].forEach(function(f){document.getElementById(px+f).addEventListener('change',function(){
-  var a1=document.getElementById(px+'GA1').value,a2=document.getElementById(px+'GA2').value,b1=document.getElementById(px+'GB1'),b2=document.getElementById(px+'GB2');
-  var rt=(px==='g')?(st.gOw===2):(st.kKt>=2); /* 往復の時だけ */
-  if(rt&&a1&&a2&&!b1.value&&!b2.value){b1.value=a2;b2.value=a1;garoon(px);}});});});
+/* 復路の駅＝往路の逆を自動で入れ、往路を直せば復路も追従（2026-11-29 ユーザー指示「指定がなければ行きと帰りは一緒」）。
+   復路を手で別の駅にした時だけ追従を止める（復路を空にすれば再び追従）。時刻は往復で違うので自動にしない */
+var RP={};
+function rpInit(px){RP[px]=[document.getElementById(px+'GA1').value,document.getElementById(px+'GA2').value];}
+function rpSync(px){var g=function(i){return document.getElementById(px+i);},a1=g('GA1').value,a2=g('GA2').value,b1=g('GB1'),b2=g('GB2'),o=RP[px]||['',''];
+  if((b1.value===''||b1.value===o[1])&&(b2.value===''||b2.value===o[0])){b1.value=a2;b2.value=a1;}
+  RP[px]=[a1,a2];garoon(px);}
+['g','k'].forEach(function(px){rpInit(px);['GA1','GA2'].forEach(function(f){var el=document.getElementById(px+f);
+  el.addEventListener('input',function(){rpSync(px);});el.addEventListener('change',function(){rpSync(px);});});});
 
 // どのプルダウンも「選んだ後に手で直せる」：▼で候補を選ぶと左の欄に入り、そのまま書き換えられる（2026-11-29）
 document.querySelectorAll('.cmbp').forEach(function(sel){sel.addEventListener('change',function(){if(!sel.value)return;
@@ -908,6 +914,7 @@ document.querySelectorAll('.cmbp').forEach(function(sel){sel.addEventListener('c
   inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));});});
 window.addEventListener('pagehide',saveDraft);
 loadDraft();
+['g','k'].forEach(rpInit); /* 保存分を読み込んだ後の往路を追従の基準に */
 render();
 })();}
 </script>

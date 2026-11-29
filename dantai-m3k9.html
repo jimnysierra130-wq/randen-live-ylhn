@@ -917,18 +917,13 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
       st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
       st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
     rpInit(px);render();saveDraft();});
-  /* 計算の「入力」横のリセット＝計算の入力だけを初期状態へ（ガルーン欄は消さない）。2回押しで実行（2026-11-29 ユーザー提案） */
+  /* 計算の「入力」横のリセット＝計算の入力とガルーン欄をすべて初期状態へ。2回押しで実行（2026-11-29） */
   var cr=document.querySelector('.calcrst[data-px="'+px+'"]'),carm=null;
   if(cr)cr.addEventListener('click',function(){
     if(!carm){cr.textContent='もう一度押すとリセット';cr.classList.add('arm');carm=setTimeout(function(){carm=null;cr.textContent='リセット';cr.classList.remove('arm');},3000);return;}
     clearTimeout(carm);carm=null;cr.textContent='リセット';cr.classList.remove('arm');
-    var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
-    if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});
-      st.gKind='ippan';pk('gKind','ippan');st.gOw=1;pk('gOw',1);}
-    else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;
-      st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
-      st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
-    render();saveDraft();});
+    /* 計算の入力＋ガルーン用の文面欄もまとめて消す（2026-11-29 ユーザー指示）＝文面欄のリセットと同じ処理 */
+    var g=document.getElementById(px+'GClr');g.click();g.click();});
 });
 
 // 学校名：▼の一覧で選ぶと団体名の先頭に入る（学年などは続けて手打ち）＝処理は一覧パネル(#lsov)側（2026-11-29）

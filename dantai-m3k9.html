@@ -492,7 +492,6 @@ body{-webkit-text-size-adjust:100%;}
     </div>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
-    <div class="w2 grdia" id="kGDia"></div>
     <div class="w2 grrt"><span class="grl">往路</span><span class="cmb"><input id="kGA1" value="四条大宮" placeholder="乗車駅"><button type="button" class="cmbp stb" data-for="kGA1" aria-label="駅を一覧から選ぶ">▼</button></span><span>〜</span><span class="cmb"><input id="kGA2" value="嵐山" placeholder="降車駅"><button type="button" class="cmbp stb" data-for="kGA2" aria-label="駅を一覧から選ぶ">▼</button></span><span class="grbr"></span><span class="grl"></span><span class="cmb tmc"><input id="kGA3" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGA3" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="kGA4" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGA4" aria-label="時刻を選ぶ">▼</button></span></div>
     <div class="w2 grrt"><span class="grl">復路</span><span class="cmb"><input id="kGB1" value="嵐山" placeholder="乗車駅"><button type="button" class="cmbp stb" data-for="kGB1" aria-label="駅を一覧から選ぶ">▼</button></span><span>〜</span><span class="cmb"><input id="kGB2" value="四条大宮" placeholder="降車駅"><button type="button" class="cmbp stb" data-for="kGB2" aria-label="駅を一覧から選ぶ">▼</button></span><span class="grbr"></span><span class="grl"></span><span class="cmb tmc"><input id="kGB3" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGB3" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="kGB4" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGB4" aria-label="時刻を選ぶ">▼</button></span></div>
     <div class="grrow2">
@@ -995,9 +994,9 @@ function hol(y){var H={},f=function(m,d){H[m+'-'+d]=1;},nm=function(m,n){var d=n
   Object.keys(add).forEach(function(k){H[k]=1;});
   for(var m=1;m<=12;m++)for(var d=2;d<=30;d++){var a=new Date(y,m-1,d-1),b=new Date(y,m-1,d+1),c=new Date(y,m-1,d);var ka=(a.getMonth()+1)+'-'+a.getDate(),kb=(b.getMonth()+1)+'-'+b.getDate(),kc=(c.getMonth()+1)+'-'+c.getDate();if(H[ka]&&H[kb]&&!H[kc]&&c.getDay()!==0)H[kc]=1;}
   return H;}
-function autoDia(ymd){if(!ymd)return '平日';var p=ymd.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),w=d.getDay();if(w===0||w===6)return '休日';return hol(+p[0])[(+p[1])+'-'+(+p[2])]?'休日':'平日';}
+function autoDia(ymd){if(!ymd)return '平日';var p=ymd.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),w=d.getDay();if(w===0||w===6)return '休日';if(+p[1]===1&&+p[2]<=3)return '休日'; /* 三が日は休日ダイヤで確定（2026-11-29 ユーザー確認） */return hol(+p[0])[(+p[1])+'-'+(+p[2])]?'休日':'平日';}
 function dia(px){var ymd=document.getElementById(px+'GDt').value;if(ymd!==LD[px]){LD[px]=ymd;OVR[px]=null;}return OVR[px]||autoDia(ymd);}
-window.jkDiaRender=function(px){var el=document.getElementById(px+'GDia');if(!el)return;var ymd=document.getElementById(px+'GDt').value,d=dia(px);
+window.jkDiaRender=function(px){if(px!=='g')return;var el=document.getElementById(px+'GDia');if(!el)return;var ymd=document.getElementById(px+'GDt').value,d=dia(px);
   el.innerHTML='時刻表：<b class="'+(d==='休日'?'dh':'dw')+'">'+d+'ダイヤ</b><span class="dn">'+(OVR[px]?'（手で切替）':ymd?'（乗車日から自動）':'（乗車日未入力＝平日）')+'</span><button type="button" class="dsw">'+(d==='平日'?'休日':'平日')+'ダイヤに切替</button>';
   el.querySelector('.dsw').onclick=function(){OVR[px]=(d==='平日'?'休日':'平日');jkDiaRender(px);};};
 /* 一覧パネル */
@@ -1005,7 +1004,7 @@ var ov=document.createElement('div');ov.id='jkov';ov.hidden=true;ov.innerHTML='<
 document.body.appendChild(ov);var cl=function(){ov.hidden=true;};
 document.getElementById('jkx').onclick=cl;ov.addEventListener('click',function(e){if(e.target===ov)cl();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)cl();});
 function fire(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}
-window.jkOpen=function(fid,btn){var m=/^([gk])G([AB])3$/.exec(fid);if(!m)return false;var px=m[1],L=m[2];
+window.jkOpen=function(fid,btn){var m=/^(g)G([AB])3$/.exec(fid);if(!m)return false; /* 時刻表は団体のみ。貸切は臨時ダイヤなので従来どおり5分単位（2026-11-29 ユーザー指示） */var px=m[1],L=m[2];
   var a=document.getElementById(px+'G'+L+'1').value,b=document.getElementById(px+'G'+L+'2').value,A=sidx(a),B=sidx(b);
   if(A<0||B<0||A===B)return false;var d=dia(px),R=route(d,A,B);if(!R.length)return false;
   var cur=document.getElementById(fid).value;
@@ -1019,7 +1018,7 @@ window.jkOpen=function(fid,btn){var m=/^([gk])G([AB])3$/.exec(fid);if(!m)return 
   document.getElementById('jknt').innerHTML='※'+(R.some(function(x){return x.kd!==undefined;})?'帷子ノ辻で'+XFER+'分以上の乗換えでつないでいます。':'')+'時刻表＝現行ダイヤ（'+JK.asof+'のデータ）。<button type="button" id="jk5">時刻表にない時刻を入れる（5分単位）</button>';
   document.getElementById('jk5').onclick=function(){cl();window._jkSkip=true;btn.click();};
   ov.hidden=false;var tg=sel||first;if(tg)setTimeout(function(){tg.scrollIntoView({block:sel?'center':'start'});},0);return true;};
-['g','k'].forEach(function(px){jkDiaRender(px);});
+jkDiaRender('g');
 })();
 </script>
 <style>#jkov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px}#jkov[hidden]{display:none}

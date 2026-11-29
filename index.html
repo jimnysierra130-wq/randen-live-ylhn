@@ -10420,7 +10420,7 @@ function _updateSupNow(){
     else _apply(sk,_SB,'帷子',kab.join('・')||null,r5[0],r5[1]);
     var _ob=_subs(_SB,'応援');if(_ob.length){var _otr=_rng(OUEN_T[D.slice(0,7)]||OUEN_T['default']);for(var w2=0;w2<_ob.length;w2++)sk.push({nm:_ob[w2].name,s:_otr[0],e:_otr[1],r:_hol(_ob[w2])});}
     supR.push(['帷子',sk]);
-    var _kr=[];_subs(_SB,'訓練').forEach(function(e){var t=KUNREN_T[e.half];if(!t)return;var rr=_rng(t);_kr.push({nm:e.name,s:rr[0],e:rr[1],r:true});});if(_kr.length)supR.push(['訓練',_kr]);/* 訓練の早出・居残り＝赤 2026-11-29 */
+    var _kr=[];_subs(_SB,'訓練').forEach(function(e){var t=KUNREN_T[e.half];if(!t)return;var rr=_rng(t);_kr.push({nm:e.name,s:rr[0],e:rr[1],r:true});});if(_kr.length)supR.push(['教育訓練',_kr]);/* 訓練の早出・居残り＝赤 2026-11-29 */
   })();
   var ekiR=[];
   if(typeof EKI_ROSTER!=='undefined'){var ec=_ekiCycle(D);
@@ -10511,7 +10511,7 @@ function _buildSupBody(){
     else if(kab.length)html+=row('帷子駅長',barTm(kab.join('・'),_rt));
     var _ob=_SB.filter(function(e){return e.slot==='応援'&&!e.empty&&e.name;});/* 帷子応援＝応援がある日だけ行を足す 2026-10-30 */
     if(_ob.length){var _ot=OUEN_T[curDate.slice(0,7)]||OUEN_T['default'];var _oq=_ot.split('〜'),_os=_mnp(_oq[0]),_oe=_mnp(_oq[1]);html+=row('帷子応援',_tbar(_ob.map(function(e){return _sn(e.name);}).join('・'),_os,_oe,'subbar'));}/* 応援も休日出勤の代務＝赤 */
-    var _knS=_SB.filter(function(e){return e.slot==='訓練'&&!e.empty&&e.name;});var _knH='';['早出','居残'].forEach(function(h){var es=_knS.filter(function(e){return e.half===h;});if(!es.length)return;var nm=es.map(function(e){return _sn(e.name);}).join('・');var t=KUNREN_T[h];if(t){var q=t.split('〜'),s0=_mnp(q[0]),e0=_mnp(q[1]);_knH+=_tbar(nm,s0,e0,'subbar');}});if(_knH)html+=row('訓練',_knH);/* 訓練の早出・居残り＝1行（早出・居残りのバーを同じ行に並べる）2026-11-29ユーザー */
+    var _knS=_SB.filter(function(e){return e.slot==='訓練'&&!e.empty&&e.name;});var _knH='';['早出','居残'].forEach(function(h){var es=_knS.filter(function(e){return e.half===h;});if(!es.length)return;var nm=es.map(function(e){return _sn(e.name);}).join('・');var t=KUNREN_T[h];if(t){var q=t.split('〜'),s0=_mnp(q[0]),e0=_mnp(q[1]);_knH+=_tbar(nm,s0,e0,'subbar');}});if(_knH)html+=row('教育訓練',_knH);/* 訓練の早出・居残り＝1行（早出・居残りのバーを同じ行に並べる）2026-11-29ユーザー */
     var hk=['法定休日','その他休','非番','研修','年休'],SL={'法定休日':'法休','その他休':'他休'},hp=[];
     for(var x=0;x<hk.length;x++){if(hgr[hk[x]]){hp.push((SL[hk[x]]||hk[x])+'：'+hgr[hk[x]].join('・'));delete hgr[hk[x]];}}
     for(var kk in hgr){hp.push(kk+'：'+hgr[kk].join('・'));}

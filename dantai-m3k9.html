@@ -317,7 +317,7 @@ body{-webkit-text-size-adjust:100%;}
   <label class="grfree">備考（自由記入・改行可）<textarea id="gGMemo" rows="2"></textarea></label>
   <textarea class="grout" id="gGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="gGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="gGMsg"></span>
-  <button type="button" class="grclr" id="gGClr">この予約の入力を消す</button>
+  <button type="button" class="grclr" id="gGClr">リセット（この予約の入力をすべて消す）</button>
 </div>
 </div>
 </div>
@@ -424,7 +424,7 @@ body{-webkit-text-size-adjust:100%;}
   <label class="grfree">備考（自由記入・改行可）<textarea id="kGMemo" rows="2"></textarea></label>
   <textarea class="grout" id="kGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="kGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="kGMsg"></span>
-  <button type="button" class="grclr" id="kGClr">この予約の入力を消す</button>
+  <button type="button" class="grclr" id="kGClr">リセット（この予約の入力をすべて消す）</button>
 </div>
 </div>
 </div>
@@ -793,12 +793,17 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(o.value).then(ok,fb);}else fb();});
   var clr=document.getElementById(px+'GClr'),armed=null;
   clr.addEventListener('click',function(){
-    if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='この予約の入力を消す';clr.classList.remove('arm');},3000);return;}
-    clearTimeout(armed);armed=null;clr.textContent='この予約の入力を消す';clr.classList.remove('arm');
+    if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');},3000);return;}
+    clearTimeout(armed);armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');
     FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=el.defaultValue||'';if(el.tagName==='SELECT')el.selectedIndex=0;});
     document.querySelectorAll('#'+px+'GChips .gch').forEach(function(e){e.classList.remove('on');});
-    if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});}
-    else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;}
+    /* 計算の入力欄も初期状態へ（2026-11-29 ユーザー指示） */
+    var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
+    if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});
+      st.gKind='ippan';pk('gKind','ippan');st.gOw=1;pk('gOw',1);}
+    else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;
+      st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
+      st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
     render();saveDraft();});
 });
 window.addEventListener('pagehide',saveDraft);

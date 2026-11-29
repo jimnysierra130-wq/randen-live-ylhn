@@ -162,7 +162,7 @@ h1{font-size:16px;margin:4px 2px 8px;}
 .nx h3,#pgK .nx h3{background:#e3e8eb;color:#37474f;border-left:4px solid #90a4ae;border-radius:0 6px 6px 0;}
 .nx table{background:#fff;}
 /* 団体 割引・無賃の欄をタイル化（2026-11-28） */
-.gkp{display:grid;grid-template-columns:1fr 1fr 0.8fr 1.7fr 1.1fr;gap:4px;margin-bottom:5px;}
+.gkp{display:grid;grid-template-columns:1fr 0.8fr 1fr 1.7fr 1.1fr;gap:4px;margin-bottom:5px;}
 .gkp>div{background:#e3f4ec;border:1px solid #b3d4c9;border-radius:7px;padding:3px 4px;text-align:center;line-height:1.25;}
 .gkp .kl{display:block;font-size:10.5px;font-weight:700;color:#4f7d70;}
 .gkp .kv{display:block;font-size:15px;font-weight:800;color:#0f5249;}
@@ -715,6 +715,7 @@ function render(){
       ['無賃',r.muchin+'名',r.muchin>0?'大人から充当':''],
       ['計算人数',r.tot+'名'+(r.muchin>0?'<span class="kx">うち無賃'+r.muchin+'名＝運賃は'+(r.adA+r.chA)+'名分</span>':''),'大人'+effAd+'・小児'+effCh+(spN>0?'（総数'+(ad+ch)+'−障がい者別計算'+spN+'）':'')],
       ['通常運賃より',r.save>0?'▲'+YEN(r.save):'—',r.save>0?'お得':'']];
+    kp=[kp[0],kp[2],kp[1],kp[3],kp[4]]; /* 並び＝種別→無賃→割引率→計算人数→通常運賃より（2026-11-29 ユーザー指示） */
     document.getElementById('gKp').className='gkp'+(r.rate>0?'':' off');
     document.getElementById('gKp').innerHTML=kp.map(function(x){return '<div><span class="kl">'+x[0]+'</span><span class="kv">'+x[1]+'</span>'+(x[2]?'<span class="ks">'+x[2]+'</span>':'')+'</div>';}).join('');
     var aA=rawA+(r.adA>0?adj:0), aC=rawC+(r.adA>0?0:adj), aS=sp.sub, TT=r.sum+sp.sub;

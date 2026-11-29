@@ -311,10 +311,9 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grrt"><span class="grl">往路</span><input id="gGA1" value="" placeholder="乗車駅"><span>〜</span><input id="gGA2" value="" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="gGA3"><span>〜</span><input type="time" id="gGA4"></div>
     <div class="w2 grrt"><span class="grl">復路</span><input id="gGB1" value="" placeholder="乗車駅"><span>〜</span><input id="gGB2" value="" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="gGB3"><span>〜</span><input type="time" id="gGB4"></div>
     <label>雨天の場合<input id="gGRain" list="rainList" placeholder="雨天決行"></label>
-    <label>受付者<input id="gGUk" placeholder="横田"></label>
     <label class="w2">お支払方法等（いつ・どこで）<select id="gGPay"><option>当日、乗車前に四条大宮駅にて精算</option><option>当日、乗車前に帷子ノ辻駅にて精算</option><option>当日、乗車前に嵐山駅にて精算</option><option>後日請求書</option><option>その他（備考に記入）</option></select></label>
   </div>
-  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数の連絡あり">当日乗車前に最終人数の連絡あり</span><span class="gch" data-t="大人と小児の領収書は別々で発行">大人と小児の領収書は別々で発行</span><span class="gch" data-t="貸切台帳入力済み">貸切台帳入力済み</span><span class="gch" data-t="団体予約票送付済み">団体予約票送付済み</span></div>
+  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数連絡あり">当日乗車前に最終人数連絡あり</span><span class="gch" data-t="大人・小児の領収書は別々">大人・小児の領収書は別々</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span><span class="gch" data-t="団体予約票送付済">団体予約票送付済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="gGMemo" rows="2"></textarea></label>
   <textarea class="grout" id="gGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="gGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="gGMsg"></span>
@@ -419,10 +418,9 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grrt"><span class="grl">往路</span><input id="kGA1" value="四条大宮" placeholder="乗車駅"><span>〜</span><input id="kGA2" value="嵐山" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="kGA3"><span>〜</span><input type="time" id="kGA4"></div>
     <div class="w2 grrt"><span class="grl">復路</span><input id="kGB1" value="嵐山" placeholder="乗車駅"><span>〜</span><input id="kGB2" value="四条大宮" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="kGB3"><span>〜</span><input type="time" id="kGB4"></div>
     <label>雨天の場合<input id="kGRain" list="rainList" placeholder="雨天決行"></label>
-    <label>受付者<input id="kGUk" placeholder="横田"></label>
     <label class="w2">お支払方法等（いつ・どこで）<select id="kGPay"><option>当日、乗車前に四条大宮駅にて精算</option><option>当日、乗車前に帷子ノ辻駅にて精算</option><option>当日、乗車前に嵐山駅にて精算</option><option>後日請求書</option><option>その他（備考に記入）</option></select></label>
   </div>
-  <div class="grc2" id="kGChips"><span class="gch" data-t="貸切電車管理台帳には記入済み">貸切電車管理台帳には記入済み</span><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span></div>
+  <div class="grc2" id="kGChips"><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="kGMemo" rows="2"></textarea></label>
   <textarea class="grout" id="kGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="kGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="kGMsg"></span>
@@ -735,9 +733,11 @@ function garoon(px){
   var card=document.getElementById(px+'Gr'), box=document.getElementById(px==='g'?'gRes':'kRes');
   var on=box&&box.style.display==='block'; card.style.display=on?'':'none'; if(!on)return;
   var v=function(id){return document.getElementById(px+id).value;};
-  var L=[];
+  var L=[], bk=[];
+  /* 並び＝乗車日→団体名→代表者→種別→人数→乗車区間→運賃(料金)→支払方法→備考（2026-11-29 ユーザー指定） */
   L.push('【乗車日】　'+_wd(v('GDt')));
   L.push('【団体名】　'+_sama(v('GNm')));
+  if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　☎'+v('GTel').trim():''));
   if(px==='g'&&GD){var d=GD;
     L.push('【種　別】　'+(d.KN.replace('団体',''))+'／'+v('GRk'));
     L.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
@@ -746,29 +746,29 @@ function garoon(px){
   var r1=_route(px,'GA'),r2=_route(px,'GB');
   if(px==='k'&&KD&&KD.kt==='片道'&&!v('GB3')&&!v('GB4'))r2=''; /* 片道貸切は復路を出さない（時刻を入れた時だけ出す） */
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路 '+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路 '+r2:''));
-  if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　☎'+v('GTel').trim():''));
-  if(v('GRain').trim())L.push('【雨天の場合】　'+v('GRain').trim());
   if(px==='g'&&GD){var d=GD;
     L.push('【運　賃】　総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
     var rc=[];if(d.aA>0)rc.push('大人 '+YEN(d.aA)+(d.adj>0&&d.adA>0?'（端数調整'+d.adj+'円含む）':''));if(d.aC>0)rc.push('小児 '+YEN(d.aC)+(d.adj>0&&d.adA===0?'（端数調整'+d.adj+'円含む）':''));if(d.aS>0)rc.push('障がい者 '+YEN(d.aS));
     L.push(GIND+'領収書：一括の場合 '+YEN(d.TT)+(d.sep?'\n'+GIND+'　　　　分ける場合 '+rc.join('／'):''));
   }
-  if(px==='k'&&KD){var k=KD,r=k.r2,op=[];
-    if(k.tb)op.push('テーブル'+k.tb+'台');if(k.op.on&&!k.op.gd)op.push('音響');if(k.op.hm)op.push('ヘッドマーク');if(k.op.gd)op.push('ガイド電車'+(k.op.on?'（音響込み）':''));if(k.op.pm)op.push('プレミアム（車両指定）');
-    L.push('【内　容】　嵐山留置 '+(k.rc===2?'31〜60分':k.rc===3?'61〜90分':'なし（30分まで）')+(op.length?'／オプション：'+op.join('・'):''));
+  if(px==='k'&&KD){var k=KD,r=k.r2;
     var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));if(r.ryu)pt.push('留置料 '+YEN(r.ryu));if(r.opt)pt.push('オプション '+YEN(r.opt));
     L.push('【料　金】　合計 '+YEN(r.sum)+'\n'+GIND+'（'+pt.join('＋')+'）');
   }
   L.push('【支払方法】　'+v('GPay'));
-  var bk=Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).map(function(e){return e.dataset.t+'。';});
-  var memo=(v('GMemo')||'').trim(); if(memo)bk=bk.concat(memo.split(/\n/));
-  if(bk.length)L.push('【備　考】　'+bk.map(function(x,i){return (i?GIND:'')+x;}).join('\n'));
-  if(v('GUk').trim())L.push('【受付者】　'+v('GUk').trim());
+  /* 備考＝雨天→（貸切）留置・オプション→チェック項目、を全角スペースで1行に。自由記入は次の行から */
+  if(v('GRain').trim())bk.push(v('GRain').trim());
+  if(px==='k'&&KD){var k2=KD;
+    if(k2.rc===2||k2.rc===3)bk.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
+    if(k2.tb)bk.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)bk.push('音響');if(k2.op.hm)bk.push('ヘッドマーク');if(k2.op.gd)bk.push('ガイド電車');if(k2.op.pm)bk.push('プレミアム（車両指定）');}
+  Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).forEach(function(e){bk.push(e.dataset.t);});
+  var memo=(v('GMemo')||'').trim();
+  if(bk.length||memo)L.push('【備　考】　'+bk.join('　')+(memo?(bk.length?'\n'+GIND:'')+memo.split(/\n/).join('\n'+GIND):''));
   var go=document.getElementById(px+'GOut'); go.value=L.join('\n'); go.style.height='auto'; go.style.height=(go.scrollHeight+4)+'px';
   saveDraft();
 }
 // ─ 一時保存（計算の入力＋予約票の入力） ─
-var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GRain','GUk','GPay','GMemo'];
+var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GRain','GPay','GMemo'];
 function saveDraft(){if(_restoring)return;try{
   var o={st:{mode:st.mode,gKind:st.gKind,gOw:st.gOw,kRy:st.kRy,kKt:st.kKt,kRc:st.kRc,kOp:st.kOp},n:{},f:{},c:{}};
   ['gAd','gCh','gHa','gHc','gHb','gKg','gKgc','kNn','kTb'].forEach(function(i){o.n[i]=document.getElementById(i).value;});
@@ -795,9 +795,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   clr.addEventListener('click',function(){
     if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='この予約の入力を消す';clr.classList.remove('arm');},3000);return;}
     clearTimeout(armed);armed=null;clr.textContent='この予約の入力を消す';clr.classList.remove('arm');
-    var keepUk=document.getElementById(px+'GUk').value;
     FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=el.defaultValue||'';if(el.tagName==='SELECT')el.selectedIndex=0;});
-    document.getElementById(px+'GUk').value=keepUk;
     document.querySelectorAll('#'+px+'GChips .gch').forEach(function(e){e.classList.remove('on');});
     if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});}
     else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;}

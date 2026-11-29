@@ -308,6 +308,8 @@ body{-webkit-text-size-adjust:100%;}
 @media(max-width:520px){.grrow2{grid-template-columns:1fr;}}
 .gnm .gsch.lsb,.grtop .gnm .gsch.lsb{flex:0 0 auto;width:auto;max-width:none;white-space:nowrap;font:inherit;font-size:12.5px;font-weight:700;color:#37474f;background:#eceff1;border:1px solid #cfd8dc;border-radius:6px;padding:3px 8px;cursor:pointer;}
 .gkari{margin-top:4px;}.gkari .gch{white-space:normal;line-height:1.4;}
+/* 整合点検（2026-11-29）：PCでは往路・復路の駅と時刻を詰めて1行に（中央の空きをなくす） */
+@media(min-width:521px){.grrt .grbr,.grrt .grbr + .grl{display:none;}.grrt .tmc{flex:0 1 92px;}}
 </style>
 </head>
 <body>
@@ -374,7 +376,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="gGDt"><span class="dbox2" id="gGDtBox" data-px="g" role="button" tabindex="0">タップして選択</span></label>
     <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗|貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="gGNm">団体名<span class="gnm"><button type="button" id="gGSch" class="gsch lsb" data-sch="1" data-for="gGNm" data-opts="宇多野小学校|嵐山小学校|広沢小学校|常盤野小学校|御室小学校" aria-label="学校を選ぶ">学校 ▼</button><input id="gGNm" placeholder="〇〇小学校 6年生／団体名を手打ち"></span></label>
+    <label class="grnm" for="gGNm">団体名<span class="gnm"><button type="button" id="gGSch" class="gsch lsb" data-sch="1" data-for="gGNm" data-opts="宇多野小学校|嵐山小学校|広沢小学校|常盤野小学校|御室小学校" aria-label="学校を選ぶ">学校 ▼</button><input id="gGNm" placeholder="〇〇小学校 6年生"></span></label>
     </div>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="gGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -485,7 +487,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="kGDt"><span class="dbox2" id="kGDtBox" data-px="k" role="button" tabindex="0">タップして選択</span></label>
     <label>乗車種別<span class="cmb"><input id="kGRk" value="貸切" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGRk" data-opts="貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="kGNm">団体名<span class="gnm"><button type="button" id="kGSch" class="gsch lsb" data-sch="1" data-for="kGNm" data-opts="宇多野小学校|嵐山小学校|広沢小学校|常盤野小学校|御室小学校" aria-label="学校を選ぶ">学校 ▼</button><input id="kGNm" placeholder="〇〇小学校 6年生／団体名を手打ち"></span></label>
+    <label class="grnm" for="kGNm">団体名<span class="gnm"><button type="button" id="kGSch" class="gsch lsb" data-sch="1" data-for="kGNm" data-opts="宇多野小学校|嵐山小学校|広沢小学校|常盤野小学校|御室小学校" aria-label="学校を選ぶ">学校 ▼</button><input id="kGNm" placeholder="〇〇小学校 6年生"></span></label>
     </div>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -829,9 +831,9 @@ function garoon(px){
     L.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
   }
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');L.push('【人　数】　'+KD.nn+'名');}
+  var rtOn=(px==='g')?(st.gOw===2):(st.kKt>=2),rw=document.getElementById(px+'GB1').closest('.grrt');if(rw)rw.style.display=rtOn?'':'none'; /* 片道は復路の行を隠す（2026-11-29） */
   var r1=_route(px,'GA'),r2=_route(px,'GB');
-  if(px==='k'&&KD&&KD.kt==='片道'&&!v('GB3')&&!v('GB4'))r2='';
-  if(px==='g'&&st.gOw===1&&!v('GB3')&&!v('GB4'))r2=''; /* 片道貸切は復路を出さない（時刻を入れた時だけ出す） */
+  if(!rtOn)r2=''; /* 片道は復路を出さない（復路の行も隠している） */
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路 '+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路 '+r2:''));
   if(px==='g'&&GD){var d=GD;
     L.push('【運　賃】　（参考）総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');

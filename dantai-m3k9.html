@@ -1012,7 +1012,7 @@ window.jkOpen=function(fid,btn){var m=/^([gk])G([AB])3$/.exec(fid);if(!m)return 
   document.getElementById('jkttl').textContent=JK.S[A].replace('・立命館大学衣笠キャンパス前','')+' → '+JK.S[B].replace('・立命館大学衣笠キャンパス前','')+'（'+d+'ダイヤ）';
   var box=document.getElementById('jkls');box.innerHTML='';var hr=-1,row=null,first=null,sel=null;
   R.forEach(function(x){var h=Math.floor(x.dep/60)%24;if(h!==hr){hr=h;var hd=document.createElement('div');hd.className='jkh';hd.textContent=h+'時';box.appendChild(hd);row=document.createElement('div');row.className='jkr';box.appendChild(row);}
-    var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<b>'+hm(x.dep)+'</b>発<span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻 '+hm(x.kd)+'発に乗換</i>':'');
+    var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻 '+hm(x.kd)+'発に乗換</i>':'');
     if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&h>=9)first=hd0(row);
     bt.onclick=function(){var t3=document.getElementById(px+'G'+L+'3'),t4=document.getElementById(px+'G'+L+'4');t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
   function hd0(r){return r.previousSibling;}
@@ -1029,7 +1029,7 @@ window.jkOpen=function(fid,btn){var m=/^([gk])G([AB])3$/.exec(fid);if(!m)return 
 #jkls{overflow:auto;padding:4px 10px 8px}.jkh{font-size:12px;font-weight:800;color:#3c4f8f;margin:6px 0 2px;border-bottom:1px solid #dfe3f0}
 .jkr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px}
 .jkb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:12px;padding:4px 7px;border-radius:6px;border:1px solid #c9d0e6;background:#f5f7fd;cursor:pointer;color:#1b2a3a;line-height:1.3}
-.jkb b{font-size:15px}.jkb span{font-size:11.5px;color:#455a64}.jkb i{font-style:normal;font-size:10.5px;color:#8a6d00}.jkb.on{outline:2px solid #e0a000}
+.jkb em{font-style:normal}.jkb b{font-size:15px}.jkb span{font-size:11.5px;color:#455a64}.jkb i{font-style:normal;font-size:10.5px;color:#8a6d00}.jkb.on{outline:2px solid #e0a000}
 #jknt{font-size:11px;color:#667;padding:6px 10px 10px;border-top:1px solid #eee}#jk5{margin-left:4px;font-size:11.5px;border:1px solid #c9d0e6;background:#eef1f8;border-radius:6px;padding:2px 8px;cursor:pointer}
 .grdia{font-size:11.5px;color:#455a64;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.grdia b.dw{color:#1f6b54}.grdia b.dh{color:#c0392b}.grdia .dn{color:#90a4ae}
 .grdia .dsw{font-size:11px;border:1px solid #cfd8dc;background:#eceff1;border-radius:6px;padding:1px 7px;cursor:pointer;color:#455a64}

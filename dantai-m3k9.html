@@ -518,7 +518,7 @@ body{-webkit-text-size-adjust:100%;}
 <div id="gcal" role="dialog" aria-label="乗車年月日を選ぶ">
   <div id="gcalhd"><button type="button" id="gcPrev" aria-label="前の月">◀</button><div class="ttl" id="gcTtl"></div><button type="button" id="gcNext" aria-label="次の月">▶</button><button type="button" id="gcClose" aria-label="閉じる">✕</button></div>
   <div id="gcalbody"></div>
-  <div class="glegend"><i></i>＝今日　<s></s>＝選択中　※◀▶で月を送れます（表示中の月から12か月分）</div>
+  <div class="glegend"><i></i>＝今日　<s></s>＝選択中　※◀▶で月を送れます（表示中の月から8か月分）</div>
 </div>
 <datalist id="rainList"><option value="雨天決行"><option value="雨天中止"><option value="小雨決行"><option value="前日に連絡あり"><option value="当日朝に連絡あり"></datalist>
 <script>
@@ -856,9 +856,9 @@ function gcOpen(px){gcPx=px;var v=document.getElementById(px+'GDt').value,t=new 
 function gcClose(){document.getElementById('gcalov').classList.remove('on');document.getElementById('gcal').classList.remove('on');}
 function gcDraw(){var bd=document.getElementById('gcalbody');bd.innerHTML='';var t=new Date();t.setHours(0,0,0,0);
   var sel=document.getElementById(gcPx+'GDt').value;
-  var last=new Date(gcBase.getFullYear(),gcBase.getMonth()+11,1);
+  var last=new Date(gcBase.getFullYear(),gcBase.getMonth()+7,1);
   document.getElementById('gcTtl').textContent=gcBase.getFullYear()+'年'+(gcBase.getMonth()+1)+'月〜'+last.getFullYear()+'年'+(last.getMonth()+1)+'月　【乗車年月日】';
-  for(var m=0;m<12;m++){var mo=new Date(gcBase.getFullYear(),gcBase.getMonth()+m,1);
+  for(var m=0;m<8;m++){var mo=new Date(gcBase.getFullYear(),gcBase.getMonth()+m,1); /* 8か月＝4列×2段 */
     var h='<div class="gmon"><h4>'+mo.getFullYear()+'年'+(mo.getMonth()+1)+'月</h4><div class="gmg">';
     for(var w=0;w<7;w++)h+='<div class="gwd'+(w===0?' sun':w===6?' sat':'')+'">'+GWD[w]+'</div>';
     for(var i=0;i<mo.getDay();i++)h+='<div></div>';

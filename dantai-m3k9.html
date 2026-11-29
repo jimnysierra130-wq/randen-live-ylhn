@@ -314,6 +314,10 @@ body{-webkit-text-size-adjust:100%;}
 .gtrow{display:flex;justify-content:space-between;align-items:baseline;padding:5px 10px;margin-top:5px;border-top:1px solid #cfd8dc;font-weight:700;color:#37474f;font-size:13px;}
 .gtrow .v{font-size:15px;}
 .gtrow.gp{border-top:2px solid #455a64;font-size:14px;}.gtrow.gp .v{font-size:18px;color:#c62828;}
+/* 計算の「入力」横のリセット（2026-11-29） */
+.calcrst{display:inline-block;vertical-align:top;margin:0 0 2px 6px;font:inherit;font-size:11px;font-weight:700;color:#546e7a;background:#fff;border:1px solid #b0bec5;border-radius:5px;padding:0 8px;line-height:17px;cursor:pointer;}
+.calcrst:hover{background:#eceff1;}.calcrst.arm{background:#c62828;border-color:#c62828;color:#fff;}
+.colL .card>.calcrst+.lbl{margin-top:2px;}
 </style>
 </head>
 <body>
@@ -328,6 +332,7 @@ body{-webkit-text-size-adjust:100%;}
 <div class="cols">
 <div class="colL">
 <div class="card">
+  <button type="button" class="calcrst" data-px="g">リセット</button>
   <div class="lbl">種　別</div>
   <div class="segs" id="gKind"><div class="seg on" data-v="ippan">一般団体</div><div class="seg" data-v="gakusei">学生団体</div></div>
   <div class="lbl">人数＝<b>全員の総数</b>（障がい者・介護者も含む）／乳児(1歳未満)は含めない</div>
@@ -456,6 +461,7 @@ body{-webkit-text-size-adjust:100%;}
 <div class="cols">
 <div class="colL">
 <div class="card">
+  <button type="button" class="calcrst" data-px="k">リセット</button>
   <div class="lbl">両　数</div>
   <div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div>
   <div class="lbl">乗車人数（大人・小児・幼児(1歳以上)合わせて／乳児(1歳未満)は含めない／<b style="color:#c62828;">障がい者・介護者も同じ運賃で人数に含める＝割引なし</b>）</div>
@@ -911,6 +917,18 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
       st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
       st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
     rpInit(px);render();saveDraft();});
+  /* 計算の「入力」横のリセット＝計算の入力だけを初期状態へ（ガルーン欄は消さない）。2回押しで実行（2026-11-29 ユーザー提案） */
+  var cr=document.querySelector('.calcrst[data-px="'+px+'"]'),carm=null;
+  if(cr)cr.addEventListener('click',function(){
+    if(!carm){cr.textContent='もう一度押すとリセット';cr.classList.add('arm');carm=setTimeout(function(){carm=null;cr.textContent='リセット';cr.classList.remove('arm');},3000);return;}
+    clearTimeout(carm);carm=null;cr.textContent='リセット';cr.classList.remove('arm');
+    var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
+    if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});
+      st.gKind='ippan';pk('gKind','ippan');st.gOw=1;pk('gOw',1);}
+    else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;
+      st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
+      st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
+    render();saveDraft();});
 });
 
 // 学校名：▼の一覧で選ぶと団体名の先頭に入る（学年などは続けて手打ち）＝処理は一覧パネル(#lsov)側（2026-11-29）

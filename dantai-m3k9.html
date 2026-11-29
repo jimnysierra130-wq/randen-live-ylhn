@@ -898,7 +898,9 @@ function gcDraw(){var bd=document.getElementById('gcalbody');bd.innerHTML='';var
     bd.insertAdjacentHTML('beforeend',h+'</div></div>');}
 }
 document.getElementById('gcalbody').addEventListener('click',function(e){var c=e.target.closest('.gdy');if(!c)return;
-  document.getElementById(gcPx+'GDt').value=c.dataset.ymd;gcClose();garoon(gcPx);});
+  document.getElementById(gcPx+'GDt').value=c.dataset.ymd;gcClose();garoon(gcPx);
+  /* ＋早見表で開いている時は、右のPDFをその月のページへ（2026-11-29） */
+  try{if(window.parent!==window)window.parent.postMessage({type:'randen-hayami-date',ymd:c.dataset.ymd},'*');}catch(x){}});
 document.getElementById('gcPrev').onclick=function(){gcBase=new Date(gcBase.getFullYear(),gcBase.getMonth()-1,1);gcDraw();};
 document.getElementById('gcNext').onclick=function(){gcBase=new Date(gcBase.getFullYear(),gcBase.getMonth()+1,1);gcDraw();};
 document.getElementById('gcClose').onclick=gcClose;document.getElementById('gcalov').onclick=gcClose;

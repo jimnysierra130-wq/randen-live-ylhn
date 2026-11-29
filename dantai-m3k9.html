@@ -240,6 +240,10 @@ body{-webkit-text-size-adjust:100%;}
 .grbr{display:none;}
 .grrt input[type=time]{flex:0 1 110px;}
 @media(max-width:520px){.grbr{display:block;flex-basis:100%;height:0;}.grrt input[type=time]{flex:1 1 40%;}}
+.gnm{display:flex;gap:4px;}
+.gnm .gsch{flex:0 0 auto;max-width:46%;}
+.gnm input{flex:1 1 auto;}
+@media(max-width:520px){.gnm{flex-direction:column;}.gnm .gsch{max-width:none;}}
 </style>
 </head>
 <body>
@@ -305,7 +309,7 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grf">
     <label>乗車年月日<input type="date" id="gGDt"></label>
     <label>乗車種別<select id="gGRk"><option>混乗</option><option>貸切</option><option>その他</option></select></label>
-    <label class="w2">団体名<input id="gGNm" placeholder="〇〇小学校 6年生"></label>
+    <label class="w2">団体名<span class="gnm"><select id="gGSch" class="gsch"><option value="">学校を選ぶ（それ以外は右に手打ち）</option><option>宇多野小学校</option><option>嵐山小学校</option></select><input id="gGNm" placeholder="〇〇小学校 6年生／その他の団体名"></span></label>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
     <label>代表者 ☎<input id="gGTel" inputmode="tel" placeholder="075-000-0000"></label>
     <div class="w2 grrt"><span class="grl">往路</span><input id="gGA1" value="" placeholder="乗車駅"><span>〜</span><input id="gGA2" value="" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="gGA3"><span>〜</span><input type="time" id="gGA4"></div>
@@ -411,8 +415,8 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grh2">団体予約票・ガルーン用の文面<span class="grnote">この端末のブラウザにだけ一時保存（送信しない）</span></div>
   <div class="grf">
     <label>乗車年月日<input type="date" id="kGDt"></label>
-    <label>乗車種別<select id="kGRk"><option>貸切</option><option>その他</option></select></label>
-    <label class="w2">団体名<input id="kGNm" placeholder="〇〇小学校 6年生"></label>
+    <label>乗車種別<select id="kGRk"><option>貸切</option><option>混乗</option><option>その他</option></select></label>
+    <label class="w2">団体名<span class="gnm"><select id="kGSch" class="gsch"><option value="">学校を選ぶ（それ以外は右に手打ち）</option><option>宇多野小学校</option><option>嵐山小学校</option></select><input id="kGNm" placeholder="〇〇小学校 6年生／その他の団体名"></span></label>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 ☎<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
     <div class="w2 grrt"><span class="grl">往路</span><input id="kGA1" value="四条大宮" placeholder="乗車駅"><span>〜</span><input id="kGA2" value="嵐山" placeholder="降車駅"><span class="grbr"></span><span class="grl"></span><input type="time" id="kGA3"><span>〜</span><input type="time" id="kGA4"></div>
@@ -806,6 +810,11 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
       st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
     render();saveDraft();});
 });
+
+// 学校名プルダウン：選ぶと団体名の先頭に入る（学年などは続けて手打ち）
+['g','k'].forEach(function(px){var sc=document.getElementById(px+'GSch'),nm=document.getElementById(px+'GNm');
+  sc.addEventListener('change',function(){if(!sc.value)return;var rest=nm.value.replace(/^\S*(小学校|中学校|高等学校|高校|幼稚園|保育園)\s*/,'');
+    nm.value=sc.value+' '+rest; sc.value=''; nm.focus(); garoon(px);});});
 window.addEventListener('pagehide',saveDraft);
 loadDraft();
 render();

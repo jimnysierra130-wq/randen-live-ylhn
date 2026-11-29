@@ -307,6 +307,7 @@ body{-webkit-text-size-adjust:100%;}
 .grrow2 label{min-width:0;}
 @media(max-width:520px){.grrow2{grid-template-columns:1fr;}}
 .gnm .gsch.lsb,.grtop .gnm .gsch.lsb{flex:0 0 auto;width:auto;max-width:none;white-space:nowrap;font:inherit;font-size:12.5px;font-weight:700;color:#37474f;background:#eceff1;border:1px solid #cfd8dc;border-radius:6px;padding:3px 8px;cursor:pointer;}
+.gkari{margin-top:4px;}.gkari .gch{white-space:normal;line-height:1.4;}
 </style>
 </head>
 <body>
@@ -384,8 +385,9 @@ body{-webkit-text-size-adjust:100%;}
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に四条大宮駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に嵐山駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
-  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数連絡あり">当日乗車前に最終人数連絡あり</span><span class="gch" data-t="人数確定後に連絡あり">人数確定後に連絡あり</span><span class="gch" data-t="大人・小児の領収書は別々">大人・小児の領収書は別々</span><span class="gch" data-t="団体予約票送付済">団体予約票送付済</span><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
+  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数連絡あり">当日乗車前に最終人数連絡あり</span><span class="gch" data-t="人数確定後に連絡あり">人数確定後に連絡あり</span><span class="gch" data-t="大人・小児の領収書は別々">大人・小児の領収書は別々</span><span class="gch" data-t="団体予約票送付済">団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="gGMemo" rows="2"></textarea></label>
+  <div class="grc2 gkari" id="gGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
   <textarea class="grout" id="gGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="gGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="gGMsg"></span>
   <button type="button" class="grclr" id="gGClr">リセット（この予約の入力をすべて消す）</button>
@@ -494,8 +496,9 @@ body{-webkit-text-size-adjust:100%;}
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="kGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPay" data-opts="当日、乗車前に四条大宮駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に嵐山駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
-  <div class="grc2" id="kGChips"><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span><span class="gch" data-t="人数確定後に連絡あり">人数確定後に連絡あり</span><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
+  <div class="grc2" id="kGChips"><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span><span class="gch" data-t="人数確定後に連絡あり">人数確定後に連絡あり</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="kGMemo" rows="2"></textarea></label>
+  <div class="grc2 gkari" id="kGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
   <textarea class="grout" id="kGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="kGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="kGMsg"></span>
   <button type="button" class="grclr" id="kGClr">リセット（この予約の入力をすべて消す）</button>
@@ -849,6 +852,8 @@ function garoon(px){
   Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).forEach(function(e){bk.push(e.dataset.t);});
   var memo=(v('GMemo')||'').trim();
   if(bk.length||memo)L.push('【備　考】　'+bk.join('　')+(memo?(bk.length?'\n'+GIND:'')+memo.split(/\n/).join('\n'+GIND):''));
+  /* 仮予約の旨＝備考の下に独立した1行で（2026-11-29 ユーザー指示） */
+  var kr=document.querySelector('#'+px+'GKari .gch.on');if(kr)L.push(kr.dataset.t+'。');
   var go=document.getElementById(px+'GOut'); go.value=L.join('\n'); go.style.height='auto'; go.style.height=(go.scrollHeight+4)+'px';
   saveDraft();
 }
@@ -858,7 +863,7 @@ function saveDraft(){if(_restoring)return;try{
   var o={st:{mode:st.mode,gKind:st.gKind,gOw:st.gOw,kRy:st.kRy,kKt:st.kKt,kRc:st.kRc,kOp:st.kOp},n:{},f:{},c:{}};
   ['gAd','gCh','gHa','gHc','gHb','gKg','gKgc','kNn','kTb'].forEach(function(i){o.n[i]=document.getElementById(i).value;});
   ['g','k'].forEach(function(px){FLD.forEach(function(f){o.f[px+f]=document.getElementById(px+f).value;});
-    o.c[px]=Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).map(function(e){return e.dataset.t;});});
+    o.c[px]=Array.from(document.querySelectorAll('#'+px+'GChips .gch.on, #'+px+'GKari .gch.on')).map(function(e){return e.dataset.t;});});
   localStorage.setItem(SKEY,JSON.stringify(o));}catch(x){}}
 function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(x){}if(!o)return;_restoring=true;
   var pick=function(id,v){var el=document.getElementById(id);if(!el)return;el.querySelectorAll('.seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
@@ -867,11 +872,11 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     st.mode=o.st.mode||'g';}
   for(var i in (o.n||{})){var el=document.getElementById(i);if(el)el.value=o.n[i];}
   for(var f in (o.f||{})){var el2=document.getElementById(f);if(el2&&o.f[f]!==undefined)el2.value=o.f[f];}
-  ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});});
+  ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});});
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});
-  document.getElementById(px+'GChips').addEventListener('click',function(e){var t=e.target.closest('.gch');if(!t)return;t.classList.toggle('on');garoon(px);});
+  [px+'GChips',px+'GKari'].forEach(function(cid){document.getElementById(cid).addEventListener('click',function(e){var t=e.target.closest('.gch');if(!t)return;t.classList.toggle('on');garoon(px);});});
   document.getElementById(px+'GCp').addEventListener('click',function(){var o=document.getElementById(px+'GOut'),m=document.getElementById(px+'GMsg');
     var ok=function(){m.textContent='コピーしました＝ガルーンに貼り付けてください';setTimeout(function(){m.textContent='';},3000);};
     var fb=function(){o.removeAttribute('readonly');o.select();o.setSelectionRange(0,99999);try{document.execCommand('copy');ok();}catch(x){m.textContent='全文を選択しました＝長押しでコピーしてください';}o.setAttribute('readonly','');};
@@ -881,7 +886,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');},3000);return;}
     clearTimeout(armed);armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');
     FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=(el.type==='hidden')?'':(el.getAttribute('value')||''); /* hidden入力（乗車年月日）は値＝属性になるため空に戻す */if(el.tagName==='SELECT'){var di=0;Array.from(el.options).forEach(function(o,i){if(o.defaultSelected)di=i;});el.selectedIndex=di;}});
-    document.querySelectorAll('#'+px+'GChips .gch').forEach(function(e){e.classList.remove('on');});
+    document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch').forEach(function(e){e.classList.remove('on');});
     /* 計算の入力欄も初期状態へ（2026-11-29 ユーザー指示） */
     var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
     if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});

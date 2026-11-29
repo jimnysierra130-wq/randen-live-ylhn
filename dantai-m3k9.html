@@ -310,6 +310,10 @@ body{-webkit-text-size-adjust:100%;}
 .gkari{margin-top:4px;}.gkari .gch{white-space:normal;line-height:1.4;}
 /* 整合点検（2026-11-29）：PCでは往路・復路の駅と時刻を詰めて1行に（中央の空きをなくす） */
 @media(min-width:521px){.grrt .grbr,.grrt .grbr + .grl{display:none;}.grrt .tmc{flex:0 1 92px;}}
+/* 合計・お支払い金額の行（2026-11-29） */
+.gtrow{display:flex;justify-content:space-between;align-items:baseline;padding:5px 10px;margin-top:5px;border-top:1px solid #cfd8dc;font-weight:700;color:#37474f;font-size:13px;}
+.gtrow .v{font-size:15px;}
+.gtrow.gp{border-top:2px solid #455a64;font-size:14px;}.gtrow.gp .v{font-size:18px;color:#c62828;}
 </style>
 </head>
 <body>
@@ -360,8 +364,10 @@ body{-webkit-text-size-adjust:100%;}
   <div class="gchips" id="gChips"></div>
   <div class="gblk otn" id="gBA"><div class="glab">大人</div><div class="gf" id="gFA"></div><div class="gamt" id="gAA"></div></div>
   <div class="gblk ch" id="gBC"><div class="glab">小児</div><div class="gf" id="gFC"></div><div class="gamt" id="gAC"></div></div>
-  <div class="gblk aj" id="gBJ"><div class="glab">調整額</div><div class="gf" id="gFJ"></div><div class="gamt" id="gAJ"></div></div>
   <div class="gblk sp" id="gBS"><div class="glab">障がい者</div><div class="gf" id="gFS"></div><div class="gamt" id="gAS"></div></div>
+  <div class="gtrow gk" id="gBK"><span class="k" id="gKK">合計</span><span class="v" id="gAK"></span></div>
+  <div class="gblk aj" id="gBJ"><div class="glab">端数</div><div class="gf" id="gFJ"></div><div class="gamt" id="gAJ"></div></div>
+  <div class="gtrow gp" id="gBP"><span class="k">お支払い金額</span><span class="v" id="gAP"></span></div>
   <div class="gsum" id="gSumLine"></div>
   <div class="grh">領収書の書き方（お客様に選んでいただく）</div>
   <div class="grc">
@@ -721,7 +727,7 @@ function render(){
     document.getElementById('gFC').innerHTML=fC;document.getElementById('gAC').textContent=YEN(rawC);
     var bj=document.getElementById('gBJ');bj.style.display=adj>0?'':'none';
     var ajTo=(r.adA>0?'大人':'小児');
-    if(adj>0){document.getElementById('gFJ').innerHTML='合計の端数を10円単位に切上げ<br><span class="s">'+YEN(rawA+rawC)+' → '+YEN(r.sum)+'／'+ajTo+'の領収書に含めます</span>';document.getElementById('gAJ').textContent='＋'+YEN(adj);}
+    if(adj>0){document.getElementById('gFJ').innerHTML='10円単位に切上げ<br><span class="s">'+ajTo+'の領収書に含めます</span>';document.getElementById('gAJ').textContent='＋'+YEN(adj);}
     document.getElementById('gBA').classList.toggle('off',effAd===0);
     document.getElementById('gBC').classList.toggle('off',effCh===0);
     var bs=document.getElementById('gBS');bs.style.display=has?'':'none';
@@ -737,10 +743,13 @@ function render(){
         :'介護者の同伴がないため割引なし<br><span class="s">（団体の人数に含めて計算済み）</span>';
       document.getElementById('gAS').textContent=YEN(aS);
     }
+    /* 合計→端数→お支払い金額（2026-11-29 ユーザー指示：合計のあとに端数を足す形）。端数が無い時は「お支払い金額」1行 */
+    document.getElementById('gKK').textContent=adj>0?'合計':'お支払い金額';document.getElementById('gAK').textContent=YEN(TT-adj);
+    document.getElementById('gBK').classList.toggle('gp',adj===0);document.getElementById('gBP').style.display=adj>0?'':'none';document.getElementById('gAP').textContent=YEN(TT);
     var parts=[];
     if(rawA>0)parts.push({k:'otn',n:'大人',v:rawA});
     if(rawC>0)parts.push({k:'ch',n:'小児',v:rawC});
-    if(adj>0)parts.push({k:'aj',n:'調整額',v:adj});
+    if(adj>0)parts.push({k:'aj',n:'端数',v:adj});
     if(aS>0)parts.push({k:'sp',n:'障がい者',v:aS});
     var cats=[];
     if(aA>0)cats.push({k:'otn',n:'大人',v:aA,x:(r.adA>0&&adj>0)});
@@ -748,11 +757,11 @@ function render(){
     if(aS>0)cats.push({k:'sp',n:'障がい者',v:aS});
     document.getElementById('gBar').innerHTML=parts.map(function(c){return '<div style="flex:'+c.v+';background:var(--'+c.k+');"></div>';}).join('');
     document.getElementById('gChips').innerHTML=parts.map(function(c){return '<span class="gc '+c.k+'">'+c.n+' '+YEN(c.v)+'</span>';}).join('');
-    document.getElementById('gSumLine').innerHTML=parts.length>1
+    document.getElementById('gSumLine').innerHTML=false
       ?parts.map(function(c){return '<span style="color:var(--'+c.k+'T)">'+c.v.toLocaleString('ja-JP')+'</span>';}).join(' ＋ ')+' ＝ <b>'+YEN(TT)+'</b>':'';
     document.getElementById('gRA').textContent=YEN(TT);
     document.getElementById('gRB').innerHTML=cats.length>1
-      ?cats.map(function(c){return '<div class="rl"><span class="gc '+c.k+'">'+c.n+'</span>'+YEN(c.v)+(c.x?'<small>（調整額'+YEN(adj)+'含む）</small>':'')+'</div>';}).join('')
+      ?cats.map(function(c){return '<div class="rl"><span class="gc '+c.k+'">'+c.n+'</span>'+YEN(c.v)+(c.x?'<small>（端数'+YEN(adj)+'含む）</small>':'')+'</div>';}).join('')
       :'<div class="rd">1種類のみのため A と同じ金額</div>';
     var nt=[];
     if(aS>0&&(aA>0||aC>0)){

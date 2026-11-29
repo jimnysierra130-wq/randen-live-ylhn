@@ -816,6 +816,8 @@ function garoon(px){
   var v=function(id){return document.getElementById(px+id).value;};
   var L=[], bk=[];
   /* 並び＝乗車日→団体名→代表者→種別→人数→乗車区間→運賃(料金)→支払方法→備考（2026-11-29 ユーザー指定） */
+  /* 書き出し（2026-11-29 ユーザー指示）：団体タブ＝団体／貸切タブ＝貸切 */
+  L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の予約が入りました。');L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
   L.push('【団体名】　'+_sama(v('GNm')));
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　☎'+v('GTel').trim():''));

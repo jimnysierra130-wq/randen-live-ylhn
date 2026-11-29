@@ -839,7 +839,7 @@ function garoon(px){
     L.push(GIND+'領収書：一括の場合 '+YEN(d.TT)+(d.sep?'\n'+GIND+'　　　　分ける場合 '+rc.join('／'):''));
   }
   if(px==='k'&&KD){var k=KD,r=k.r2;
-    var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));if(r.ryu)pt.push('留置料 '+YEN(r.ryu));if(r.opt)pt.push('オプション '+YEN(r.opt));
+    var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));if(r.ryu)pt.push('留置料 '+YEN(r.ryu));/* オプションはまとめず1つずつ（2026-11-29 ユーザー指示） */var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on));if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm));
     L.push('【料　金】　（参考）合計 '+YEN(r.sum)+'\n'+GIND+'（'+pt.join('＋')+'）');
   }
   L.push('【支払方法】　'+v('GPay'));

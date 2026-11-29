@@ -10511,7 +10511,7 @@ function _buildSupBody(){
     else if(kab.length)html+=row('帷子駅長',barTm(kab.join('・'),_rt));
     var _ob=_SB.filter(function(e){return e.slot==='応援'&&!e.empty&&e.name;});/* 帷子応援＝応援がある日だけ行を足す 2026-10-30 */
     if(_ob.length){var _ot=OUEN_T[curDate.slice(0,7)]||OUEN_T['default'];var _oq=_ot.split('〜'),_os=_mnp(_oq[0]),_oe=_mnp(_oq[1]);html+=row('帷子応援',_tbar(_ob.map(function(e){return _sn(e.name);}).join('・'),_os,_oe,'subbar'));}/* 応援も休日出勤の代務＝赤 */
-    var _knS=_SB.filter(function(e){return e.slot==='訓練'&&!e.empty&&e.name;});['早出','居残'].forEach(function(h){var es=_knS.filter(function(e){return e.half===h;});if(!es.length)return;var nm=es.map(function(e){return _sn(e.name);}).join('・');var t=KUNREN_T[h];if(t){var q=t.split('〜'),s0=_mnp(q[0]),e0=_mnp(q[1]);html+=row('訓練'+(h==='居残'?'居残り':h),_tbar(nm,s0,e0,'subbar'));}else html+=row('訓練'+h,'<span style="color:#d63031">'+nm+'</span>');});/* 訓練の早出・居残り 2026-11-29 */
+    var _knS=_SB.filter(function(e){return e.slot==='訓練'&&!e.empty&&e.name;});var _knH='';['早出','居残'].forEach(function(h){var es=_knS.filter(function(e){return e.half===h;});if(!es.length)return;var nm=es.map(function(e){return _sn(e.name);}).join('・');var t=KUNREN_T[h];if(t){var q=t.split('〜'),s0=_mnp(q[0]),e0=_mnp(q[1]);_knH+=_tbar(nm,s0,e0,'subbar');}});if(_knH)html+=row('訓練',_knH);/* 訓練の早出・居残り＝1行（早出・居残りのバーを同じ行に並べる）2026-11-29ユーザー */
     var hk=['法定休日','その他休','非番','研修','年休'],SL={'法定休日':'法休','その他休':'他休'},hp=[];
     for(var x=0;x<hk.length;x++){if(hgr[hk[x]]){hp.push((SL[hk[x]]||hk[x])+'：'+hgr[hk[x]].join('・'));delete hgr[hk[x]];}}
     for(var kk in hgr){hp.push(kk+'：'+hgr[kk].join('・'));}

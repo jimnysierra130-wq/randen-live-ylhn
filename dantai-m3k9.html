@@ -385,7 +385,7 @@ body{-webkit-text-size-adjust:100%;}
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に四条大宮駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に嵐山駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
-  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数連絡あり">当日乗車前に最終人数連絡あり</span><span class="gch" data-t="人数確定後に連絡あり">人数確定後に連絡あり</span><span class="gch" data-t="大人・小児の領収書は別々">大人・小児の領収書は別々</span><span class="gch" data-t="団体予約票送付済">団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
+  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数連絡あり">当日乗車前に最終人数連絡あり</span><span class="gch" data-t="人数確定後に連絡あり">人数確定後に連絡あり</span><span class="gch" data-t="領収書は1枚で">領収書は1枚で</span><span class="gch" data-t="大人・小児の領収書は別々">大人・小児の領収書は別々</span><span class="gch" data-t="端数は大人に">端数は大人に</span><span class="gch" data-t="団体予約票送付済">団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="gGMemo" rows="2"></textarea></label>
   <div class="grc2 gkari" id="gGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
   <textarea class="grout" id="gGOut" rows="12" readonly></textarea>
@@ -876,7 +876,10 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});
-  [px+'GChips',px+'GKari'].forEach(function(cid){document.getElementById(cid).addEventListener('click',function(e){var t=e.target.closest('.gch');if(!t)return;t.classList.toggle('on');garoon(px);});});
+  [px+'GChips',px+'GKari'].forEach(function(cid){document.getElementById(cid).addEventListener('click',function(e){var t=e.target.closest('.gch');if(!t)return;t.classList.toggle('on');
+    /* 「領収書は1枚で」と「大人・小児の領収書は別々」はどちらか一方だけ */
+    var EX={'領収書は1枚で':'大人・小児の領収書は別々','大人・小児の領収書は別々':'領収書は1枚で'};if(t.classList.contains('on')&&EX[t.dataset.t]){var o=document.querySelector('#'+px+'GChips .gch[data-t="'+EX[t.dataset.t]+'"]');if(o)o.classList.remove('on');}
+    garoon(px);});});
   document.getElementById(px+'GCp').addEventListener('click',function(){var o=document.getElementById(px+'GOut'),m=document.getElementById(px+'GMsg');
     var ok=function(){m.textContent='コピーしました＝ガルーンに貼り付けてください';setTimeout(function(){m.textContent='';},3000);};
     var fb=function(){o.removeAttribute('readonly');o.select();o.setSelectionRange(0,99999);try{document.execCommand('copy');ok();}catch(x){m.textContent='全文を選択しました＝長押しでコピーしてください';}o.setAttribute('readonly','');};

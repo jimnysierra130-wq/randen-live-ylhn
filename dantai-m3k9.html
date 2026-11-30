@@ -1130,7 +1130,7 @@ window.jkOpen=function(fid,btn){var m=/^(g)G([AB])([357])$/.exec(fid);if(!m)retu
   document.getElementById('jkttl').textContent=JK.S[A].replace('・立命館大学衣笠キャンパス前','')+' → '+JK.S[B].replace('・立命館大学衣笠キャンパス前','')+'（'+d+'ダイヤ）';
   var box=document.getElementById('jkls');box.innerHTML='';var hr=-1,row=null,first=null,sel=null;
   R.forEach(function(x){var h=Math.floor(x.dep/60)%24;if(h!==hr){hr=h;var hd=document.createElement('div');hd.className='jkh';hd.textContent=h+'時';box.appendChild(hd);row=document.createElement('div');row.className='jkr';box.appendChild(row);}
-    var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻 '+hm(x.kd)+'発に乗換</i>':'');
+    var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻'+hm(x.kd)+'発で乗換</i>':'');
     if(L==='B'&&lim&&x.dep<tmin(lim)){bt.disabled=true;bt.classList.add('pre');bt.title='往路の到着（'+lim+'）より前';}
     if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&(L==='B'&&lim?x.dep>=tmin(lim):h>=9))first=hd0(row);
     bt.onclick=function(){var t3=document.getElementById(px+'G'+L+NN),t4=document.getElementById(px+'G'+L+(NN+1));t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
@@ -1184,5 +1184,13 @@ function fmt(v){var z=v.replace(/[０-９]/g,function(c){return String.fromCharC
   return v;}
 ['gGTel','kGTel'].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.addEventListener('change',function(){var n=fmt(e.value);if(n!==e.value){e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}));}});});
 window._telFmt=fmt;})();</script>
+<style>/* 選択パネルを一回り小さく（2026-12-01 ユーザー指示） */
+#stpn{max-width:440px}#sttl,#lstl,#tmtl,#jktl{font-size:13px;padding:5px 9px}#stx,#lsx,#tmx,#jkx{font-size:13px;padding:1px 8px}
+#stgr{gap:6px;padding:6px}.stcol{gap:3px}.sthd{font-size:11px;padding:2px}.stbt{font-size:12.5px;padding:4px 3px}
+#lspn{max-width:340px}#lsls{gap:4px;padding:7px}.lsbt{font-size:13px;padding:5px 8px}
+#tmpn{max-width:360px}.tmlb{font-size:11px;padding:6px 8px 2px}#tmhg,#tmmg{gap:3px;padding:0 8px}.tmh,.tmm{font-size:13px;padding:5px 0}
+#jkpn{max-width:480px}.jkr{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:3px}.jkb{font-size:11px;padding:3px 6px}.jkb b{font-size:13.5px}.jkb span{font-size:11px}.jkb i{font-size:10px;white-space:nowrap;letter-spacing:-.3px}.jkh{font-size:11px;margin:4px 0 2px}
+#stnt,#lsnt,#tmnt,#jknt{font-size:10.5px}
+</style>
 </body>
 </html>

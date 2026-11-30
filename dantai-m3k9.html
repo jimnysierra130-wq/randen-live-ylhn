@@ -320,6 +320,7 @@ body{-webkit-text-size-adjust:100%;}
 .colL .card>.calcrst+.lbl{margin-top:2px;}
 .grc .rl small.spac{color:#5e35b1;}
 .grtop .gnm .gsch.lsb{padding:3px 6px;}
+.grwarn{color:#c62828;font-weight:800;font-size:12.5px;background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:4px 8px;}
 </style>
 </head>
 <body>
@@ -397,6 +398,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grdia" id="gGDia"></div>
     <div class="w2 grrt"><span class="grl">往路</span><span class="cmb"><input id="gGA1" value="" placeholder="乗車駅"><button type="button" class="cmbp stb" data-for="gGA1" aria-label="駅を一覧から選ぶ">▼</button></span><span>〜</span><span class="cmb"><input id="gGA2" value="" placeholder="降車駅"><button type="button" class="cmbp stb" data-for="gGA2" aria-label="駅を一覧から選ぶ">▼</button></span><span class="grbr"></span><span class="grl"></span><span class="cmb tmc"><input id="gGA3" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="gGA3" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="gGA4" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="gGA4" aria-label="時刻を選ぶ">▼</button></span></div>
     <div class="w2 grrt"><span class="grl">復路</span><span class="cmb"><input id="gGB1" value="" placeholder="乗車駅"><button type="button" class="cmbp stb" data-for="gGB1" aria-label="駅を一覧から選ぶ">▼</button></span><span>〜</span><span class="cmb"><input id="gGB2" value="" placeholder="降車駅"><button type="button" class="cmbp stb" data-for="gGB2" aria-label="駅を一覧から選ぶ">▼</button></span><span class="grbr"></span><span class="grl"></span><span class="cmb tmc"><input id="gGB3" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="gGB3" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="gGB4" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="gGB4" aria-label="時刻を選ぶ">▼</button></span></div>
+    <div class="w2 grwarn" id="gGWarn" style="display:none;"></div>
     <div class="grrow2">
     <label>雨天の場合<span class="cmb"><input id="gGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="gGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に四条大宮駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に嵐山駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
@@ -509,6 +511,7 @@ body{-webkit-text-size-adjust:100%;}
     <label>代表者 TEL<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
     <div class="w2 grrt"><span class="grl">往路</span><span class="cmb"><input id="kGA1" value="四条大宮" placeholder="乗車駅"><button type="button" class="cmbp stb" data-for="kGA1" aria-label="駅を一覧から選ぶ">▼</button></span><span>〜</span><span class="cmb"><input id="kGA2" value="嵐山" placeholder="降車駅"><button type="button" class="cmbp stb" data-for="kGA2" aria-label="駅を一覧から選ぶ">▼</button></span><span class="grbr"></span><span class="grl"></span><span class="cmb tmc"><input id="kGA3" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGA3" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="kGA4" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGA4" aria-label="時刻を選ぶ">▼</button></span></div>
     <div class="w2 grrt"><span class="grl">復路</span><span class="cmb"><input id="kGB1" value="嵐山" placeholder="乗車駅"><button type="button" class="cmbp stb" data-for="kGB1" aria-label="駅を一覧から選ぶ">▼</button></span><span>〜</span><span class="cmb"><input id="kGB2" value="四条大宮" placeholder="降車駅"><button type="button" class="cmbp stb" data-for="kGB2" aria-label="駅を一覧から選ぶ">▼</button></span><span class="grbr"></span><span class="grl"></span><span class="cmb tmc"><input id="kGB3" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGB3" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="kGB4" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGB4" aria-label="時刻を選ぶ">▼</button></span></div>
+    <div class="w2 grwarn" id="kGWarn" style="display:none;"></div>
     <div class="grrow2">
     <label>雨天の場合<span class="cmb"><input id="kGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="kGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="kGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPay" data-opts="当日、乗車前に四条大宮駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に嵐山駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
@@ -867,6 +870,10 @@ function garoon(px){
   var rtOn=(px==='g')?(st.gOw===2):(st.kKt>=2),rw=document.getElementById(px+'GB1').closest('.grrt');if(rw)rw.style.display=rtOn?'':'none'; /* 片道は復路の行を隠す（2026-11-29） */
   var r1=_route(px,'GA'),r2=_route(px,'GB');
   if(!rtOn)r2=''; /* 片道は復路を出さない（復路の行も隠している） */
+  /* 往路の到着より前に復路が出発していないか（2026-12-01 ユーザー指摘＝往路12:48着なのに復路12:33発） */
+  var wn=document.getElementById(px+'GWarn'),a4=v('GA4')||v('GA3'),b3=v('GB3'),wt='';
+  if(rtOn&&a4&&b3&&/^\d\d:\d\d$/.test(a4)&&/^\d\d:\d\d$/.test(b3)&&b3<a4)wt='⚠ 復路の発車（'+b3+'）が、往路の'+(v('GA4')?'到着':'発車')+'（'+a4+'）より前です。時刻を選び直してください。';
+  if(wn){wn.textContent=wt;wn.style.display=wt?'':'none';}
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路 '+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路 '+r2:''));
   if(px==='g'&&GD){var d=GD;
     L.push('【運　賃】　【参考】総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
@@ -1052,15 +1059,16 @@ function fire(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEv
 window.jkOpen=function(fid,btn){var m=/^(g)G([AB])3$/.exec(fid);if(!m)return false; /* 時刻表は団体のみ。貸切は臨時ダイヤなので従来どおり5分単位（2026-11-29 ユーザー指示） */var px=m[1],L=m[2];
   var a=document.getElementById(px+'G'+L+'1').value,b=document.getElementById(px+'G'+L+'2').value,A=sidx(a),B=sidx(b);
   if(A<0||B<0||A===B)return false;var d=dia(px),R=route(d,A,B);if(!R.length)return false;
-  var cur=document.getElementById(fid).value;
+  var cur=document.getElementById(fid).value;var lim=(L==='B')?(document.getElementById(px+'GA4').value||document.getElementById(px+'GA3').value):'';
   document.getElementById('jkttl').textContent=JK.S[A].replace('・立命館大学衣笠キャンパス前','')+' → '+JK.S[B].replace('・立命館大学衣笠キャンパス前','')+'（'+d+'ダイヤ）';
   var box=document.getElementById('jkls');box.innerHTML='';var hr=-1,row=null,first=null,sel=null;
   R.forEach(function(x){var h=Math.floor(x.dep/60)%24;if(h!==hr){hr=h;var hd=document.createElement('div');hd.className='jkh';hd.textContent=h+'時';box.appendChild(hd);row=document.createElement('div');row.className='jkr';box.appendChild(row);}
     var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻 '+hm(x.kd)+'発に乗換</i>':'');
-    if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&h>=9)first=hd0(row);
+    if(L==='B'&&lim&&hm(x.dep)<lim){bt.disabled=true;bt.classList.add('pre');bt.title='往路の到着（'+lim+'）より前';}
+    if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&(L==='B'&&lim?hm(x.dep)>=lim:h>=9))first=hd0(row);
     bt.onclick=function(){var t3=document.getElementById(px+'G'+L+'3'),t4=document.getElementById(px+'G'+L+'4');t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
   function hd0(r){return r.previousSibling;}
-  document.getElementById('jknt').innerHTML='※'+(R.some(function(x){return x.kd!==undefined;})?'帷子ノ辻で'+XFER+'分以上の乗換えでつないでいます。':'')+'時刻表＝現行ダイヤ（'+JK.asof+'のデータ）。<button type="button" id="jk5">時刻表にない時刻を入れる（5分単位）</button>';
+  document.getElementById('jknt').innerHTML=(L==='B'&&lim?'<b style="color:#c62828">薄い時刻＝往路の到着（'+lim+'）より前のため選べません。</b><br>':'')+'※'+(R.some(function(x){return x.kd!==undefined;})?'帷子ノ辻で'+XFER+'分以上の乗換えでつないでいます。':'')+'時刻表＝現行ダイヤ（'+JK.asof+'のデータ）。<button type="button" id="jk5">時刻表にない時刻を入れる（5分単位）</button>';
   document.getElementById('jk5').onclick=function(){cl();window._jkSkip=true;btn.click();};
   ov.hidden=false;var tg=sel||first;if(tg)setTimeout(function(){tg.scrollIntoView({block:sel?'center':'start'});},0);return true;};
 jkDiaRender('g');
@@ -1083,7 +1091,7 @@ window.jkResyncAll=function(){setTimeout(function(){jkResync('A');jkResync('B');
 #jkls{overflow:auto;padding:4px 10px 8px}.jkh{font-size:12px;font-weight:800;color:#3c4f8f;margin:6px 0 2px;border-bottom:1px solid #dfe3f0}
 .jkr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px}
 .jkb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:12px;padding:4px 7px;border-radius:6px;border:1px solid #c9d0e6;background:#f5f7fd;cursor:pointer;color:#1b2a3a;line-height:1.3}
-.jkb em{font-style:normal}.jkb b{font-size:15px}.jkb span{font-size:11.5px;color:#455a64}.jkb i{font-style:normal;font-size:10.5px;color:#8a6d00}.jkb.on{outline:2px solid #e0a000}
+.jkb em{font-style:normal}.jkb b{font-size:15px}.jkb span{font-size:11.5px;color:#455a64}.jkb i{font-style:normal;font-size:10.5px;color:#8a6d00}.jkb.on{outline:2px solid #e0a000}.jkb.pre{opacity:.35;cursor:not-allowed}
 #jknt{font-size:11px;color:#667;padding:6px 10px 10px;border-top:1px solid #eee}#jk5{margin-left:4px;font-size:11.5px;border:1px solid #c9d0e6;background:#eef1f8;border-radius:6px;padding:2px 8px;cursor:pointer}
 .grdia{font-size:11.5px;color:#455a64;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.grdia b.dw{color:#1f6b54}.grdia b.dh{color:#c0392b}.grdia .dn{color:#90a4ae}
 .grdia .dsw{font-size:11px;border:1px solid #cfd8dc;background:#eceff1;border-radius:6px;padding:1px 7px;cursor:pointer;color:#455a64}

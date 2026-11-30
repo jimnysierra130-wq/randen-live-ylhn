@@ -1042,7 +1042,8 @@ function autoDia(ymd){if(!ymd)return '平日';var p=ymd.split('-'),d=new Date(+p
 function dia(px){var ymd=document.getElementById(px+'GDt').value;if(ymd!==LD[px]){LD[px]=ymd;OVR[px]=null;}return OVR[px]||autoDia(ymd);}
 window.jkDiaRender=function(px){if(px!=='g')return;var el=document.getElementById(px+'GDia');if(!el)return;var ymd=document.getElementById(px+'GDt').value,d=dia(px);
   el.innerHTML='時刻表：<b class="'+(d==='休日'?'dh':'dw')+'">'+d+'ダイヤ</b><span class="dn">'+(OVR[px]?'（手で切替）':ymd?'（乗車日から自動）':'（乗車日未入力＝平日）')+'</span><button type="button" class="dsw">'+(d==='平日'?'休日':'平日')+'ダイヤに切替</button>';
-  el.querySelector('.dsw').onclick=function(){OVR[px]=(d==='平日'?'休日':'平日');jkDiaRender(px);};};
+  el.querySelector('.dsw').onclick=function(){OVR[px]=(d==='平日'?'休日':'平日');jkDiaRender(px);if(window.jkResyncAll)jkResyncAll();};
+  if(el.dataset.d&&el.dataset.d!==d&&window.jkResyncAll)jkResyncAll();el.dataset.d=d;};
 /* 一覧パネル */
 var ov=document.createElement('div');ov.id='jkov';ov.hidden=true;ov.innerHTML='<div id="jkpn"><div id="jktl"><span id="jkttl"></span><button type="button" id="jkx" aria-label="閉じる">✕</button></div><div id="jkls"></div><div id="jknt"></div></div>';
 document.body.appendChild(ov);var cl=function(){ov.hidden=true;};
@@ -1063,6 +1064,16 @@ window.jkOpen=function(fid,btn){var m=/^(g)G([AB])3$/.exec(fid);if(!m)return fal
   document.getElementById('jk5').onclick=function(){cl();window._jkSkip=true;btn.click();};
   ov.hidden=false;var tg=sel||first;if(tg)setTimeout(function(){tg.scrollIntoView({block:sel?'center':'start'});},0);return true;};
 jkDiaRender('g');
+/* 駅・ダイヤを変えたら発着時刻を時刻表で入れ直す（2026-12-01 ユーザー指摘＝車折神社12:17発→宇多野「12:26着」は、降車駅を変える前の到着時刻が残っていた）。
+   同じ発車時刻の列車があれば到着だけ入れ直し、無ければ発・着とも空にして選び直してもらう */
+function jkResync(L){var g=function(i){return document.getElementById('gG'+L+i);},t3=g('3'),t4=g('4');if(!t3.value&&!t4.value)return;
+  var A=sidx(g('1').value),B=sidx(g('2').value);if(A<0||B<0||A===B)return;var R=route(dia('g'),A,B);if(!R.length)return;
+  var hit=null;R.forEach(function(x){if(hm(x.dep)===t3.value)hit=x;});
+  var n3=hit?t3.value:'',n4=hit?hm(hit.arr):'';if(n3===t3.value&&n4===t4.value)return;
+  t3.value=n3;t4.value=n4;fire(t3);fire(t4);}
+window.jkResyncAll=function(){setTimeout(function(){jkResync('A');jkResync('B');},0);};
+['GA1','GA2','GB1','GB2'].forEach(function(f){var el=document.getElementById('g'+f);el.addEventListener('change',jkResyncAll);});
+
 })();
 </script>
 <style>#jkov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px}#jkov[hidden]{display:none}

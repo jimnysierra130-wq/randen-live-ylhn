@@ -321,6 +321,7 @@ body{-webkit-text-size-adjust:100%;}
 .grc .rl small.spac{color:#5e35b1;}
 .grtop .gnm .gsch.lsb{padding:3px 6px;}
 .grwarn{color:#c62828;font-weight:800;font-size:12.5px;background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:4px 8px;}
+.nchg{margin:3px 0 2px;text-align:right;}.nchg .gch.on{background:#c62828;border-color:#c62828;color:#fff;}
 </style>
 </head>
 <body>
@@ -344,6 +345,7 @@ body{-webkit-text-size-adjust:100%;}
   <div style="height:6px"></div>
   <div class="numrow"><span class="nm">小児（幼児1〜6歳未満もここに含める）</span>
     <button data-t="gCh" data-d="-1">−</button><input id="gCh" type="number" min="0" value="0"><button data-t="gCh" data-d="1">＋</button></div>
+  <div class="nchg" id="gNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div>
   <div class="lbl">片道・往復</div>
   <div class="segs" id="gOw"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div></div>
   <div class="sublbl">そのうち 障がい者のお客様（内訳を記入）※入力するのは<b>第1種（身体・療育）／精神1級の方だけ</b>（第2種・精神2〜3級は線内割引なし＝入力しない）。割引は<b>介護者同伴が条件</b>＝同伴ペア分のみ5割引で別計算・単独の方は割引なし（団体側で通常運賃として自動計算）</div>
@@ -472,6 +474,7 @@ body{-webkit-text-size-adjust:100%;}
   <div class="lbl">乗車人数（大人・小児・幼児(1歳以上)合わせて／乳児(1歳未満)は含めない／<b style="color:#c62828;">障がい者・介護者も同じ運賃で人数に含める＝割引なし</b>）</div>
   <div class="numrow"><span class="nm">人数</span>
     <button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div>
+  <div class="nchg" id="kNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div>
   <div class="lbl">行　程（四条大宮〜嵐山）</div>
   <div class="segs" id="kKt"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div><div class="seg" data-v="3">1.5往復</div><div class="seg" data-v="4">2往復</div></div>
   <div class="lbl">留置時間（嵐山）</div>
@@ -865,8 +868,9 @@ function garoon(px){
   if(px==='g'&&GD){var d=GD;
     L.push('【種　別】　'+(d.KN.replace('団体',''))+'／'+v('GRk'));
     L.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
+    if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'★人数は変更の可能性あり');
   }
-  if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');L.push('【人　数】　'+KD.nn+'名');}
+  if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');L.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'★人数は変更の可能性あり');}
   var rtOn=(px==='g')?(st.gOw===2):(st.kKt>=2),rw=document.getElementById(px+'GB1').closest('.grrt');if(rw)rw.style.display=rtOn?'':'none'; /* 片道は復路の行を隠す（2026-11-29） */
   var r1=_route(px,'GA'),r2=_route(px,'GB');
   if(!rtOn)r2=''; /* 片道は復路を出さない（復路の行も隠している） */
@@ -911,7 +915,7 @@ function saveDraft(){if(_restoring)return;try{
   var o={st:{mode:st.mode,gKind:st.gKind,gOw:st.gOw,kRy:st.kRy,kKt:st.kKt,kRc:st.kRc,kOp:st.kOp},n:{},f:{},c:{}};
   ['gAd','gCh','gHa','gHc','gHb','gKg','gKgc','kNn','kTb'].forEach(function(i){o.n[i]=document.getElementById(i).value;});
   ['g','k'].forEach(function(px){FLD.forEach(function(f){o.f[px+f]=document.getElementById(px+f).value;});
-    o.c[px]=Array.from(document.querySelectorAll('#'+px+'GChips .gch.on, #'+px+'GKari .gch.on')).map(function(e){return e.dataset.t;});});
+    o.c[px]=Array.from(document.querySelectorAll('#'+px+'GChips .gch.on, #'+px+'GKari .gch.on, #'+px+'Nchg .gch.on')).map(function(e){return e.dataset.t;});});
   localStorage.setItem(SKEY,JSON.stringify(o));}catch(x){}}
 function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(x){}if(!o)return;_restoring=true;
   var pick=function(id,v){var el=document.getElementById(id);if(!el)return;el.querySelectorAll('.seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
@@ -920,11 +924,11 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     st.mode=o.st.mode||'g';}
   for(var i in (o.n||{})){var el=document.getElementById(i);if(el)el.value=o.n[i];}
   for(var f in (o.f||{})){var el2=document.getElementById(f);if(el2&&o.f[f]!==undefined)el2.value=o.f[f];}
-  ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});});
+  ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});});
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});
-  [px+'GChips',px+'GKari'].forEach(function(cid){document.getElementById(cid).addEventListener('click',function(e){var t=e.target.closest('.gch');if(!t)return;t.classList.toggle('on');
+  [px+'GChips',px+'GKari',px+'Nchg'].forEach(function(cid){document.getElementById(cid).addEventListener('click',function(e){var t=e.target.closest('.gch');if(!t)return;t.classList.toggle('on');
     /* 「領収書は1枚で」と「大人・小児の領収書は別々」はどちらか一方だけ */
     var EX={'領収書は1枚で':'大人・小児の領収書は別々','大人・小児の領収書は別々':'領収書は1枚で'};if(t.classList.contains('on')&&EX[t.dataset.t]){var o=document.querySelector('#'+px+'GChips .gch[data-t="'+EX[t.dataset.t]+'"]');if(o)o.classList.remove('on');}
     garoon(px);});});
@@ -937,7 +941,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');},3000);return;}
     clearTimeout(armed);armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');
     FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=(el.type==='hidden')?'':(el.getAttribute('value')||''); /* hidden入力（乗車年月日）は値＝属性になるため空に戻す */if(el.tagName==='SELECT'){var di=0;Array.from(el.options).forEach(function(o,i){if(o.defaultSelected)di=i;});el.selectedIndex=di;}});
-    document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch').forEach(function(e){e.classList.remove('on');});
+    document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.remove('on');});
     /* 計算の入力欄も初期状態へ（2026-11-29 ユーザー指示） */
     var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
     if(px==='g'){['gAd','gCh','gHa','gHc','gHb','gKg','gKgc'].forEach(function(i){document.getElementById(i).value=0;});

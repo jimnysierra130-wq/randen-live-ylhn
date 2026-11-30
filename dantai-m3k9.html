@@ -323,6 +323,7 @@ body{-webkit-text-size-adjust:100%;}
 .grwarn{color:#c62828;font-weight:800;font-size:12.5px;background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:4px 8px;}
 .nchg{margin:3px 0 2px;text-align:right;}.nchg .gch.on{background:#c62828;border-color:#c62828;color:#fff;}
 .grc .rl b.rt3{font-size:14px;color:#c62828;}.grc .rl small{margin-left:1px;}
+.gkp .kow{font-size:12px;font-weight:800;color:#b34700;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -720,7 +721,7 @@ function render(){
     var OW=(st.gOw===1?'片道':'往復'), bA=(st.gOw===1?250:500), bC=(st.gOw===1?120:240);
     var KN=(st.gKind==='ippan'?'一般':'学生')+'団体';
     var spN=sp.adD+sp.chD+sp.hbD+sp.pair;
-    var kp=[['種別',r.rate>0?KN:'団体扱いなし',r.rate>0?'':'24名以下＝通常運賃'],
+    var kp=[['種別',(r.rate>0?KN:'団体扱いなし')+'<span class="kow">（'+OW+'）</span>', /* 片道・往復も併記（2026-12-01） */r.rate>0?'':'24名以下＝通常運賃'],
       ['割引率',r.rate>0?r.rate+'割引':'なし',(r.tot>299?'300名以上':r.tot>99?'100〜299名':r.tot>24?'25〜99名':'24名以下')+'（'+(st.gKind==='ippan'?'一般':'学生')+'）'],
       ['無賃',r.muchin+'名',r.muchin>0?'大人から充当':''],
       ['計算人数',r.tot+'名'+(r.muchin>0?'<span class="kx">うち無賃'+r.muchin+'名＝運賃は'+(r.adA+r.chA)+'名分</span>':''),'大人'+effAd+'・小児'+effCh+(spN>0?'（総数'+(ad+ch)+'−障がい者別計算'+spN+'）':'')],

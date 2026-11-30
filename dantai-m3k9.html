@@ -322,6 +322,7 @@ body{-webkit-text-size-adjust:100%;}
 .grtop .gnm .gsch.lsb{padding:3px 6px;}
 .grwarn{color:#c62828;font-weight:800;font-size:12.5px;background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:4px 8px;}
 .nchg{margin:3px 0 2px;text-align:right;}.nchg .gch.on{background:#c62828;border-color:#c62828;color:#fff;}
+.grc .rl b.rt3{font-size:14px;color:#c62828;}
 </style>
 </head>
 <body>
@@ -785,8 +786,10 @@ function render(){
     var kgA=sp.kgAdU*sp.ua, kgC=sp.kgChU*sp.uc, hon=sp.adD*sp.ua+sp.chD*sp.uc, c3=(kgA>0);
     document.getElementById('gRCw').style.display=c3?'':'none';
     if(c3){var L3=[];
-      L3.push('<div class="rl"><span class="gc otn">大人</span>'+YEN(aA+kgA)+'<small>（介護者'+sp.kgAdU+'名分'+YEN(kgA)+(r.adA>0&&adj>0?'・端数'+YEN(adj):'')+'含む）</small></div>');
-      if(aC+kgC>0)L3.push('<div class="rl"><span class="gc ch">小児</span>'+YEN(aC+kgC)+(kgC>0||(r.adA===0&&adj>0)?'<small>（'+[kgC>0?'介護者'+sp.kgChU+'名分'+YEN(kgC):'',(r.adA===0&&adj>0)?'端数'+YEN(adj):''].filter(Boolean).join('・')+'含む）</small>':'')+'</div>');
+      /* 「大人の料金＋介護者の料金＝合計」の式で見せる（2026-12-01 ユーザー提案） */
+      var hA=(r.adA>0&&adj>0)?'<small>（端数'+YEN(adj)+'含む）</small>':'', hC=(r.adA===0&&adj>0)?'<small>（端数'+YEN(adj)+'含む）</small>':'';
+      L3.push('<div class="rl"><span class="gc otn">大人</span>'+(aA>0?YEN(aA)+'＋':'')+'介護者（大人'+sp.kgAdU+'名）'+YEN(kgA)+'＝<b class="rt3">'+YEN(aA+kgA)+'</b>'+hA+'</div>');
+      if(aC+kgC>0)L3.push('<div class="rl"><span class="gc ch">小児</span>'+(kgC>0?(aC>0?YEN(aC)+'＋':'')+'介護者（小児'+sp.kgChU+'名）'+YEN(kgC)+'＝<b class="rt3">'+YEN(aC+kgC)+'</b>':YEN(aC))+hC+'</div>');
       if(hon>0)L3.push('<div class="rl"><span class="gc sp">障がい者ご本人</span>'+YEN(hon)+spAC(sp.adD,sp.chD)+'</div>');
       else L3.push('<div class="rd">障がい者ご本人は無賃（6歳未満）のため領収書なし</div>');
       document.getElementById('gRC').innerHTML=L3.join('');}

@@ -941,9 +941,9 @@ function garoon(px){
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
   Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).forEach(function(e){var t=e.dataset.t;
     if(t==='領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）'&&px==='g'&&GD&&GD.sp){var q=GD.sp,kA=q.kgAdU*q.ua,kC=q.kgChU*q.uc,hn=q.adD*q.ua+q.chD*q.uc; /* 3枚の内訳金額も入れる（領収書の書き方3と同じ計算） */
-      var p3=[];if(GD.aA+kA>0)p3.push('大人'+YEN(GD.aA+kA)+(kA>0?'（介護者分'+YEN(kA)+'含む）':''));if(GD.aC+kC>0)p3.push('小児'+YEN(GD.aC+kC)+(kC>0?'（介護者分'+YEN(kC)+'含む）':''));if(hn>0)p3.push('障がい者ご本人'+YEN(hn));
-      if(kA>0)t='領収書は'+p3.length+'枚：'+p3.join('／');}
-    var g=/領収書|端数/.test(t)?'領収書':/検討中|未定/.test(t)?'検討中・未定':/済$/.test(t)?'処理済':'連絡';CG[g].push(t);});
+      var p3=[];if(GD.aA+kA>0)p3.push('大人'+YEN(GD.aA+kA)+(kA>0?'（介護者分'+YEN(kA)+'含む）':''));if(GD.aC+kC>0)p3.push('小児'+YEN(GD.aC+kC)+(kC>0?'（介護者分'+YEN(kC)+'含む）':''));if(hn>0)p3.push('障がい者ご本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
+      if(kA>0)t=p3.length+'枚（'+p3.join('／')+'）';}
+    var g=/領収書|端数/.test(e.dataset.t)?'領収書':/検討中|未定/.test(t)?'検討中・未定':/済$/.test(t)?'処理済':'連絡';CG[g].push(t);});
   ['連絡','検討中・未定','領収書'].forEach(function(g){if(CG[g].length)BL.push(g+'：'+CG[g].join('／'));});
   var memo=(v('GMemo')||'').trim(); if(memo)memo.split(/\n/).forEach(function(x){x=x.trim();if(x)BL.push(x.replace(/^[・･]\s*/,''));});
   if(CG['処理済'].length)BL.push(CG['処理済'].join('／')); /* 「処理済：」の見出しは付けない（2026-12-01 ユーザー指示） */

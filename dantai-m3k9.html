@@ -742,11 +742,11 @@ function render(){
     var bs=document.getElementById('gBS');bs.style.display=has?'':'none';
     if(has){
       var sl=[];
-      if(sp.adD>0)sl.push('ご本人 大人 '+YEN(sp.ua)+' × '+sp.adD+'名');
-      if(sp.chD>0)sl.push('ご本人 小児 '+YEN(sp.uc)+' × '+sp.chD+'名');
+      if(sp.adD>0)sl.push('ご本人 大人 '+YEN(sp.ua)+' × '+sp.adD+'名＝<b>'+YEN(sp.ua*sp.adD)+'</b>');
+      if(sp.chD>0)sl.push('ご本人 小児 '+YEN(sp.uc)+' × '+sp.chD+'名＝<b>'+YEN(sp.uc*sp.chD)+'</b>');
       if(sp.hbD>0)sl.push('ご本人 6歳未満 '+sp.hbD+'名（無賃）');
-      if(sp.kgAdU>0)sl.push('介護者 大人 '+YEN(sp.ua)+' × '+sp.kgAdU+'名');
-      if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名');
+      if(sp.kgAdU>0)sl.push('介護者 大人 '+YEN(sp.ua)+' × '+sp.kgAdU+'名＝<b>'+YEN(sp.ua*sp.kgAdU)+'</b>');
+      if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名＝<b>'+YEN(sp.uc*sp.kgChU)+'</b>');
       document.getElementById('gFS').innerHTML=sp.pair>0
         ?sl.join('<br>')+'<br><span class="s">（'+OW+YEN(bA)+'・'+YEN(bC)+'の5割引・10円未満切上げ／介護者同伴のペア分だけ団体とは別計算）</span>'
         :'介護者の同伴がないため割引なし<br><span class="s">（団体の人数に含めて計算済み）</span>';

@@ -894,7 +894,7 @@ function garoon(px){
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');NIN.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');}
   var rtOn=(px==='g')?(st.gOw===2):(st.kKt>=2),rw=document.getElementById(px+'GB1').closest('.grrt');if(rw)rw.style.display=rtOn?'':'none'; /* 片道は復路の行を隠す（2026-11-29） */
   /* 分乗（組に分かれて乗る）＝②③の時刻があれば「①②③」で並べる（2026-12-01 ユーザー指示） */
-  grxShow(px);
+  if(window.grxShow)grxShow(px,(px==='g')?(st.gOw===2):(st.kKt>=2));
   var _grp=function(L){var g=[[v('G'+L+'3'),v('G'+L+'4')]];[[5,6],[7,8]].forEach(function(q){var a=v('G'+L+q[0]),b=v('G'+L+q[1]);if(a||b)g.push([a,b]);});return g;};
   var _rt=function(L){var a=v('G'+L+'1').trim(),b=v('G'+L+'2').trim(),G=_grp(L);if(G.length<2)return _route(px,'G'+L);
     return G.map(function(x,i){return '①②③'[i]+' '+(a||'　')+(x[0]?'（'+x[0]+'発）':'')+' 〜 '+(b||'　')+(x[1]?'（'+x[1]+'着）':'');}).join('\n'+GIND+'　　 ');};
@@ -902,7 +902,9 @@ function garoon(px){
   if(!rtOn)r2=''; /* 片道は復路を出さない（復路の行も隠している） */
   /* 往路の到着より前に復路が出発していないか（2026-12-01 ユーザー指摘＝往路12:48着なのに復路12:33発） */
   var wn=document.getElementById(px+'GWarn'),a4=v('GA4')||v('GA3'),b3=v('GB3'),wt='';
-  if(rtOn&&a4&&b3&&/^\d\d:\d\d$/.test(a4)&&/^\d\d:\d\d$/.test(b3)&&b3<a4)wt='⚠ 復路の発車（'+b3+'）が、往路の'+(v('GA4')?'到着':'発車')+'（'+a4+'）より前です。時刻を選び直してください。';
+  var TM=/^\d\d:\d\d$/;
+  if(rtOn)[[3,4],[5,6],[7,8]].forEach(function(q,i){if(wt)return;var bb=v('GB'+q[0]),aa=v('GA'+q[1])||v('GA'+q[0])||a4;   /* 分乗は同じ組どうしで比べる（無ければ①） */
+    if(aa&&bb&&TM.test(aa)&&TM.test(bb)&&bb<aa)wt='⚠ 復路'+(i?'①②③'[i]:'')+'の発車（'+bb+'）が、往路'+(i&&v('GA'+q[1])?'①②③'[i]:'')+'の到着（'+aa+'）より前です。時刻を選び直してください。';});
   if(wn){wn.textContent=wt;wn.style.display=wt?'':'none';}
   var _nA=_grp('A').length,_nB=_grp('B').length;
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路'+(_nA>1?'（'+_nA+'組に分乗）\n'+GIND+'　　 ':' ')+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路'+(_nB>1?'（'+_nB+'組に分乗）\n'+GIND+'　　 ':' ')+r2:''));
@@ -1055,15 +1057,15 @@ render();
 <style>#tmov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px}#tmov[hidden]{display:none}#tmpn{background:#fff;border-radius:10px;width:100%;max-width:440px;max-height:94%;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.3)}#tmtl{display:flex;align-items:center;justify-content:space-between;background:#3c4f8f;color:#fff;padding:7px 10px;font-weight:700;font-size:14px;border-radius:10px 10px 0 0}#tmx{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;font-size:14px;padding:2px 10px;cursor:pointer}.tmlb{font-size:12px;font-weight:700;color:#455a64;padding:8px 10px 3px}#tmhg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 10px}#tmmg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 10px}.tmh,.tmm{font-size:15px;padding:7px 0;border-radius:6px;border:1px solid #c9d0e6;background:#f5f7fd;cursor:pointer;color:#1b2a3a;font-weight:600}.tmh.on{background:#3c4f8f;color:#fff;border-color:#3c4f8f}.tmm.on{outline:2px solid #e0a000}#tmmg.dis .tmm{opacity:.35;pointer-events:none}#tmnt{font-size:11px;color:#667;padding:8px 10px}</style>
 <div id="tmov" hidden><div id="tmpn"><div id="tmtl"><span id="tmttl">時刻を選ぶ</span><button type="button" id="tmx" aria-label="閉じる">✕</button></div><div class="tmlb">① 時</div><div id="tmhg"><button type="button" class="tmh" data-h="6">6</button><button type="button" class="tmh" data-h="7">7</button><button type="button" class="tmh" data-h="8">8</button><button type="button" class="tmh" data-h="9">9</button><button type="button" class="tmh" data-h="10">10</button><button type="button" class="tmh" data-h="11">11</button><button type="button" class="tmh" data-h="12">12</button><button type="button" class="tmh" data-h="13">13</button><button type="button" class="tmh" data-h="14">14</button><button type="button" class="tmh" data-h="15">15</button><button type="button" class="tmh" data-h="16">16</button><button type="button" class="tmh" data-h="17">17</button><button type="button" class="tmh" data-h="18">18</button><button type="button" class="tmh" data-h="19">19</button><button type="button" class="tmh" data-h="20">20</button><button type="button" class="tmh" data-h="21">21</button><button type="button" class="tmh" data-h="22">22</button><button type="button" class="tmh" data-h="23">23</button></div><div class="tmlb">② 分（5分単位）</div><div id="tmmg"><button type="button" class="tmm" data-m="00">00</button><button type="button" class="tmm" data-m="05">05</button><button type="button" class="tmm" data-m="10">10</button><button type="button" class="tmm" data-m="15">15</button><button type="button" class="tmm" data-m="20">20</button><button type="button" class="tmm" data-m="25">25</button><button type="button" class="tmm" data-m="30">30</button><button type="button" class="tmm" data-m="35">35</button><button type="button" class="tmm" data-m="40">40</button><button type="button" class="tmm" data-m="45">45</button><button type="button" class="tmm" data-m="50">50</button><button type="button" class="tmm" data-m="55">55</button></div><div id="tmnt">※時刻表どおりの半端な時刻（例 11:29）は入力欄に直接書けます（「1129」でも可）</div></div></div>
 <script>/* 分乗の行（②③）の表示・追加・削除（2026-12-01） */
-var GRXON={};
-function grxShow(px){['A','B'].forEach(function(L){var legOn=(L==='A')||((px==='g')?(st.gOw===2):(st.kKt>=2)),cnt=1;
+var GRXON={};function grxRe(px){document.getElementById(px+'GMemo').dispatchEvent(new Event('input',{bubbles:true}));} /* 文面を作り直す（garoonは内側の関数なので入力イベント経由） */
+function grxShow(px,rt){['A','B'].forEach(function(L){var legOn=(L==='A')||rt,cnt=1;
   [2,3].forEach(function(n){var r=document.getElementById(px+'G'+L+'x'+n);if(!r)return;var q=n===2?[5,6]:[7,8];
     var has=document.getElementById(px+'G'+L+q[0]).value||document.getElementById(px+'G'+L+q[1]).value;var sh=legOn&&(has||GRXON[px+L+n]);r.style.display=sh?'':'none';if(sh)cnt=n;});
   var ad=document.getElementById(px+'G'+L+'xadd');if(ad)ad.style.display=(legOn&&cnt<3)?'':'none';});}
 document.querySelectorAll('.grxbtn').forEach(function(b){b.addEventListener('click',function(){var px=b.dataset.px,L=b.dataset.l;
-  var n=document.getElementById(px+'G'+L+'x2').style.display==='none'?2:3;GRXON[px+L+n]=true;garoon(px);});});
+  var n=document.getElementById(px+'G'+L+'x2').style.display==='none'?2:3;GRXON[px+L+n]=true;grxRe(px);});});
 document.querySelectorAll('.grxdel').forEach(function(b){b.addEventListener('click',function(){var px=b.dataset.px,L=b.dataset.l,n=+b.dataset.n,q=n===2?[5,6]:[7,8];
-  GRXON[px+L+n]=false;q.forEach(function(i){var e=document.getElementById(px+'G'+L+i);e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));});garoon(px);});});
+  GRXON[px+L+n]=false;q.forEach(function(i){var e=document.getElementById(px+'G'+L+i);e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));});grxRe(px);});});
 </script>
 <style>.grx .grl{color:#3c4f8f;font-weight:800;}.grxs{font-size:11px;color:#78909c;margin-right:4px;}
 .grxdel{border:1px solid #cfd8dc;background:#fff;color:#90a4ae;border-radius:6px;padding:0 7px;font-size:12px;cursor:pointer;margin-left:4px;}
@@ -1109,17 +1111,17 @@ var ov=document.createElement('div');ov.id='jkov';ov.hidden=true;ov.innerHTML='<
 document.body.appendChild(ov);var cl=function(){ov.hidden=true;};
 document.getElementById('jkx').onclick=cl;ov.addEventListener('click',function(e){if(e.target===ov)cl();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)cl();});
 function fire(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}
-window.jkOpen=function(fid,btn){var m=/^(g)G([AB])3$/.exec(fid);if(!m)return false; /* 時刻表は団体のみ。貸切は臨時ダイヤなので従来どおり5分単位（2026-11-29 ユーザー指示） */var px=m[1],L=m[2];
+window.jkOpen=function(fid,btn){var m=/^(g)G([AB])([357])$/.exec(fid);if(!m)return false;var NN=+m[3]; /* ②③（分乗）も時刻表から選べる */ /* 時刻表は団体のみ。貸切は臨時ダイヤなので従来どおり5分単位（2026-11-29 ユーザー指示） */var px=m[1],L=m[2];
   var a=document.getElementById(px+'G'+L+'1').value,b=document.getElementById(px+'G'+L+'2').value,A=sidx(a),B=sidx(b);
   if(A<0||B<0||A===B)return false;var d=dia(px),R=route(d,A,B);if(!R.length)return false;
-  var cur=document.getElementById(fid).value;var lim=(L==='B')?(document.getElementById(px+'GA4').value||document.getElementById(px+'GA3').value):'';
+  var cur=document.getElementById(fid).value;var lim=(L==='B')?(document.getElementById(px+'GA'+(NN+1)).value||document.getElementById(px+'GA4').value||document.getElementById(px+'GA3').value):'';
   document.getElementById('jkttl').textContent=JK.S[A].replace('・立命館大学衣笠キャンパス前','')+' → '+JK.S[B].replace('・立命館大学衣笠キャンパス前','')+'（'+d+'ダイヤ）';
   var box=document.getElementById('jkls');box.innerHTML='';var hr=-1,row=null,first=null,sel=null;
   R.forEach(function(x){var h=Math.floor(x.dep/60)%24;if(h!==hr){hr=h;var hd=document.createElement('div');hd.className='jkh';hd.textContent=h+'時';box.appendChild(hd);row=document.createElement('div');row.className='jkr';box.appendChild(row);}
     var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻 '+hm(x.kd)+'発に乗換</i>':'');
     if(L==='B'&&lim&&hm(x.dep)<lim){bt.disabled=true;bt.classList.add('pre');bt.title='往路の到着（'+lim+'）より前';}
     if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&(L==='B'&&lim?hm(x.dep)>=lim:h>=9))first=hd0(row);
-    bt.onclick=function(){var t3=document.getElementById(px+'G'+L+'3'),t4=document.getElementById(px+'G'+L+'4');t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
+    bt.onclick=function(){var t3=document.getElementById(px+'G'+L+NN),t4=document.getElementById(px+'G'+L+(NN+1));t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
   function hd0(r){return r.previousSibling;}
   document.getElementById('jknt').innerHTML=(L==='B'&&lim?'<b style="color:#c62828">薄い時刻＝往路の到着（'+lim+'）より前のため選べません。</b><br>':'')+'※'+(R.some(function(x){return x.kd!==undefined;})?'帷子ノ辻で'+XFER+'分以上の乗換えでつないでいます。':'')+'時刻表＝現行ダイヤ（'+JK.asof+'のデータ）。<button type="button" id="jk5">時刻表にない時刻を入れる（5分単位）</button>';
   document.getElementById('jk5').onclick=function(){cl();window._jkSkip=true;btn.click();};
@@ -1127,7 +1129,8 @@ window.jkOpen=function(fid,btn){var m=/^(g)G([AB])3$/.exec(fid);if(!m)return fal
 jkDiaRender('g');
 /* 駅・ダイヤを変えたら発着時刻を時刻表で入れ直す（2026-12-01 ユーザー指摘＝車折神社12:17発→宇多野「12:26着」は、降車駅を変える前の到着時刻が残っていた）。
    同じ発車時刻の列車があれば到着だけ入れ直し、無ければ発・着とも空にして選び直してもらう */
-function jkResync(L){var g=function(i){return document.getElementById('gG'+L+i);},t3=g('3'),t4=g('4');if(!t3.value&&!t4.value)return;
+function jkResync(L){[3,5,7].forEach(function(NN){jkResync1(L,NN);});}
+function jkResync1(L,NN){var g=function(i){return document.getElementById('gG'+L+i);},t3=g(NN),t4=g(NN+1);if(!t3.value&&!t4.value)return;
   var A=sidx(g('1').value),B=sidx(g('2').value);if(A<0||B<0||A===B)return;var R=route(dia('g'),A,B);if(!R.length)return;
   var hit=null;R.forEach(function(x){if(hm(x.dep)===t3.value)hit=x;});
   var n3=hit?t3.value:'',n4=hit?hm(hit.arr):'';if(n3===t3.value&&n4===t4.value)return;

@@ -1184,7 +1184,27 @@ function fmt(v){var z=v.replace(/[０-９]/g,function(c){return String.fromCharC
   if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
   return v;}
 ['gGTel','kGTel'].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.addEventListener('change',function(){var n=fmt(e.value);if(n!==e.value){e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}));}});});
-window._telFmt=fmt;})();</script>
+/* 打ち込み中にもハイフン（2026-12-01 ユーザー指示）。数字の並びから区切りを決め直す＝0800・0774等は4桁目で切替。
+   ハイフンを自分で打った時はその欄は手入力扱い（空にすると自動に戻る）。日本語入力の変換中は触らない。 */
+function live(d){var g;
+  if(/^0800/.test(d))g=[4,3];else if(/^0[5789]0/.test(d))g=[3,4];else if(/^(0120|0570)/.test(d))g=[4,3];
+  else if(/^0[36]/.test(d))g=[2,4];else if(d.length>=4&&K4.indexOf(d.slice(0,4))>=0)g=[4,2];else if(/^0/.test(d))g=[3,3];else return d;
+  var r=d.slice(0,g[0]);if(d.length>g[0])r+='-'+d.slice(g[0],g[0]+g[1]);if(d.length>g[0]+g[1])r+='-'+d.slice(g[0]+g[1]);return r;}
+function dg(z){return z.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\D/g,'');}
+['gGTel','kGTel'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var prev=e.value;
+  function run(ev){if(e.value===''){e._man=false;prev='';return;}
+    if(ev&&ev.isComposing)return;
+    if(ev&&ev.inputType==='insertText'&&/[-ー－‐−]/.test(ev.data||''))e._man=true;
+    if(e._man){prev=e.value;return;}
+    var c=e.selectionStart==null?e.value.length:e.selectionStart,atEnd=c>=e.value.length,v=e.value;
+    /* ハイフンだけをBackSpaceした時は、その前の数字を消す */
+    if(ev&&ev.inputType==='deleteContentBackward'&&dg(v)===dg(prev)&&dg(v).length){var k=dg(v.slice(0,c)).length;if(k>0){var D=dg(v);v=D.slice(0,k-1)+D.slice(k);c=k-1;e.value=v;atEnd=false;c=-(k-1)-1;}}
+    var nd=c<0?(-c-1):dg(e.value.slice(0,c)).length,out=live(dg(e.value));
+    if(out!==e.value){e.value=out;var pos=out.length;if(!atEnd){var cnt=0;pos=0;while(pos<out.length&&cnt<nd){if(/\d/.test(out[pos]))cnt++;pos++;}}
+      try{e.setSelectionRange(pos,pos);}catch(x){}}
+    prev=e.value;}
+  e.addEventListener('input',run,true);e.addEventListener('compositionend',function(){setTimeout(function(){run(null);e.dispatchEvent(new Event('input',{bubbles:true}));},0);});});
+window._telFmt=fmt;window._telLive=live;})();</script>
 <style>/* 選択パネルを一回り小さく（2026-12-01 ユーザー指示） */
 #stpn{max-width:440px}#sttl,#lstl,#tmtl,#jktl{font-size:13px;padding:5px 9px}#stx,#lsx,#tmx,#jkx{font-size:13px;padding:1px 8px}
 #stgr{gap:6px;padding:6px}.stcol{gap:3px}.sthd{font-size:11px;padding:2px}.stbt{font-size:12.5px;padding:4px 3px}

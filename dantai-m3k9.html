@@ -774,7 +774,9 @@ function render(){
       if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名＝<b>'+YEN(sp.uc*sp.kgChU)+'</b>'+ex(bC,sp.uc,'ご本人に付き添う方'));
       document.getElementById('gFS').innerHTML=sp.pair>0
         ?sl.join('<br>')+'<br><span class="s">※ご本人と介護者のペア分だけ、団体とは別に計算</span>'
-        :'介護者の同伴がないため割引なし<br><span class="s">（団体の人数に含めて計算済み）</span>';
+        :((+document.getElementById('gHa').value||0)+(+document.getElementById('gHc').value||0)+(+document.getElementById('gHb').value||0)>0
+          ?'介護者の同伴がないため割引なし<br><span class="s">（団体の人数に含めて計算済み）</span>'
+          :'障がい者ご本人の入力がないため割引なし<br><span class="s">（介護者は団体の人数に含めて計算済み）</span>');
       document.getElementById('gAS').textContent=YEN(aS);
     }
     /* 合計→端数→お支払い金額（2026-11-29 ユーザー指示：合計のあとに端数を足す形）。端数が無い時は「お支払い金額」1行 */
@@ -887,7 +889,7 @@ function garoon(px){
   L.push('【団体名】　'+_sama(v('GNm')));
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　TEL '+v('GTel').trim():''));
   if(px==='g'&&GD){var d=GD;
-    L.push('【種　別】　'+(d.KN.replace('団体',''))+'／'+v('GRk'));
+    L.push('【種　別】　'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk'));
     NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
     if(document.querySelector('#gNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');
   }
@@ -903,8 +905,9 @@ function garoon(px){
   /* 往路の到着より前に復路が出発していないか（2026-12-01 ユーザー指摘＝往路12:48着なのに復路12:33発） */
   var wn=document.getElementById(px+'GWarn'),a4=v('GA4')||v('GA3'),b3=v('GB3'),wt='';
   var TM=/^\d\d:\d\d$/;
-  if(rtOn)[[3,4],[5,6],[7,8]].forEach(function(q,i){if(wt)return;var bb=v('GB'+q[0]),aa=v('GA'+q[1])||v('GA'+q[0])||a4;   /* 分乗は同じ組どうしで比べる（無ければ①） */
-    if(aa&&bb&&TM.test(aa)&&TM.test(bb)&&bb<aa)wt='⚠ 復路'+(i?'①②③'[i]:'')+'の発車（'+bb+'）が、往路'+(i&&v('GA'+q[1])?'①②③'[i]:'')+'の到着（'+aa+'）より前です。時刻を選び直してください。';});
+  var _mn=function(t){var m=/^(\d\d):(\d\d)$/.exec(t||'');if(!m)return -1;var x=+m[1]*60+(+m[2]);return x<240?x+1440:x;};
+  if(rtOn)[[3,4],[5,6],[7,8]].forEach(function(q,i){if(wt)return;var bb=v('GB'+q[0]),own=v('GA'+q[1])||v('GA'+q[0]),aa=own||v('GA4')||v('GA3'),isArr=own?!!v('GA'+q[1]):!!v('GA4');   /* 分乗は同じ組どうしで比べる（無ければ①） */
+    if(aa&&bb&&TM.test(aa)&&TM.test(bb)&&_mn(bb)<_mn(aa))wt='⚠ 復路'+(i?'①②③'[i]:'')+'の発車（'+bb+'）が、往路'+(i&&own?'①②③'[i]:'')+'の'+(isArr?'到着':'発車')+'（'+aa+'）より前です。時刻を選び直してください。';});
   if(wn){wn.textContent=wt;wn.style.display=wt?'':'none';}
   /* 見出しは「11:07発と11:17発に分かれて乗車」（2026-12-01 ユーザー指示） */
   var _hd=function(L){var G=_grp(L);if(G.length<2)return ' ';var t=G.map(function(x){return x[0]?x[0]+'発':'（時刻未定）';});
@@ -995,7 +998,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     if(!carm){cr.textContent='もう一度押すとリセット';cr.classList.add('arm');carm=setTimeout(function(){carm=null;cr.textContent='リセット';cr.classList.remove('arm');},3000);return;}
     clearTimeout(carm);carm=null;cr.textContent='リセット';cr.classList.remove('arm');
     /* 計算の入力＋ガルーン用の文面欄もまとめて消す（2026-11-29 ユーザー指示）＝文面欄のリセットと同じ処理 */
-    var g=document.getElementById(px+'GClr');g.click();g.click();});
+    var g=document.getElementById(px+'GClr');if(!g.classList.contains('arm'))g.click();g.click();}); /* 下のリセットが確認待ちでも1回で消す（2026-12-01 再検証） */
 });
 
 // 学校名：▼の一覧で選ぶと団体名の先頭に入る（学年などは続けて手打ち）＝処理は一覧パネル(#lsov)側（2026-11-29）
@@ -1095,6 +1098,7 @@ function direct(dia,A,B){var r=[];trains(dia).forEach(function(t){var i=t.s.inde
 function route(dia,A,B){var d=direct(dia,A,B);if(d.length||A===KX||B===KX)return d;
   var l1=direct(dia,A,KX),l2=direct(dia,KX,B),o=[];
   l1.forEach(function(x){for(var k=0;k<l2.length;k++){if(l2[k].dep>=x.arr+XFER){o.push({dep:x.dep,arr:l2[k].arr,ka:x.arr,kd:l2[k].dep});break;}}});return o;}
+function tmin(t){var m=/^(\d\d):(\d\d)$/.exec(t||'');if(!m)return -1;var v=+m[1]*60+(+m[2]);return v<240?v+1440:v;} /* 比較用（0〜3時台は翌日扱い） */
 function hm(v){v=v%1440;return ('0'+Math.floor(v/60)).slice(-2)+':'+('0'+v%60).slice(-2);}
 /* 祝日（内閣府の祝日法による計算。振替休日・国民の休日を含む） */
 function hol(y){var H={},f=function(m,d){H[m+'-'+d]=1;},nm=function(m,n){var d=new Date(y,m-1,1),w=d.getDay(),day=1+((8-w)%7)+7*(n-1);f(m,day);};
@@ -1123,8 +1127,8 @@ window.jkOpen=function(fid,btn){var m=/^(g)G([AB])([357])$/.exec(fid);if(!m)retu
   var box=document.getElementById('jkls');box.innerHTML='';var hr=-1,row=null,first=null,sel=null;
   R.forEach(function(x){var h=Math.floor(x.dep/60)%24;if(h!==hr){hr=h;var hd=document.createElement('div');hd.className='jkh';hd.textContent=h+'時';box.appendChild(hd);row=document.createElement('div');row.className='jkr';box.appendChild(row);}
     var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻 '+hm(x.kd)+'発に乗換</i>':'');
-    if(L==='B'&&lim&&hm(x.dep)<lim){bt.disabled=true;bt.classList.add('pre');bt.title='往路の到着（'+lim+'）より前';}
-    if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&(L==='B'&&lim?hm(x.dep)>=lim:h>=9))first=hd0(row);
+    if(L==='B'&&lim&&x.dep<tmin(lim)){bt.disabled=true;bt.classList.add('pre');bt.title='往路の到着（'+lim+'）より前';}
+    if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&(L==='B'&&lim?x.dep>=tmin(lim):h>=9))first=hd0(row);
     bt.onclick=function(){var t3=document.getElementById(px+'G'+L+NN),t4=document.getElementById(px+'G'+L+(NN+1));t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
   function hd0(r){return r.previousSibling;}
   document.getElementById('jknt').innerHTML=(L==='B'&&lim?'<b style="color:#c62828">薄い時刻＝往路の到着（'+lim+'）より前のため選べません。</b><br>':'')+'※'+(R.some(function(x){return x.kd!==undefined;})?'帷子ノ辻で'+XFER+'分以上の乗換えでつないでいます。':'')+'時刻表＝現行ダイヤ（'+JK.asof+'のデータ）。<button type="button" id="jk5">時刻表にない時刻を入れる（5分単位）</button>';
@@ -1142,8 +1146,8 @@ function jkResync1(L,NN){var g=function(i){return document.getElementById('gG'+L
 /* 分乗の②③を足した時＝前の組の次の電車を初期値に入れる（2026-12-01 ユーザー指示）。復路は同じ組の往路着より前は選ばない */
 window.jkNext=function(L,NN){var g=function(i){return document.getElementById('gG'+L+i);},prev=g(NN-2).value;if(!prev)return false;
   var A=sidx(g('1').value),B=sidx(g('2').value);if(A<0||B<0||A===B)return false;var R=route(dia('g'),A,B);
-  var lim=(L==='B')?(document.getElementById('gGA'+(NN+1)).value||''):'';
-  for(var i=0;i<R.length;i++){var x=R[i];if(hm(x.dep)>prev&&(!lim||hm(x.dep)>=lim)){var t3=g(NN),t4=g(NN+1);t3.value=hm(x.dep);t4.value=hm(x.arr);fire(t3);fire(t4);return true;}}
+  var lim=(L==='B')?(document.getElementById('gGA'+(NN+1)).value||document.getElementById('gGA4').value||document.getElementById('gGA3').value||''):'';
+  for(var i=0;i<R.length;i++){var x=R[i];if(x.dep>tmin(prev)&&(!lim||x.dep>=tmin(lim))){var t3=g(NN),t4=g(NN+1);t3.value=hm(x.dep);t4.value=hm(x.arr);fire(t3);fire(t4);return true;}}
   return false;};
 window.jkResyncAll=function(){setTimeout(function(){jkResync('A');jkResync('B');},0);};
 ['GA1','GA2','GB1','GB2'].forEach(function(f){var el=document.getElementById('g'+f);el.addEventListener('change',jkResyncAll);});

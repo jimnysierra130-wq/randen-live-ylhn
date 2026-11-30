@@ -906,8 +906,10 @@ function garoon(px){
   if(rtOn)[[3,4],[5,6],[7,8]].forEach(function(q,i){if(wt)return;var bb=v('GB'+q[0]),aa=v('GA'+q[1])||v('GA'+q[0])||a4;   /* 分乗は同じ組どうしで比べる（無ければ①） */
     if(aa&&bb&&TM.test(aa)&&TM.test(bb)&&bb<aa)wt='⚠ 復路'+(i?'①②③'[i]:'')+'の発車（'+bb+'）が、往路'+(i&&v('GA'+q[1])?'①②③'[i]:'')+'の到着（'+aa+'）より前です。時刻を選び直してください。';});
   if(wn){wn.textContent=wt;wn.style.display=wt?'':'none';}
-  var _nA=_grp('A').length,_nB=_grp('B').length;
-  if(r1||r2)L.push('【乗車区間】　'+(r1?'往路'+(_nA>1?'（'+_nA+'組に分乗）\n'+GIND+'　　 ':' ')+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路'+(_nB>1?'（'+_nB+'組に分乗）\n'+GIND+'　　 ':' ')+r2:''));
+  /* 見出しは「11:07発と11:17発に分かれて乗車」（2026-12-01 ユーザー指示） */
+  var _hd=function(L){var G=_grp(L);if(G.length<2)return ' ';var t=G.map(function(x){return x[0]?x[0]+'発':'（時刻未定）';});
+    return '（'+(t.length===2?t.join('と'):t.slice(0,-1).join('・')+'と'+t[t.length-1])+'に分かれて乗車）\n'+GIND+'　　 ';};
+  if(r1||r2)L.push('【乗車区間】　'+(r1?'往路'+_hd('A')+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路'+_hd('B')+r2:''));
   L=L.concat(NIN);
   if(px==='g'&&GD){var d=GD;
     L.push('【運　賃】　【参考】総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
@@ -1063,7 +1065,8 @@ function grxShow(px,rt){['A','B'].forEach(function(L){var legOn=(L==='A')||rt,cn
     var has=document.getElementById(px+'G'+L+q[0]).value||document.getElementById(px+'G'+L+q[1]).value;var sh=legOn&&(has||GRXON[px+L+n]);r.style.display=sh?'':'none';if(sh)cnt=n;});
   var ad=document.getElementById(px+'G'+L+'xadd');if(ad)ad.style.display=(legOn&&cnt<3)?'':'none';});}
 document.querySelectorAll('.grxbtn').forEach(function(b){b.addEventListener('click',function(){var px=b.dataset.px,L=b.dataset.l;
-  var n=document.getElementById(px+'G'+L+'x2').style.display==='none'?2:3;GRXON[px+L+n]=true;grxRe(px);});});
+  var n=document.getElementById(px+'G'+L+'x2').style.display==='none'?2:3;GRXON[px+L+n]=true;
+  if(px==='g'&&window.jkNext)jkNext(L,n===2?5:7);grxRe(px);});});
 document.querySelectorAll('.grxdel').forEach(function(b){b.addEventListener('click',function(){var px=b.dataset.px,L=b.dataset.l,n=+b.dataset.n,q=n===2?[5,6]:[7,8];
   GRXON[px+L+n]=false;q.forEach(function(i){var e=document.getElementById(px+'G'+L+i);e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));});grxRe(px);});});
 </script>
@@ -1135,6 +1138,12 @@ function jkResync1(L,NN){var g=function(i){return document.getElementById('gG'+L
   var hit=null;R.forEach(function(x){if(hm(x.dep)===t3.value)hit=x;});
   var n3=hit?t3.value:'',n4=hit?hm(hit.arr):'';if(n3===t3.value&&n4===t4.value)return;
   t3.value=n3;t4.value=n4;fire(t3);fire(t4);}
+/* 分乗の②③を足した時＝前の組の次の電車を初期値に入れる（2026-12-01 ユーザー指示）。復路は同じ組の往路着より前は選ばない */
+window.jkNext=function(L,NN){var g=function(i){return document.getElementById('gG'+L+i);},prev=g(NN-2).value;if(!prev)return false;
+  var A=sidx(g('1').value),B=sidx(g('2').value);if(A<0||B<0||A===B)return false;var R=route(dia('g'),A,B);
+  var lim=(L==='B')?(document.getElementById('gGA'+(NN+1)).value||''):'';
+  for(var i=0;i<R.length;i++){var x=R[i];if(hm(x.dep)>prev&&(!lim||hm(x.dep)>=lim)){var t3=g(NN),t4=g(NN+1);t3.value=hm(x.dep);t4.value=hm(x.arr);fire(t3);fire(t4);return true;}}
+  return false;};
 window.jkResyncAll=function(){setTimeout(function(){jkResync('A');jkResync('B');},0);};
 ['GA1','GA2','GB1','GB2'].forEach(function(f){var el=document.getElementById('g'+f);el.addEventListener('change',jkResyncAll);});
 

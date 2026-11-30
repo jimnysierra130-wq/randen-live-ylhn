@@ -1128,9 +1128,10 @@ window.jkOpen=function(fid,btn){var m=/^(g)G([AB])([357])$/.exec(fid);if(!m)retu
   if(A<0||B<0||A===B)return false;var d=dia(px),R=route(d,A,B);if(!R.length)return false;
   var cur=document.getElementById(fid).value;var lim=(L==='B')?(document.getElementById(px+'GA'+(NN+1)).value||document.getElementById(px+'GA4').value||document.getElementById(px+'GA3').value):'';
   document.getElementById('jkttl').textContent=JK.S[A].replace('・立命館大学衣笠キャンパス前','')+' → '+JK.S[B].replace('・立命館大学衣笠キャンパス前','')+'（'+d+'ダイヤ）';
-  var box=document.getElementById('jkls');box.innerHTML='';var hr=-1,row=null,first=null,sel=null;
+  var box=document.getElementById('jkls');box.innerHTML='';var lg=document.createElement('div');lg.className='jklg';lg.innerHTML='<b>発車</b> →到着'+(R.some(function(x){return x.kd!==undefined;})?'　<i>乗換＝帷子ノ辻の発車時刻</i>':'');box.appendChild(lg);var hr=-1,row=null,first=null,sel=null;
   R.forEach(function(x){var h=Math.floor(x.dep/60)%24;if(h!==hr){hr=h;var hd=document.createElement('div');hd.className='jkh';hd.textContent=h+'時';box.appendChild(hd);row=document.createElement('div');row.className='jkr';box.appendChild(row);}
-    var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<em><b>'+hm(x.dep)+'</b>発</em><span>→'+hm(x.arr)+'着</span>'+(x.kd!==undefined?'<i>帷子ノ辻'+hm(x.kd)+'発で乗換</i>':'');
+    var bt=document.createElement('button');bt.type='button';bt.className='jkb';bt.innerHTML='<b>'+hm(x.dep)+'</b><span>→'+hm(x.arr)+'</span>'+(x.kd!==undefined?'<i>乗換'+hm(x.kd)+'</i>':''); /* 1時間6本を1行に＝発・着・乗換を短く（凡例は一覧の上） */
+    bt.title=hm(x.dep)+'発 → '+hm(x.arr)+'着'+(x.kd!==undefined?'（帷子ノ辻 '+hm(x.kd)+'発に乗換）':'');
     if(L==='B'&&lim&&x.dep<tmin(lim)){bt.disabled=true;bt.classList.add('pre');bt.title='往路の到着（'+lim+'）より前';}
     if(hm(x.dep)===cur){bt.classList.add('on');sel=bt;}if(!first&&(L==='B'&&lim?x.dep>=tmin(lim):h>=9))first=hd0(row);
     bt.onclick=function(){var t3=document.getElementById(px+'G'+L+NN),t4=document.getElementById(px+'G'+L+(NN+1));t3.value=hm(x.dep);t4.value=hm(x.arr);cl();fire(t3);fire(t4);};row.appendChild(bt);});
@@ -1191,6 +1192,12 @@ window._telFmt=fmt;})();</script>
 #tmpn{max-width:360px}.tmlb{font-size:11px;padding:6px 8px 2px}#tmhg,#tmmg{gap:3px;padding:0 8px}.tmh,.tmm{font-size:13px;padding:5px 0}
 #jkpn{max-width:480px}.jkr{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:3px}.jkb{font-size:11px;padding:3px 6px}.jkb b{font-size:13.5px}.jkb span{font-size:11px}.jkb i{font-size:10px;white-space:nowrap;letter-spacing:-.3px}.jkh{font-size:11px;margin:4px 0 2px}
 #stnt,#lsnt,#tmnt,#jknt{font-size:10.5px}
+</style>
+<style>/* 時刻表：1時間6本を1行に（2026-12-01） */
+#jkpn{max-width:660px}.jkr{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.jkb{align-items:center;text-align:center;padding:3px 2px;font-size:11px}.jkb b{font-size:14px;letter-spacing:-.2px}.jkb span{font-size:11px}.jkb i{font-size:10px;letter-spacing:-.2px;white-space:nowrap}
+.jklg{font-size:11px;color:#455a64;padding:4px 0 0}.jklg i{font-style:normal;color:#8a6d00}
+@media(max-width:520px){.jkb b{font-size:12.5px}.jkb span{font-size:10px}.jkb i{font-size:9px}#jkls{padding:4px 6px 8px}}
 </style>
 </body>
 </html>

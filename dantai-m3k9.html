@@ -751,13 +751,17 @@ function render(){
     var bs=document.getElementById('gBS');bs.style.display=has?'':'none';
     if(has){
       var sl=[];
-      if(sp.adD>0)sl.push('ご本人 大人 '+YEN(sp.ua)+' × '+sp.adD+'名＝<b>'+YEN(sp.ua*sp.adD)+'</b>');
-      if(sp.chD>0)sl.push('ご本人 小児 '+YEN(sp.uc)+' × '+sp.chD+'名＝<b>'+YEN(sp.uc*sp.chD)+'</b>');
-      if(sp.hbD>0)sl.push('ご本人 6歳未満 '+sp.hbD+'名（無賃）');
-      if(sp.kgAdU>0)sl.push('介護者 大人 '+YEN(sp.ua)+' × '+sp.kgAdU+'名＝<b>'+YEN(sp.ua*sp.kgAdU)+'</b>');
-      if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名＝<b>'+YEN(sp.uc*sp.kgChU)+'</b>');
+      /* 説明はご本人・介護者それぞれの行の横に（2026-12-01 ユーザー指示） */
+      /* 割引は片道運賃で計算（片道の5割引を10円未満切上げ→往復はその2倍）＝calcSpecialと同じ */
+      var ex=function(b,u,who){var b1=(st.gOw===1?b:b/2),h=Math.ceil(b1*0.5/10)*10;
+        return ' <span class="s">（'+(who?who+'・':'')+'片道'+YEN(b1)+'の5割引＝'+YEN(h)+(h*2!==b1?'（10円未満切上げ）':'')+(st.gOw===1?'':'×往復')+'）</span>';};
+      if(sp.adD>0)sl.push('ご本人 大人 '+YEN(sp.ua)+' × '+sp.adD+'名＝<b>'+YEN(sp.ua*sp.adD)+'</b>'+ex(bA,sp.ua,''));
+      if(sp.chD>0)sl.push('ご本人 小児 '+YEN(sp.uc)+' × '+sp.chD+'名＝<b>'+YEN(sp.uc*sp.chD)+'</b>'+ex(bC,sp.uc,''));
+      if(sp.hbD>0)sl.push('ご本人 6歳未満 '+sp.hbD+'名＝<b>0円</b> <span class="s">（6歳未満のため無賃）</span>');
+      if(sp.kgAdU>0)sl.push('介護者 大人 '+YEN(sp.ua)+' × '+sp.kgAdU+'名＝<b>'+YEN(sp.ua*sp.kgAdU)+'</b>'+ex(bA,sp.ua,'ご本人に付き添う方'));
+      if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名＝<b>'+YEN(sp.uc*sp.kgChU)+'</b>'+ex(bC,sp.uc,'ご本人に付き添う方'));
       document.getElementById('gFS').innerHTML=sp.pair>0
-        ?sl.join('<br>')+'<br><span class="s">（'+OW+YEN(bA)+'・'+YEN(bC)+'の5割引・10円未満切上げ／介護者同伴のペア分だけ団体とは別計算）</span>'
+        ?sl.join('<br>')+'<br><span class="s">※ご本人と介護者のペア分だけ、団体とは別に計算</span>'
         :'介護者の同伴がないため割引なし<br><span class="s">（団体の人数に含めて計算済み）</span>';
       document.getElementById('gAS').textContent=YEN(aS);
     }

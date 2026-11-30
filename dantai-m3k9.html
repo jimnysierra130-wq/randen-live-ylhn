@@ -1194,7 +1194,7 @@ function dg(z){return z.replace(/[０-９]/g,function(c){return String.fromCharC
 ['gGTel','kGTel'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var prev=e.value;
   function run(ev){if(e.value===''){e._man=false;prev='';return;}
     if(ev&&ev.isComposing)return;
-    if(ev&&ev.inputType==='insertText'&&/[-ー－‐−]/.test(ev.data||''))e._man=true;
+    if(ev&&ev.inputType==='insertText'&&/[-ー－‐−]/.test(ev.data||'')&&!e._man){e._man=true;var q=e.selectionStart==null?e.value.length:e.selectionStart,a=dg(e.value.slice(0,q)),b=dg(e.value.slice(q));e.value=a+'-'+b;try{e.setSelectionRange(a.length+1,a.length+1);}catch(x){}prev=e.value;return;}
     if(e._man){prev=e.value;return;}
     var c=e.selectionStart==null?e.value.length:e.selectionStart,atEnd=c>=e.value.length,v=e.value;
     /* ハイフンだけをBackSpaceした時は、その前の数字を消す */

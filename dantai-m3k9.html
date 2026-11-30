@@ -376,8 +376,9 @@ body{-webkit-text-size-adjust:100%;}
   <div class="gsum" id="gSumLine"></div>
   <div class="grh">領収書の書き方（お客様に選んでいただく）</div>
   <div class="grc">
-    <div class="rc"><div class="rt">A　1枚にまとめる</div><div class="rv" id="gRA"></div></div>
-    <div class="rc"><div class="rt">B　分けて書く</div><div id="gRB"></div></div>
+    <div class="rc"><div class="rt">1　1枚にまとめる</div><div class="rv" id="gRA"></div></div>
+    <div class="rc"><div class="rt">2　分けて書く</div><div id="gRB"></div></div>
+    <div class="rc" id="gRCw" style="display:none;"><div class="rt">3　障がい者の介護者の大人分は大人に含める</div><div id="gRC"></div></div>
   </div>
   <div class="gnote" id="gRN"></div>
 </div>
@@ -769,7 +770,16 @@ function render(){
     document.getElementById('gRA').textContent=YEN(TT);
     document.getElementById('gRB').innerHTML=cats.length>1
       ?cats.map(function(c){return '<div class="rl"><span class="gc '+c.k+'">'+c.n+'</span>'+YEN(c.v)+(c.x?'<small>（端数'+YEN(adj)+'含む）</small>':'')+'</div>';}).join('')
-      :'<div class="rd">1種類のみのため A と同じ金額</div>';
+      :'<div class="rd">1種類のみのため 1 と同じ金額</div>';
+    /* 3＝介護者の大人分は大人の領収書へ（小児の介護者は小児へ）・障がい者ご本人はご本人だけの1枚（2026-11-30 ユーザー要望） */
+    var kgA=sp.kgAdU*sp.ua, kgC=sp.kgChU*sp.uc, hon=sp.adD*sp.ua+sp.chD*sp.uc, c3=(kgA>0);
+    document.getElementById('gRCw').style.display=c3?'':'none';
+    if(c3){var L3=[];
+      L3.push('<div class="rl"><span class="gc otn">大人</span>'+YEN(aA+kgA)+'<small>（介護者'+sp.kgAdU+'名分'+YEN(kgA)+(r.adA>0&&adj>0?'・端数'+YEN(adj):'')+'含む）</small></div>');
+      if(aC+kgC>0)L3.push('<div class="rl"><span class="gc ch">小児</span>'+YEN(aC+kgC)+(kgC>0||(r.adA===0&&adj>0)?'<small>（'+[kgC>0?'介護者'+sp.kgChU+'名分'+YEN(kgC):'',(r.adA===0&&adj>0)?'端数'+YEN(adj):''].filter(Boolean).join('・')+'含む）</small>':'')+'</div>');
+      if(hon>0)L3.push('<div class="rl"><span class="gc sp">障がい者ご本人</span>'+YEN(hon)+'</div>');
+      else L3.push('<div class="rd">障がい者ご本人は無賃（6歳未満）のため領収書なし</div>');
+      document.getElementById('gRC').innerHTML=L3.join('');}
     var nt=[];
     if(aS>0&&(aA>0||aC>0)){
       var op=['別の1枚にする'];

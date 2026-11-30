@@ -395,7 +395,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="gGDt"><span class="dbox2" id="gGDtBox" data-px="g" role="button" tabindex="0">タップして選択</span></label>
     <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗|貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="gGNm">団体名<span class="gnm"><button type="button" id="gGSch" class="gsch lsb" data-sch="1" data-for="gGNm" data-opts="宇多野小学校|嵐山小学校|広沢小学校|常盤野小学校|御室小学校|太秦小学校" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="gGGr" class="gsch lsb" data-gr="1" data-for="gGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="gGNm" placeholder="〇〇小学校 6年生"></span></label>
+    <label class="grnm" for="gGNm">団体名<span class="gnm"><button type="button" id="gGSch" class="gsch lsb" data-sch="1" data-for="gGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="gGGr" class="gsch lsb" data-gr="1" data-for="gGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="gGNm" placeholder="〇〇小学校 6年生"></span></label>
     </div>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="gGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -516,7 +516,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="kGDt"><span class="dbox2" id="kGDtBox" data-px="k" role="button" tabindex="0">タップして選択</span></label>
     <label>乗車種別<span class="cmb"><input id="kGRk" value="貸切" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGRk" data-opts="貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="kGNm">団体名<span class="gnm"><button type="button" id="kGSch" class="gsch lsb" data-sch="1" data-for="kGNm" data-opts="宇多野小学校|嵐山小学校|広沢小学校|常盤野小学校|御室小学校|太秦小学校" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="kGGr" class="gsch lsb" data-gr="1" data-for="kGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="kGNm" placeholder="〇〇小学校 6年生"></span></label>
+    <label class="grnm" for="kGNm">団体名<span class="gnm"><button type="button" id="kGSch" class="gsch lsb" data-sch="1" data-for="kGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="kGGr" class="gsch lsb" data-gr="1" data-for="kGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="kGNm" placeholder="〇〇小学校 6年生"></span></label>
     </div>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -887,7 +887,7 @@ function garoon(px){
   L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の予約が入りました。');L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
   L.push('【団体名】　'+_sama(v('GNm')));
-  if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　TEL '+v('GTel').trim():''));
+  if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+[v('GRp').trim()?_sama(v('GRp')):'',v('GTel').trim()?'TEL '+v('GTel').trim():''].filter(Boolean).join('　'));
   if(px==='g'&&GD){var d=GD;
     L.push('【種　別】　'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk'));
     NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
@@ -921,13 +921,13 @@ function garoon(px){
     if(d.adj>0)bd.push('端数 '+YEN(d.adj));
     if(d.aS>0){var q=d.sp,sl=[];if(q.adD)sl.push('ご本人大人'+YEN(q.ua)+'×'+q.adD+'名');if(q.chD)sl.push('ご本人小児'+YEN(q.uc)+'×'+q.chD+'名');if(q.kgAdU)sl.push('介護者大人'+YEN(q.ua)+'×'+q.kgAdU+'名');if(q.kgChU)sl.push('介護者小児'+YEN(q.uc)+'×'+q.kgChU+'名');bd.push('障がい者 '+sl.join('・')+'＝'+YEN(d.aS));}
     if(bd.length)L.push(GIND+'（'+bd.join('＋')+'）');
-    if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'※人数変更の場合は変更あり'); /* 「人数は変更の可能性あり」を押した時だけ（2026-12-01） */
+    if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'※人数変更の場合は金額変更あり'); /* 「人数は変更の可能性あり」を押した時だけ（2026-12-01） */
     var rc=[];if(d.aA>0)rc.push('大人 '+YEN(d.aA)+(d.adj>0&&d.adA>0?'（端数調整'+d.adj+'円含む）':''));if(d.aC>0)rc.push('小児 '+YEN(d.aC)+(d.adj>0&&d.adA===0?'（端数調整'+d.adj+'円含む）':''));if(d.aS>0)rc.push('障がい者 '+YEN(d.aS));
     /* 運賃欄に領収書の記載はしない（2026-11-29 ユーザー指示）＝領収書の希望は備考のボタンで */
   }
   if(px==='k'&&KD){var k=KD,r=k.r2;
     var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));if(r.ryu)pt.push('留置料 '+YEN(r.ryu));/* オプションはまとめず1つずつ（2026-11-29 ユーザー指示） */var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on));if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm));
-    L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+GIND+'（'+pt.join('＋')+'）');if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'※人数・オプション変更の場合は変更あり');
+    L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+GIND+'（'+pt.join('＋')+'）');if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'※人数・オプション変更の場合は金額変更あり');
   }
   L.push('【支払方法】　'+v('GPay'));
   /* 備考＝項目ごとに「・」で1行ずつ（2026-12-01 ユーザー指示「ごちゃごちゃしているので分かりやすく」）
@@ -1170,5 +1170,19 @@ window.jkResyncAll=function(){setTimeout(function(){jkResync('A');jkResync('B');
 .grdia{font-size:11.5px;color:#455a64;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.grdia b.dw{color:#1f6b54}.grdia b.dh{color:#c0392b}.grdia .dn{color:#90a4ae}
 .grdia .dsw{font-size:11px;border:1px solid #cfd8dc;background:#eceff1;border-radius:6px;padding:1px 7px;cursor:pointer;color:#455a64}
 </style>
+<script>/* 電話番号に自動でハイフン（2026-12-01 ユーザー指示）。ハイフンを自分で入れた時はそのまま。
+   携帯・IP（070/080/090/050）＝3-4-4、0120/0570/0800＝4桁区切り、03/06＝2-4-4、京都府南部等の4桁市外局番＝4-2-4、それ以外の10桁＝3-3-4 */
+(function(){var K4=['0774','0771','0772','0773','0742','0743','0744','0745','0746','0747','0748','0749','0740','0736','0737','0738','0739','0790','0791','0794','0795','0796','0797','0798','0799'];
+function fmt(v){var z=v.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/[ー－‐−]/g,'-');
+  if(/-/.test(z))return z.replace(/\s/g,'');var d=z.replace(/\D/g,'');
+  if(d.length===11&&/^0800/.test(d))return d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7);
+  if(d.length===11&&/^0[5789]0/.test(d))return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  if(d.length===10&&/^(0120|0570)/.test(d))return d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7);
+  if(d.length===10&&/^0[36]/.test(d))return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
+  if(d.length===10&&K4.indexOf(d.slice(0,4))>=0)return d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);
+  if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  return v;}
+['gGTel','kGTel'].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.addEventListener('change',function(){var n=fmt(e.value);if(n!==e.value){e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}));}});});
+window._telFmt=fmt;})();</script>
 </body>
 </html>

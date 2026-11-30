@@ -987,6 +987,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     else{document.getElementById('kNn').value=0;document.getElementById('kTb').value=0;
       st.kRy=1;pk('kRy',1);st.kKt=1;pk('kKt',1);st.kRc=0;pk('kRc',0);
       st.kOp={gd:0,on:0,hm:0,pm:0};document.querySelectorAll('#kOp .seg').forEach(function(x){x.classList.remove('on');});}
+    if(window.GRXON)['A','B'].forEach(function(L){[2,3].forEach(function(n){GRXON[px+L+n]=false;});}); /* 分乗で足した空の行も閉じる */
     rpInit(px);render();saveDraft();});
   /* 計算の「入力」横のリセット＝計算の入力とガルーン欄をすべて初期状態へ。2回押しで実行（2026-11-29） */
   var cr=document.querySelector('.calcrst[data-px="'+px+'"]'),carm=null;

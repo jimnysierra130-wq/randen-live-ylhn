@@ -318,6 +318,7 @@ body{-webkit-text-size-adjust:100%;}
 .calcrst{display:inline-block;vertical-align:top;margin:0 0 2px 6px;font:inherit;font-size:11px;font-weight:700;color:#546e7a;background:#fff;border:1px solid #b0bec5;border-radius:5px;padding:0 8px;line-height:17px;cursor:pointer;}
 .calcrst:hover{background:#eceff1;}.calcrst.arm{background:#c62828;border-color:#c62828;color:#fff;}
 .colL .card>.calcrst+.lbl{margin-top:2px;}
+.grc .rl small.spac{color:#5e35b1;}
 </style>
 </head>
 <body>
@@ -769,15 +770,17 @@ function render(){
       ?parts.map(function(c){return '<span style="color:var(--'+c.k+'T)">'+c.v.toLocaleString('ja-JP')+'</span>';}).join(' ＋ ')+' ＝ <b>'+YEN(TT)+'</b>':'';
     document.getElementById('gRA').textContent=YEN(TT);
     document.getElementById('gRB').innerHTML=cats.length>1
-      ?cats.map(function(c){return '<div class="rl"><span class="gc '+c.k+'">'+c.n+'</span>'+YEN(c.v)+(c.x?'<small>（端数'+YEN(adj)+'含む）</small>':'')+'</div>';}).join('')
+      ?cats.map(function(c){return '<div class="rl"><span class="gc '+c.k+'">'+c.n+'</span>'+YEN(c.v)+(c.x?'<small>（端数'+YEN(adj)+'含む）</small>':'')+(c.k==='sp'?spAC(sp.adD+sp.kgAdU,sp.chD+sp.kgChU):'')+'</div>';}).join('')
       :'<div class="rd">1種類のみのため 1 と同じ金額</div>';
+    /* 障がい者の金額の後ろに（大人○円・小児○円）＝お客様にすぐ説明できるように（2026-11-30 ユーザー指示） */
+    function spAC(na,nc){var t=[];if(na>0)t.push('大人'+YEN(na*sp.ua));if(nc>0)t.push('小児'+YEN(nc*sp.uc));return t.length?'<small class="spac">（'+t.join('・')+'）</small>':'';}
     /* 3＝介護者の大人分は大人の領収書へ（小児の介護者は小児へ）・障がい者ご本人はご本人だけの1枚（2026-11-30 ユーザー要望） */
     var kgA=sp.kgAdU*sp.ua, kgC=sp.kgChU*sp.uc, hon=sp.adD*sp.ua+sp.chD*sp.uc, c3=(kgA>0);
     document.getElementById('gRCw').style.display=c3?'':'none';
     if(c3){var L3=[];
       L3.push('<div class="rl"><span class="gc otn">大人</span>'+YEN(aA+kgA)+'<small>（介護者'+sp.kgAdU+'名分'+YEN(kgA)+(r.adA>0&&adj>0?'・端数'+YEN(adj):'')+'含む）</small></div>');
       if(aC+kgC>0)L3.push('<div class="rl"><span class="gc ch">小児</span>'+YEN(aC+kgC)+(kgC>0||(r.adA===0&&adj>0)?'<small>（'+[kgC>0?'介護者'+sp.kgChU+'名分'+YEN(kgC):'',(r.adA===0&&adj>0)?'端数'+YEN(adj):''].filter(Boolean).join('・')+'含む）</small>':'')+'</div>');
-      if(hon>0)L3.push('<div class="rl"><span class="gc sp">障がい者ご本人</span>'+YEN(hon)+'</div>');
+      if(hon>0)L3.push('<div class="rl"><span class="gc sp">障がい者ご本人</span>'+YEN(hon)+spAC(sp.adD,sp.chD)+'</div>');
       else L3.push('<div class="rd">障がい者ご本人は無賃（6歳未満）のため領収書なし</div>');
       document.getElementById('gRC').innerHTML=L3.join('');}
     var nt=[];

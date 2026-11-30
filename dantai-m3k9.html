@@ -867,7 +867,8 @@ function garoon(px){
   var on=box&&box.style.display==='block'; card.style.display=on?'':'none'; if(!on)return;
   var v=function(id){return document.getElementById(px+id).value;};
   var L=[], bk=[];
-  /* 並び＝乗車日→団体名→代表者→種別→人数→乗車区間→運賃(料金)→支払方法→備考（2026-11-29 ユーザー指定） */
+  /* 並び＝乗車日→団体名→代表者→種別→乗車区間→人数→運賃(料金)→支払方法→備考（2026-12-01 ユーザー指定で区間と人数を入替） */
+  var NIN=[];
   /* 書き出し（2026-11-29 ユーザー指示）：団体タブ＝団体／貸切タブ＝貸切 */
   L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の予約が入りました。');L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
@@ -875,10 +876,10 @@ function garoon(px){
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+_sama(v('GRp'))+(v('GTel').trim()?'　TEL '+v('GTel').trim():''));
   if(px==='g'&&GD){var d=GD;
     L.push('【種　別】　'+(d.KN.replace('団体',''))+'／'+v('GRk'));
-    L.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
-    if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'★人数は変更の可能性あり');
+    NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
+    if(document.querySelector('#gNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');
   }
-  if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');L.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'★人数は変更の可能性あり');}
+  if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');NIN.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');}
   var rtOn=(px==='g')?(st.gOw===2):(st.kKt>=2),rw=document.getElementById(px+'GB1').closest('.grrt');if(rw)rw.style.display=rtOn?'':'none'; /* 片道は復路の行を隠す（2026-11-29） */
   var r1=_route(px,'GA'),r2=_route(px,'GB');
   if(!rtOn)r2=''; /* 片道は復路を出さない（復路の行も隠している） */
@@ -887,6 +888,7 @@ function garoon(px){
   if(rtOn&&a4&&b3&&/^\d\d:\d\d$/.test(a4)&&/^\d\d:\d\d$/.test(b3)&&b3<a4)wt='⚠ 復路の発車（'+b3+'）が、往路の'+(v('GA4')?'到着':'発車')+'（'+a4+'）より前です。時刻を選び直してください。';
   if(wn){wn.textContent=wt;wn.style.display=wt?'':'none';}
   if(r1||r2)L.push('【乗車区間】　'+(r1?'往路 '+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路 '+r2:''));
+  L=L.concat(NIN);
   if(px==='g'&&GD){var d=GD;
     L.push('【運　賃】　【参考】総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
     /* 内訳の金額と注意書き（2026-11-30 ユーザー指示：括弧内にも金額／人数変更の場合は変更あり） */
@@ -903,15 +905,21 @@ function garoon(px){
     L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+GIND+'（'+pt.join('＋')+'）');if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'※人数・オプション変更の場合は変更あり');
   }
   L.push('【支払方法】　'+v('GPay'));
-  /* 備考＝雨天→（貸切）留置・オプション→チェック項目、を全角スペースで1行に。自由記入は次の行から */
-  /* 雨天：「前日連絡あり」等の雨を含まない文は「雨天の場合、」を付ける（2026-11-29 ユーザー指示） */
-  var rn=v('GRain').trim();if(rn)bk.push(/雨/.test(rn)?rn:'雨天の場合、'+rn);
-  if(px==='k'&&KD){var k2=KD;
-    if(k2.rc===2||k2.rc===3)bk.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
-    if(k2.tb)bk.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)bk.push('音響');if(k2.op.hm)bk.push('ヘッドマーク');if(k2.op.gd)bk.push('ガイド電車');if(k2.op.pm)bk.push('プレミアム（車両指定）');}
-  Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).forEach(function(e){bk.push(e.dataset.t);});
-  var memo=(v('GMemo')||'').trim();
-  if(bk.length||memo)L.push('【備　考】　'+bk.join('　')+(memo?(bk.length?'\n'+GIND:'')+memo.split(/\n/).join('\n'+GIND):''));
+  /* 備考＝項目ごとに「・」で1行ずつ（2026-12-01 ユーザー指示「ごちゃごちゃしているので分かりやすく」）
+     並び＝雨天→貸切の内容→連絡→検討中・未定→領収書→自由記入→処理済（台帳記載済は最後） */
+  var rn=v('GRain').trim(), BL=[];
+  if(rn)BL.push(/雨/.test(rn)?rn:'雨天の場合、'+rn); /* 「前日連絡あり」等には「雨天の場合、」を付ける（2026-11-29） */
+  if(px==='k'&&KD){var k2=KD,ko=[];
+    if(k2.rc===2||k2.rc===3)ko.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
+    if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm)ko.push('プレミアム（車両指定）');
+    if(ko.length)BL.push('貸切の内容：'+ko.join('／'));}
+  var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
+  Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).forEach(function(e){var t=e.dataset.t;
+    var g=/領収書|端数/.test(t)?'領収書':/検討中|未定/.test(t)?'検討中・未定':/済$/.test(t)?'処理済':'連絡';CG[g].push(t);});
+  ['連絡','検討中・未定','領収書'].forEach(function(g){if(CG[g].length)BL.push(g+'：'+CG[g].join('／'));});
+  var memo=(v('GMemo')||'').trim(); if(memo)memo.split(/\n/).forEach(function(x){x=x.trim();if(x)BL.push(x.replace(/^[・･]\s*/,''));});
+  if(CG['処理済'].length)BL.push('処理済：'+CG['処理済'].join('／'));
+  if(BL.length)L.push('【備　考】　・'+BL.join('\n'+GIND+'・'));
   /* 仮予約の旨＝備考の下に独立した1行で（2026-11-29 ユーザー指示） */
   var kr=document.querySelector('#'+px+'GKari .gch.on');if(kr)L.push(kr.dataset.t+'。');
   var go=document.getElementById(px+'GOut'); go.value=L.join('\n'); go.style.height='auto'; go.style.height=(go.scrollHeight+4)+'px';

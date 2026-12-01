@@ -414,7 +414,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grwarn" id="gGWarn" style="display:none;"></div>
     <div class="grrow2 grrow4">
     <label>雨天の場合<span class="cmb"><input id="gGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="gGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
-    <label>人数の連絡<span class="cmb"><input id="gGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="gGCnt" data-opts="当日乗車前に最終人数連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>人数の連絡<span class="cmb"><input id="gGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="gGCnt" data-opts="前日までに人数確定の連絡あり|当日、乗車前に最終人数の連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     <label>領収書<span class="cmb"><input id="gGRcpt" value="" placeholder="領収書"><button type="button" class="cmbp lsb" data-for="gGRcpt" data-opts="領収書は1枚で|大人・小児の領収書は別々|領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
@@ -536,7 +536,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grwarn" id="kGWarn" style="display:none;"></div>
     <div class="grrow2 grrow3">
     <label>雨天の場合<span class="cmb"><input id="kGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="kGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
-    <label>人数の連絡<span class="cmb"><input id="kGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="kGCnt" data-opts="当日乗車前に最終人数連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>人数の連絡<span class="cmb"><input id="kGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="kGCnt" data-opts="前日までに人数確定の連絡あり|当日、乗車前に最終人数の連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="kGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
@@ -980,7 +980,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});
     /* 旧版で押していたチップ→新しいプルダウン欄へ移す（2026-12-01） */
     var mv=function(id,L){var el=document.getElementById(px+id);if(!el||el.value)return;for(var q=0;q<L.length;q++)if(on.indexOf(L[q])>=0){el.value=L[q];return;}};
-    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり']);mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);});
+    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);});
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});

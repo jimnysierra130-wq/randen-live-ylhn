@@ -414,7 +414,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grwarn" id="gGWarn" style="display:none;"></div>
     <div class="grrow2 grrow4">
     <label>雨天の場合<span class="cmb"><input id="gGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="gGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
-    <label>人数の連絡<span class="cmb"><input id="gGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="gGCnt" data-opts="前日までに人数確定の連絡あり|当日、乗車前に最終人数の連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>人数の連絡<span class="cmb"><input id="gGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="gGCnt" data-opts="前日までに人数確定の連絡あり|当日、乗車前に最終人数の連絡あり|後日、人数確定後に連絡あり|人数に変更がある場合のみ連絡あり|人数は未定（概数）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     <label>領収書<span class="cmb"><input id="gGRcpt" value="" placeholder="領収書"><button type="button" class="cmbp lsb" data-for="gGRcpt" data-opts="領収書は1枚で|大人・小児の領収書は別々|領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
@@ -536,11 +536,11 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grwarn" id="kGWarn" style="display:none;"></div>
     <div class="grrow2 grrow3">
     <label>雨天の場合<span class="cmb"><input id="kGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="kGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
-    <label>人数の連絡<span class="cmb"><input id="kGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="kGCnt" data-opts="前日までに人数確定の連絡あり|当日、乗車前に最終人数の連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>人数の連絡<span class="cmb"><input id="kGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="kGCnt" data-opts="前日までに人数確定の連絡あり|当日、乗車前に最終人数の連絡あり|後日、人数確定後に連絡あり|人数に変更がある場合のみ連絡あり|人数は未定（概数）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="kGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
-  <div class="grc2" id="kGChips"><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
+  <div class="grc2" id="kGChips"><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="kGMemo" rows="2"></textarea></label>
   <div class="grc2 gkari" id="kGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
   <textarea class="grout" id="kGOut" rows="12" readonly></textarea>
@@ -947,7 +947,7 @@ function garoon(px){
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
   /* 人数の連絡・領収書はプルダウン欄から（2026-12-01 ユーザー指示＝チップから移行） */
   var _it=[],_fv=function(id){var e=document.getElementById(px+id);return e?e.value.trim():'';};
-  if(_fv('GCnt'))_it.push({g:'連絡',dataset:{t:_fv('GCnt')}});if(_fv('GRcpt'))_it.push({g:'領収書',dataset:{t:_fv('GRcpt')}});
+  if(_fv('GCnt'))_it.push({g:/未定|検討中/.test(_fv('GCnt'))?'検討中・未定':'連絡',dataset:{t:_fv('GCnt')}});if(_fv('GRcpt'))_it.push({g:'領収書',dataset:{t:_fv('GRcpt')}});
   _it.concat(Array.from(document.querySelectorAll('#'+px+'GChips .gch.on'))).forEach(function(e){var t=e.dataset.t;
     if(t==='領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）'&&px==='g'&&GD&&GD.sp){var q=GD.sp,kA=q.kgAdU*q.ua,kC=q.kgChU*q.uc,hn=q.adD*q.ua+q.chD*q.uc; /* 3枚の内訳金額も入れる（領収書の書き方3と同じ計算） */
       var p3=[];if(GD.aA+kA>0)p3.push('大人'+YEN(GD.aA+kA)+(kA>0?'（介護者分'+YEN(kA)+'含む）':''));if(GD.aC+kC>0)p3.push('小児'+YEN(GD.aC+kC)+(kC>0?'（介護者分'+YEN(kC)+'含む）':''));if(hn>0)p3.push('障がい者ご本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
@@ -980,7 +980,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});
     /* 旧版で押していたチップ→新しいプルダウン欄へ移す（2026-12-01） */
     var mv=function(id,L){var el=document.getElementById(px+id);if(!el||el.value)return;for(var q=0;q<L.length;q++)if(on.indexOf(L[q])>=0){el.value=L[q];return;}};
-    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);});
+    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり','人数は未定（概数）']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);});
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});

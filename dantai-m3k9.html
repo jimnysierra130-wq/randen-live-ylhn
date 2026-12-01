@@ -289,7 +289,7 @@ body{-webkit-text-size-adjust:100%;}
 .grf label .cmb{flex:none;}
 .cmb .cmbp{-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;font-size:11px;}
 /* 1行目＝乗車年月日・乗車種別・団体名（2026-11-29 ユーザー指示：団体名を一番広く） */
-.grtop{grid-column:1 / -1;display:grid;grid-template-columns:9em 5.5em minmax(0,1fr);gap:4px 8px;}
+.grtop{grid-column:1 / -1;display:grid;grid-template-columns:9em 7em minmax(0,1fr);gap:4px 8px;}
 .grtop label{min-width:0;}
 .grtop .gnm .gsch{flex:0 0 5.2em;max-width:5.2em;width:5.2em;padding-left:4px;padding-right:2px;}
 .grtop .gnm{flex-direction:row;}
@@ -397,7 +397,7 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grf">
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="gGDt"><span class="dbox2" id="gGDtBox" data-px="g" role="button" tabindex="0">タップして選択</span></label>
-    <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗|貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗団体" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗団体|貸切団体|その他" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grnm" for="gGNm">団体名<span class="gnm"><button type="button" id="gGSch" class="gsch lsb" data-sch="1" data-for="gGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校|御室児童館" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="gGGr" class="gsch lsb" data-gr="1" data-for="gGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="gGNm" placeholder="〇〇小学校 6年生"></span></label>
     </div>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
@@ -1000,6 +1000,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     /* 旧版で押していたチップ→新しいプルダウン欄へ移す（2026-12-01） */
     var mv=function(id,L){var el=document.getElementById(px+id);if(!el||el.value)return;for(var q=0;q<L.length;q++)if(on.indexOf(L[q])>=0){el.value=L[q];return;}};
     mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり','人数は未定（概数）']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);var re=document.getElementById(px+'GRcpt');if(re){var MP={'大人・小児の領収書は別々':'大人・小児で別々（2枚・端数は大人に含める）','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）':'大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'};if(MP[re.value])re.value=MP[re.value];} /* 旧文言→新しい並び（2026-12-01） */});
+  var rk=document.getElementById('gGRk');if(rk&&(rk.value==='混乗'||rk.value==='貸切'))rk.value+='団体'; /* 旧表記→混乗団体／貸切団体（2026-12-01） */
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});

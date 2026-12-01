@@ -1269,5 +1269,15 @@ if(rb&&window.MutationObserver)new MutationObserver(function(){var now=hasSp();i
   /* 障がい者の有無が変わった時だけ、反映中の2の中身を合わせる（プルダウンで自分で選んだ時は触らない） */
   if(f.value===O2&&now||f.value===O3&&!now){f.value=now?O3:O2;f.dispatchEvent(new Event('input',{bubbles:true}));}}prev=now;sync();}).observe(rb,{childList:true,subtree:true,characterData:true});
 setTimeout(sync,50);})();</script>
+<style>/* ブロックごとに色付きの見出し帯（2026-12-01 ユーザー提案＝ガルーン欄の青帯のように）。入力＝タブの色／お客様への説明＝紫／ガルーン＝青／参考＝灰 */
+.colL .card{position:relative;padding:0 10px 10px;overflow:hidden;}
+.colL .card::before{display:block;content:"✏️ 入力";margin:0 -10px 8px;padding:6px 10px;border-radius:0;font-size:13.5px;letter-spacing:.02em;}
+.colL .card>.calcrst{position:absolute;top:5px;right:10px;margin:0;}
+.card.res{border:2.5px solid #7a3e7a;padding:0 10px 10px;overflow:hidden;box-shadow:0 2px 6px rgba(90,40,90,.16);}
+.card.res::before{content:"💬 お客様への説明（お支払い金額・領収書）";display:block;background:#7a3e7a;color:#fff;margin:0 -10px 8px;padding:6px 10px;font-size:13.5px;font-weight:800;letter-spacing:.02em;}
+#kRes::before{content:"💬 お客様への説明（貸切料金）";}
+.card.notes.nx{padding-top:0;overflow:hidden;}
+.card.notes.nx::before{content:"📖 参考（料金・ルール）";display:block;background:#607d8b;color:#fff;border-radius:0;margin:0 -10px 8px;padding:6px 10px;font-size:13.5px;font-weight:800;}
+</style>
 </body>
 </html>

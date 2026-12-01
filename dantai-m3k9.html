@@ -305,7 +305,9 @@ body{-webkit-text-size-adjust:100%;}
 /* 雨天＋支払方法を1行に／学校▼を文字が切れないボタンに（2026-11-29） */
 .grrow2{grid-column:1 / -1;display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 8px;}
 .grrow2 label{min-width:0;}
-@media(max-width:520px){.grrow2{grid-template-columns:1fr;}}
+.grrow4{grid-template-columns:8.5em minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);}.grrow3{grid-template-columns:8.5em minmax(0,1fr) minmax(0,1.3fr);}
+@media(max-width:860px){.grrow4{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+@media(max-width:520px){.grrow2,.grrow3,.grrow4{grid-template-columns:1fr;}}
 .gnm .gsch.lsb,.grtop .gnm .gsch.lsb{flex:0 0 auto;width:auto;max-width:none;white-space:nowrap;font:inherit;font-size:12.5px;font-weight:700;color:#37474f;background:#eceff1;border:1px solid #cfd8dc;border-radius:6px;padding:3px 8px;cursor:pointer;}
 .gkari{margin-top:4px;}.gkari .gch{white-space:normal;line-height:1.4;}
 /* 整合点検（2026-11-29）：PCでは往路・復路の駅と時刻を詰めて1行に（中央の空きをなくす） */
@@ -409,12 +411,14 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grrt grx" id="gGBx3" style="display:none;"><span class="grl">③</span><span class="grxs">同じ区間・3組目</span><span class="cmb tmc"><input id="gGB7" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="gGB7" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="gGB8" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="gGB8" aria-label="時刻を選ぶ">▼</button></span><button type="button" class="grxdel" data-px="g" data-l="B" data-n="3" aria-label="この組を消す">×</button></div>
     <div class="w2 grxadd" id="gGBxadd"><button type="button" class="grxbtn" data-px="g" data-l="B">＋ 復路：組を分けて乗る（最大3組）</button></div>
     <div class="w2 grwarn" id="gGWarn" style="display:none;"></div>
-    <div class="grrow2">
+    <div class="grrow2 grrow4">
     <label>雨天の場合<span class="cmb"><input id="gGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="gGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>人数の連絡<span class="cmb"><input id="gGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="gGCnt" data-opts="当日乗車前に最終人数連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>領収書<span class="cmb"><input id="gGRcpt" value="" placeholder="領収書"><button type="button" class="cmbp lsb" data-for="gGRcpt" data-opts="領収書は1枚で|大人・小児の領収書は別々|領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
-  <div class="grc2" id="gGChips"><span class="gch" data-t="当日乗車前に最終人数連絡あり">当日乗車前に最終人数連絡あり</span><span class="gch" data-t="後日、人数確定後に連絡あり">後日、人数確定後に連絡あり</span><span class="gch" data-t="領収書は1枚で">領収書は1枚で</span><span class="gch" data-t="大人・小児の領収書は別々">大人・小児の領収書は別々</span><span class="gch" data-t="領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）">領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）</span><span class="gch" data-t="端数は大人に">端数は大人に</span><span class="gch" data-t="駅へ団体予約票送付済">駅へ団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
+  <div class="grc2" id="gGChips"><span class="gch" data-t="端数は大人に">端数は大人に</span><span class="gch" data-t="駅へ団体予約票送付済">駅へ団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="gGMemo" rows="2"></textarea></label>
   <div class="grc2 gkari" id="gGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
   <textarea class="grout" id="gGOut" rows="12" readonly></textarea>
@@ -529,12 +533,13 @@ body{-webkit-text-size-adjust:100%;}
     <div class="w2 grrt grx" id="kGBx3" style="display:none;"><span class="grl">③</span><span class="grxs">同じ区間・3組目</span><span class="cmb tmc"><input id="kGB7" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGB7" aria-label="時刻を選ぶ">▼</button></span><span>〜</span><span class="cmb tmc"><input id="kGB8" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp tmb" data-for="kGB8" aria-label="時刻を選ぶ">▼</button></span><button type="button" class="grxdel" data-px="k" data-l="B" data-n="3" aria-label="この組を消す">×</button></div>
     <div class="w2 grxadd" id="kGBxadd"><button type="button" class="grxbtn" data-px="k" data-l="B">＋ 復路：組を分けて乗る（最大3組）</button></div>
     <div class="w2 grwarn" id="kGWarn" style="display:none;"></div>
-    <div class="grrow2">
+    <div class="grrow2 grrow3">
     <label>雨天の場合<span class="cmb"><input id="kGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="kGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>人数の連絡<span class="cmb"><input id="kGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="kGCnt" data-opts="当日乗車前に最終人数連絡あり|後日、人数確定後に連絡あり|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="kGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
-  <div class="grc2" id="kGChips"><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span><span class="gch" data-t="後日、人数確定後に連絡あり">後日、人数確定後に連絡あり</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
+  <div class="grc2" id="kGChips"><span class="gch" data-t="留置時間は検討中">留置時間は検討中</span><span class="gch" data-t="オプションは検討中">オプションは検討中</span><span class="gch" data-t="人数は未定（概数）">人数は未定（概数）</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="kGMemo" rows="2"></textarea></label>
   <div class="grc2 gkari" id="kGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
   <textarea class="grout" id="kGOut" rows="12" readonly></textarea>
@@ -939,11 +944,14 @@ function garoon(px){
     if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm)ko.push('プレミアム（車両指定）');
     if(ko.length)BL.push('貸切の内容：'+ko.join('／'));}
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
-  Array.from(document.querySelectorAll('#'+px+'GChips .gch.on')).forEach(function(e){var t=e.dataset.t;
+  /* 人数の連絡・領収書はプルダウン欄から（2026-12-01 ユーザー指示＝チップから移行） */
+  var _it=[],_fv=function(id){var e=document.getElementById(px+id);return e?e.value.trim():'';};
+  if(_fv('GCnt'))_it.push({g:'連絡',dataset:{t:_fv('GCnt')}});if(_fv('GRcpt'))_it.push({g:'領収書',dataset:{t:_fv('GRcpt')}});
+  _it.concat(Array.from(document.querySelectorAll('#'+px+'GChips .gch.on'))).forEach(function(e){var t=e.dataset.t;
     if(t==='領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）'&&px==='g'&&GD&&GD.sp){var q=GD.sp,kA=q.kgAdU*q.ua,kC=q.kgChU*q.uc,hn=q.adD*q.ua+q.chD*q.uc; /* 3枚の内訳金額も入れる（領収書の書き方3と同じ計算） */
       var p3=[];if(GD.aA+kA>0)p3.push('大人'+YEN(GD.aA+kA)+(kA>0?'（介護者分'+YEN(kA)+'含む）':''));if(GD.aC+kC>0)p3.push('小児'+YEN(GD.aC+kC)+(kC>0?'（介護者分'+YEN(kC)+'含む）':''));if(hn>0)p3.push('障がい者ご本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
       if(kA>0)t=p3.length+'枚（'+p3.join('／')+'）';}
-    var g=/領収書|端数/.test(e.dataset.t)?'領収書':/検討中|未定/.test(t)?'検討中・未定':/済$/.test(t)?'処理済':'連絡';CG[g].push(t);});
+    var g=e.g?e.g:/領収書|端数/.test(e.dataset.t)?'領収書':/検討中|未定/.test(t)?'検討中・未定':/済$/.test(t)?'処理済':'連絡';CG[g].push(t);});
   ['連絡','検討中・未定','領収書'].forEach(function(g){if(CG[g].length)BL.push(g+'：'+CG[g].join('／'));});
   var memo=(v('GMemo')||'').trim(); if(memo)memo.split(/\n/).forEach(function(x){x=x.trim();if(x)BL.push(x.replace(/^[・･]\s*/,''));});
   if(CG['処理済'].length)BL.push(CG['処理済'].join('／')); /* 「処理済：」の見出しは付けない（2026-12-01 ユーザー指示） */
@@ -954,11 +962,11 @@ function garoon(px){
   saveDraft();
 }
 // ─ 一時保存（計算の入力＋予約票の入力） ─
-var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GA5','GA6','GA7','GA8','GB5','GB6','GB7','GB8','GRain','GPay','GMemo'];
+var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GA5','GA6','GA7','GA8','GB5','GB6','GB7','GB8','GRain','GCnt','GPay','GRcpt','GMemo'];
 function saveDraft(){if(_restoring)return;try{
   var o={st:{mode:st.mode,gKind:st.gKind,gOw:st.gOw,kRy:st.kRy,kKt:st.kKt,kRc:st.kRc,kOp:st.kOp},n:{},f:{},c:{}};
   ['gAd','gCh','gHa','gHc','gHb','gKg','gKgc','kNn','kTb'].forEach(function(i){o.n[i]=document.getElementById(i).value;});
-  ['g','k'].forEach(function(px){FLD.forEach(function(f){o.f[px+f]=document.getElementById(px+f).value;});
+  ['g','k'].forEach(function(px){FLD.forEach(function(f){var el=document.getElementById(px+f);if(el)o.f[px+f]=el.value;});
     o.c[px]=Array.from(document.querySelectorAll('#'+px+'GChips .gch.on, #'+px+'GKari .gch.on, #'+px+'Nchg .gch.on')).map(function(e){return e.dataset.t;});});
   localStorage.setItem(SKEY,JSON.stringify(o));}catch(x){}}
 function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(x){}if(!o)return;_restoring=true;
@@ -968,7 +976,10 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     st.mode=o.st.mode||'g';}
   for(var i in (o.n||{})){var el=document.getElementById(i);if(el)el.value=o.n[i];}
   for(var f in (o.f||{})){var el2=document.getElementById(f);if(el2&&o.f[f]!==undefined)el2.value=o.f[f];}
-  ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});});
+  ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});
+    /* 旧版で押していたチップ→新しいプルダウン欄へ移す（2026-12-01） */
+    var mv=function(id,L){var el=document.getElementById(px+id);if(!el||el.value)return;for(var q=0;q<L.length;q++)if(on.indexOf(L[q])>=0){el.value=L[q];return;}};
+    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり']);mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);});
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});
@@ -985,7 +996,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   clr.addEventListener('click',function(){
     if(!armed){clr.textContent='もう一度押すと消えます';clr.classList.add('arm');armed=setTimeout(function(){armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');},3000);return;}
     clearTimeout(armed);armed=null;clr.textContent='リセット（この予約の入力をすべて消す）';clr.classList.remove('arm');
-    FLD.forEach(function(f){var el=document.getElementById(px+f);el.value=(el.type==='hidden')?'':(el.getAttribute('value')||''); /* hidden入力（乗車年月日）は値＝属性になるため空に戻す */if(el.tagName==='SELECT'){var di=0;Array.from(el.options).forEach(function(o,i){if(o.defaultSelected)di=i;});el.selectedIndex=di;}});
+    FLD.forEach(function(f){var el=document.getElementById(px+f);if(!el)return;el.value=(el.type==='hidden')?'':(el.getAttribute('value')||''); /* hidden入力（乗車年月日）は値＝属性になるため空に戻す */if(el.tagName==='SELECT'){var di=0;Array.from(el.options).forEach(function(o,i){if(o.defaultSelected)di=i;});el.selectedIndex=di;}});
     document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.remove('on');});
     /* 計算の入力欄も初期状態へ（2026-11-29 ユーザー指示） */
     var pk=function(id,v){document.querySelectorAll('#'+id+' .seg').forEach(function(x){x.classList.toggle('on',x.dataset.v===String(v));});};
@@ -1085,7 +1096,7 @@ document.querySelectorAll('.grxdel').forEach(function(b){b.addEventListener('cli
 <script>(function(){var ov=document.getElementById("tmov"),tgt=null,hh=null;function cl(){ov.hidden=true;tgt=null;}function fire(t){t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}));}function paint(){ov.querySelectorAll(".tmh").forEach(function(x){x.classList.toggle("on",+x.dataset.h===hh);});var mm=tgt&&/^\d{1,2}:(\d{2})$/.test(tgt.value)?tgt.value.split(":")[1]:null;ov.querySelectorAll(".tmm").forEach(function(x){x.classList.toggle("on",x.dataset.m===mm&&hh!==null);});document.getElementById("tmmg").classList.toggle("dis",hh===null);}document.querySelectorAll(".tmb").forEach(function(b){b.addEventListener("click",function(){if(!window._jkSkip&&window.jkOpen&&jkOpen(b.dataset.for,b))return;window._jkSkip=false;tgt=document.getElementById(b.dataset.for);var m=/^(\d{1,2}):\d{2}$/.exec(tgt.value);hh=m?+m[1]:null;document.getElementById("tmttl").textContent=(/[AB][468]$/.test(tgt.id)?"着":"発")+"の時刻を選ぶ";paint();ov.hidden=false;});});ov.querySelectorAll(".tmh").forEach(function(x){x.addEventListener("click",function(){hh=+x.dataset.h;paint();});});ov.querySelectorAll(".tmm").forEach(function(x){x.addEventListener("click",function(){if(!tgt||hh===null)return;var t=tgt;t.value=(hh<10?"0":"")+hh+":"+x.dataset.m;cl();fire(t);});});document.getElementById("tmx").addEventListener("click",cl);ov.addEventListener("click",function(e){if(e.target===ov)cl();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ov.hidden)cl();});/* 手入力の整形：1129→11:29、9:05→09:05、全角も可 */document.querySelectorAll(".tmi").forEach(function(t){t.addEventListener("change",function(){var v=t.value.replace(/[０-９：]/g,function(c){return c==="："?":":String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\s/g,"");var m=/^(\d{1,2}):?(\d{2})$/.exec(v);if(m&&+m[1]<24&&+m[2]<60){var n=("0"+m[1]).slice(-2)+":"+m[2];if(n!==t.value){t.value=n;fire(t);}}});});})();</script>
 <style>#lsov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:8px}#lsov[hidden]{display:none}#lspn{background:#fff;border-radius:10px;width:100%;max-width:420px;max-height:94%;overflow:auto;box-shadow:0 6px 24px rgba(0,0,0,.3)}#lstl{display:flex;align-items:center;justify-content:space-between;background:#3c4f8f;color:#fff;padding:7px 10px;font-weight:700;font-size:14px;border-radius:10px 10px 0 0}#lsx{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;font-size:14px;padding:2px 10px;cursor:pointer}#lsls{display:flex;flex-direction:column;gap:5px;padding:10px}.lsbt{font-size:14.5px;padding:8px 10px;border-radius:6px;border:1px solid #c9d0e6;background:#f5f7fd;cursor:pointer;text-align:left;color:#1b2a3a;font-weight:600;line-height:1.3}.lsbt:hover{filter:brightness(.95)}.lsbt.on{outline:2px solid #e0a000;font-weight:800}#lsnt{font-size:11px;color:#667;padding:0 10px 10px}</style>
 <div id="lsov" hidden><div id="lspn"><div id="lstl"><span id="lsttl">選ぶ</span><button type="button" id="lsx" aria-label="閉じる">✕</button></div><div id="lsls"></div><div id="lsnt">※一覧にない内容は入力欄に直接書けます</div></div></div>
-<script>(function(){var ov=document.getElementById("lsov"),ls=document.getElementById("lsls"),tgt=null,src=null;function cl(){ov.hidden=true;tgt=null;src=null;}function fire(t){t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}));}var RX=/^\S*(小学校|中学校|高等学校|高校|幼稚園|保育園|児童館)\s*/;var GRX=/[1-6１-６]年生|全学年/; /* 学年▼（2026-11-30 ユーザー提案）＝学校名の直後に入れる・既にあれば置き換え */document.querySelectorAll(".lsb").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();src=b;tgt=document.getElementById(b.dataset.for);var lb=b.closest("label"),nm=b.dataset.sch?"学校":b.dataset.gr?"学年":(lb?lb.firstChild.textContent.trim():"");document.getElementById("lsttl").textContent=nm+"を選ぶ";ls.innerHTML="";b.dataset.opts.split("|").forEach(function(o){var x=document.createElement("button");x.type="button";x.className="lsbt";x.textContent=o;var cur=b.dataset.sch?((tgt.value.match(RX)||[""])[0].trim()):b.dataset.gr?((tgt.value.match(GRX)||[""])[0]):tgt.value;if(o===cur)x.classList.add("on");x.addEventListener("click",function(){var t=tgt,sch=src.dataset.sch;if(sch){var rest=t.value.replace(RX,"");t.value=o+" "+rest;cl();fire(t);t.focus();}else if(src.dataset.gr){var v=t.value;if(GRX.test(v))v=v.replace(GRX,o);else{var mm=v.match(RX);v=mm?(mm[0].trim()+" "+o+" "+v.slice(mm[0].length)).trim():(v.trim()?v.trim()+" "+o:o);}t.value=v.replace(/\s+/g," ");cl();fire(t);t.focus();}else{t.value=o;cl();fire(t);}});ls.appendChild(x);});ov.hidden=false;});});document.getElementById("lsx").addEventListener("click",cl);ov.addEventListener("click",function(e){if(e.target===ov)cl();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ov.hidden)cl();});})();</script>
+<script>(function(){var ov=document.getElementById("lsov"),ls=document.getElementById("lsls"),tgt=null,src=null;function cl(){ov.hidden=true;tgt=null;src=null;}function fire(t){t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}));}var RX=/^\S*(小学校|中学校|高等学校|高校|幼稚園|保育園|児童館)\s*/;var GRX=/[1-6１-６]年生|全学年/; /* 学年▼（2026-11-30 ユーザー提案）＝学校名の直後に入れる・既にあれば置き換え */document.querySelectorAll(".lsb").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();src=b;tgt=document.getElementById(b.dataset.for);var lb=b.closest("label"),nm=b.dataset.sch?"学校":b.dataset.gr?"学年":(lb?lb.firstChild.textContent.trim():"");document.getElementById("lsttl").textContent=nm+"を選ぶ";ls.innerHTML="";b.dataset.opts.split("|").forEach(function(o){var x=document.createElement("button");x.type="button";x.className="lsbt";x.textContent=o;var cur=b.dataset.sch?((tgt.value.match(RX)||[""])[0].trim()):b.dataset.gr?((tgt.value.match(GRX)||[""])[0]):tgt.value;if(o===cur)x.classList.add("on");x.addEventListener("click",function(){var t=tgt,sch=src.dataset.sch;if(sch){var rest=t.value.replace(RX,"");t.value=o+" "+rest;cl();fire(t);t.focus();}else if(src.dataset.gr){var v=t.value;if(GRX.test(v))v=v.replace(GRX,o);else{var mm=v.match(RX);v=mm?(mm[0].trim()+" "+o+" "+v.slice(mm[0].length)).trim():(v.trim()?v.trim()+" "+o:o);}t.value=v.replace(/\s+/g," ");cl();fire(t);t.focus();}else{t.value=(o==="（空欄にする）")?"":o;cl();fire(t);}});ls.appendChild(x);});ov.hidden=false;});});document.getElementById("lsx").addEventListener("click",cl);ov.addEventListener("click",function(e){if(e.target===ov)cl();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ov.hidden)cl();});})();</script>
 <script>/* ガルーン欄：改行(Enter)で次の入力欄へ（2026-11-29 ユーザー指示）。日本語変換の確定Enterでは動かない。iPhoneのキーボードは「次へ」表示 */(function(){["gGr","kGr"].forEach(function(id){var card=document.getElementById(id);if(!card)return;var L=function(){return Array.from(card.querySelectorAll(".grf input:not([type=hidden]), .grfree textarea, .grf textarea")).filter(function(e){return e.offsetParent!==null&&!e.readOnly&&!e.disabled;});};L().forEach(function(e){if(e.tagName==="INPUT")e.setAttribute("enterkeyhint","next");});card.addEventListener("keydown",function(e){var t=e.target;if(e.key!=="Enter"||t.tagName!=="INPUT"||e.isComposing||e.keyCode===229)return;var a=L(),i=a.indexOf(t);if(i<0)return;e.preventDefault();t.dispatchEvent(new Event("change",{bubbles:true}));var n=a[i+1];if(n){n.focus();if(n.select&&n.tagName==="INPUT")n.select();}else t.blur();});});})();</script>
 <script>/* 時刻表連動（2026-11-29）：乗車駅・降車駅から現行ダイヤの発車時刻を一覧→選ぶと到着時刻も自動。北野線⇔本線は帷子ノ辻で3分以上の乗換え。
    平日／休日は乗車日から自動（土日祝＝休日）＋切替ボタン。データ＝③Projects/gen_dantai_jikoku.py が rokyo_long.csv から埋め込む */

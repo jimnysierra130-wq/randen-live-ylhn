@@ -946,13 +946,14 @@ function garoon(px){
         kA=q.kgAdU*q.ua,kC=q.kgChU*q.uc,hn=q.adD*q.ua+q.chD*q.uc,P=[];
       if(rv==='領収書は1枚で')rt='1枚（'+YEN(d.TT)+'）';
       else if(rv==='大人・小児で別々（2枚・端数は大人に含める）'){if(d.aA>0)P.push('大人'+YEN(d.aA)+hs(true));if(d.aC>0)P.push('小児'+YEN(d.aC)+hs(false));
-        rt=P.length+'枚（'+P.join('／')+'）'+(d.aS>0?'＋障がい者分'+YEN(d.aS)+'の扱いは未定':'');}
+        rt=P.length?P.length+'枚（'+P.join('／')+'）'+(d.aS>0?'＋障がい者分'+YEN(d.aS)+'の扱いは未定':''):(d.aS>0?'1枚（障がい者分'+YEN(d.aS)+'のみ）':rv);}
       else if(rv==='大人・小児・障がい者で別々（3枚・障がい者分＝ご本人＋介護者・端数は大人に含める）'){if(d.aA>0)P.push('大人'+YEN(d.aA)+hs(true));if(d.aC>0)P.push('小児'+YEN(d.aC)+hs(false));
         if(d.aS>0){var sx=[];if(hn>0)sx.push('ご本人'+YEN(hn));if(kA+kC>0)sx.push('介護者'+YEN(kA+kC));P.push('障がい者'+YEN(d.aS)+(sx.length>1?'（'+sx.join('・')+'）':''));}
         rt=P.length+'枚（'+P.join('／')+'）';}
       else if(rv==='大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'){var hz=function(isA,k){var t=[];if(d.adj>0&&((d.adA>0)===isA))t.push('端数'+YEN(d.adj));if(k>0)t.push('介護者分'+YEN(k));return t.length?'（'+t.join('・')+'含む）':'';};if(d.aA+kA>0)P.push('大人'+YEN(d.aA+kA)+hz(true,kA));if(d.aC+kC>0)P.push('小児'+YEN(d.aC+kC)+hz(false,kC));
         if(hn>0)P.push('障がい者ご本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
         rt=P.length+'枚（'+P.join('／')+'）';}}
+    if(/^0枚/.test(rt))rt=rv; /* 金額が1つも無い時は選んだ文言のまま */
     L.push('【領収書】　'+rt);}
   /* 備考＝項目ごとに「・」で1行ずつ（2026-12-01 ユーザー指示「ごちゃごちゃしているので分かりやすく」）
      並び＝雨天→貸切の内容→連絡→検討中・未定→領収書→自由記入→処理済（台帳記載済は最後） */

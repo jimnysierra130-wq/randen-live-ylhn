@@ -421,7 +421,7 @@ body{-webkit-text-size-adjust:100%;}
   </div>
   <div class="grc2" id="gGChips"><span class="gch" data-t="駅へ団体予約票送付済">駅へ団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
   <label class="grfree">備考（自由記入・改行可）<textarea id="gGMemo" rows="2"></textarea></label>
-  <div class="grc2 gkari" id="gGKari"><span class="gch" data-t="お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております">備考の下に入れる：お客様には仮予約ということをお伝えし、後日確定の連絡をしますとお伝えしております</span></div>
+  <div class="grc2 gkari" id="gGKari" style="display:none;"></div><!-- 団体は仮予約の一文なし（2026-12-01 ユーザー判断）＝貸切タブのみ。枠はJSの参照用に残す -->
   <textarea class="grout" id="gGOut" rows="12" readonly></textarea>
   <button type="button" class="grcopy" id="gGCp">コピー（ガルーンに貼る）</button><span class="grmsg" id="gGMsg"></span>
   <button type="button" class="grclr" id="gGClr">リセット（この予約の入力をすべて消す）</button>

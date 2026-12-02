@@ -502,6 +502,12 @@ body{-webkit-text-size-adjust:100%;}
     <div class="seg" data-v="on">音響</div><div class="seg" data-v="hm">ヘッドマーク</div>
     <div class="seg" data-v="gd">ガイド電車</div><div class="seg" data-v="pm">プレミアム<span style="font-size:11px;">【車両指定】</span></div>
   </div>
+  <div class="pmbox" id="kPmBox" style="display:none;">
+    <label class="pmlb">プレミアムトレインの車両指定<span class="dtnote">（形式だけ・号車まで、どちらでも）</span>
+    <span class="cmb"><input id="kGPmCar" placeholder="指定なし（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPmCar" data-opts="指定なし|モボ101形（号車は問わない）|モボ101形 102号（京紫色（北野線100周年ヘッドマーク））|モボ101形 105号（京紫色（右京警察署＆右京防犯協会ヘッドマーク 2025/12/6〜））|モボ101形 106号（京紫色）|モボ501形（号車は問わない）|モボ501形 501号（京紫色）|モボ501形 502号（京都先端科学大学）|モボ611形（号車は問わない）|モボ611形 611号（京紫色）|モボ611形 612号（京都銀行）|モボ611形 613号（「江ノ電号」）|モボ611形 614号（京紫色）|モボ611形 615号（京都銀行）|モボ611形 616号（京紫色）|モボ621形（号車は問わない）|モボ621形 621号（グッドタイムリビング（嵯峨有栖川・嵯峨広沢））|モボ621形 622号（「豊臣兄弟！」ラッピング（2026/7/10〜12/31予定））|モボ621形 623号（おちゃのこさいさい（2026/5/1〜））|モボ621形 624号（井筒八つ橋「夕子」号）|モボ621形 625号（池内ヨシカツ展（2026/10/22〜2027年秋予定））|モボ631形（号車は問わない）|モボ631形 631号（「江ノ電号」）|モボ631形 632号（京つけもの もり「もり」号）|モボ631形 633号（京紫色）|モボ2001形（号車は問わない）|モボ2001形 2001号（京紫色）|モボ2001形 2002号（京紫色（北野線100周年ヘッドマーク））|モボ21形（レトロ電車）（号車は問わない）|モボ21形 26号（レトロ電車・金帯（北野線100周年ヘッドマーク））|モボ21形 27号（レトロ電車・銀帯）" aria-label="車両を選ぶ">▼</button></span></label>
+    <div class="pmng">✕ 指定できない車両：<b>モボ1形「KYOTRAM」（01・02・03）</b>・<b>モボ301形（301号）</b>＝2026/2/13以降は貸切の受付中止・プレミアムトレインでも指定不可</div>
+    <details class="pmref"><summary>参考：車両一覧（2026年11月11日現在）</summary><table><tr><th rowspan="3">モボ101形</th><td>102</td><td>京紫色（北野線100周年ヘッドマーク）</td></tr><tr><td>105</td><td>京紫色（右京警察署＆右京防犯協会ヘッドマーク 2025/12/6〜）</td></tr><tr><td>106</td><td>京紫色</td></tr><tr><th rowspan="2">モボ501形</th><td>501</td><td>京紫色</td></tr><tr><td>502</td><td>京都先端科学大学</td></tr><tr><th rowspan="6">モボ611形</th><td>611</td><td>京紫色</td></tr><tr><td>612</td><td>京都銀行</td></tr><tr><td>613</td><td>「江ノ電号」</td></tr><tr><td>614</td><td>京紫色</td></tr><tr><td>615</td><td>京都銀行</td></tr><tr><td>616</td><td>京紫色</td></tr><tr><th rowspan="5">モボ621形</th><td>621</td><td>グッドタイムリビング（嵯峨有栖川・嵯峨広沢）</td></tr><tr><td>622</td><td>「豊臣兄弟！」ラッピング（2026/7/10〜12/31予定）</td></tr><tr><td>623</td><td>おちゃのこさいさい（2026/5/1〜）</td></tr><tr><td>624</td><td>井筒八つ橋「夕子」号</td></tr><tr><td>625</td><td>池内ヨシカツ展（2026/10/22〜2027年秋予定）</td></tr><tr><th rowspan="3">モボ631形</th><td>631</td><td>「江ノ電号」</td></tr><tr><td>632</td><td>京つけもの もり「もり」号</td></tr><tr><td>633</td><td>京紫色</td></tr><tr><th rowspan="2">モボ2001形</th><td>2001</td><td>京紫色</td></tr><tr><td>2002</td><td>京紫色（北野線100周年ヘッドマーク）</td></tr><tr><th rowspan="2">モボ21形（レトロ電車）</th><td>26</td><td>レトロ電車・金帯（北野線100周年ヘッドマーク）</td></tr><tr><td>27</td><td>レトロ電車・銀帯</td></tr><tr class="ng"><th>モボ1形「KYOTRAM」</th><td>01・02・03</td><td>✕ 貸切受付中止（指定不可）</td></tr><tr class="ng"><th>モボ301形</th><td>301</td><td>✕ 貸切受付中止（指定不可）</td></tr></table><div class="pmsrc">出典：嵐電車両一覧（掲示・2026/11/11現在）／貸切・団体.pdf（指定不可の注記）。ラッピングの期間は変わることがあります。</div></details>
+  </div>
   <input id="kTb" type="hidden" value="0">
 </div>
 </div>
@@ -965,7 +971,7 @@ function garoon(px){
   if(rn)BL.push(/雨/.test(rn)?rn:'雨天の場合、'+rn); /* 「前日連絡あり」等には「雨天の場合、」を付ける（2026-11-29） */
   if(px==='k'&&KD){var k2=KD,ko=[];
     if(k2.rc===2||k2.rc===3)ko.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
-    if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm)ko.push('プレミアム（車両指定）');
+    if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm){var _pc=(document.getElementById('kGPmCar')||{value:''}).value.trim();ko.push('プレミアム（車両指定'+(_pc&&_pc!=='指定なし'?'：'+_pc:'')+'）');}
     if(ko.length)BL.push('貸切の内容：'+ko.join('／'));}
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
   /* 人数の連絡・領収書はプルダウン欄から（2026-12-01 ユーザー指示＝チップから移行） */
@@ -986,7 +992,7 @@ function garoon(px){
   saveDraft();
 }
 // ─ 一時保存（計算の入力＋予約票の入力） ─
-var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GA5','GA6','GA7','GA8','GB5','GB6','GB7','GB8','GRain','GCnt','GPay','GRcpt','GMemo'];
+var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GA5','GA6','GA7','GA8','GB5','GB6','GB7','GB8','GRain','GCnt','GPay','GRcpt','GMemo','GPmCar'];
 function saveDraft(){if(_restoring)return;try{
   var o={st:{mode:st.mode,gKind:st.gKind,gOw:st.gOw,kRy:st.kRy,kKt:st.kKt,kRc:st.kRc,kOp:st.kOp},n:{},f:{},c:{}};
   ['gAd','gCh','gHa','gHc','gHb','gKg','gKgc','kNn','kTb'].forEach(function(i){o.n[i]=document.getElementById(i).value;});
@@ -1313,5 +1319,15 @@ document.querySelectorAll('.sgb').forEach(function(b){b.addEventListener('click'
   var b=document.querySelector('.dbtn2[data-px="'+px+'"]');if(b)b.addEventListener('click',open);
   var sync=function(){top.textContent=src.textContent;top.classList.toggle('empty',src.classList.contains('empty'));};
   new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});sync();});})();</script>
+<style>.pmbox{margin-top:6px;padding:6px 8px 8px;border:1.5px solid #7a3e7a;border-radius:8px;background:#faf5fa}
+.pmlb{display:block;font-size:11.5px;font-weight:700;color:#455a64}.pmlb .cmb{display:flex;margin-top:3px}.pmlb .cmb input{font:inherit;font-size:13px;font-weight:600;color:#263238;border:1px solid #cfd8dc;padding:3px 6px;background:#fff}
+.pmng{font-size:11.5px;color:#b71c1c;margin-top:5px;line-height:1.45}.pmref{margin-top:5px;font-size:11.5px}.pmref summary{cursor:pointer;font-weight:700;color:#5d4037}
+.pmref table{border-collapse:collapse;width:100%;margin-top:4px}.pmref th,.pmref td{border:1px solid #e0d4e0;padding:2px 5px;text-align:left;vertical-align:top}.pmref th{background:#f3e9f3;white-space:nowrap;font-size:11px}
+.pmref tr.ng td,.pmref tr.ng th{background:#fbe9e7;color:#b71c1c}.pmsrc{font-size:10.5px;color:#78909c;margin-top:3px}</style>
+<script>/* プレミアム【車両指定】を選んだ時だけ車両指定欄を出す（2026-12-02 ユーザー指示）。値はガルーン欄の「貸切の内容」へ */
+(function(){var op=document.getElementById('kOp'),bx=document.getElementById('kPmBox');if(!op||!bx)return;
+function sh(){var on=!!op.querySelector('.seg[data-v="pm"].on');bx.style.display=on?'':'none';}
+new MutationObserver(sh).observe(op,{subtree:true,attributes:true,attributeFilter:['class']});sh();
+var f=document.getElementById('kGPmCar');if(f){var g=function(){if(window.garoon)garoon('k');else{var m=document.getElementById('kGMemo');if(m)m.dispatchEvent(new Event('input',{bubbles:true}));}};f.addEventListener('input',g);f.addEventListener('change',g);}})();</script>
 </body>
 </html>

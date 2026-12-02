@@ -489,7 +489,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="k3c"><div class="lbl">乗車人数</div><div class="numrow k3n"><button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div></div>
     <div class="k3c"><div class="lbl">両　数</div><div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div></div>
   </div>
-  <div class="k3nrow"><div class="k3note"><div><span class="kin">人数に含める</span>大人・小児・幼児（1歳以上）・障がい者・介護者<b>（割引なし）</b></div><div><span class="kout">含めない</span>乳児（1歳未満）</div></div><div class="nchg" id="kNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div></div>
+  <div class="k3nrow"><div class="k3note"><div><span class="kin">人数に含める</span>大人・小児・幼児(1歳〜)・障がい者・介護者<b>(割引なし)</b></div><div><span class="kout">含めない</span>乳児(1歳未満)</div></div><div class="nchg" id="kNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div></div>
   <div class="lbl">行　程（四条大宮〜嵐山）</div>
   <div class="segs" id="kKt"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div><div class="seg" data-v="3">1.5往復</div><div class="seg" data-v="4">2往復</div></div>
   <div class="lbl">留置時間（嵐山）</div>
@@ -1334,6 +1334,6 @@ var f=document.getElementById('kGPmCar');if(f){var g=function(){if(window.garoon
 .k3note{font-size:11.5px;color:#455a64;line-height:1.7;margin:5px 0 2px}.k3note b{color:#c62828}.k3note .kin,.k3note .kout{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;border-radius:4px;padding:0 6px;margin-right:4px;line-height:17px}.k3note .kin{background:#2e7d32}.k3note .kout{background:#90a4ae}
 @media(max-width:430px){.k3row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k3row .k3c:first-child{grid-column:1 / -1}}
 </style>
-<style>.k3nrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 2px}.k3nrow .k3note{margin:0;flex:1 1 260px;min-width:0}.k3nrow .nchg{margin:0;flex:0 0 auto}</style>
+<style>.k3nrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 2px}.k3nrow .k3note{margin:0;flex:1 1 260px;min-width:0}.k3nrow .nchg{margin:0;flex:0 0 auto}.k3note b{white-space:nowrap}</style>
 </body>
 </html>

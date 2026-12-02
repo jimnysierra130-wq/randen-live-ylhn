@@ -1283,7 +1283,7 @@ setTimeout(sync,50);})();</script>
 <style>/* 入力欄の統一（2026-12-02）：候補から選べる欄はすべて「入力欄＋右端の▼」。乗車年月日も白地＋▼ */
 .dcmb{display:flex;}.dcmb .dbox2{flex:1 1 auto;min-width:0;background:#fff;border-radius:6px 0 0 6px;font-size:13px;font-weight:700;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .dcmb .dbox2.empty{color:#90a4ae;font-weight:600;}
-.grf label .cmb input::placeholder{color:#a7b4bb;font-weight:600;}
+.grf input::placeholder,.grf textarea::placeholder,.grf label .cmb input::placeholder{color:#a7b4bb;font-weight:600;opacity:1;} /* 見本の文字（〇〇・075-000-0000）を入力済みと見間違えないよう全欄うすい灰色に */
 #lsls .lssh{font-size:11.5px;font-weight:800;color:#546e7a;padding:6px 4px 2px;}
 </style>
 <script>/* 団体名の▼＝学校・学年を1つのパネルで（2026-12-02 統一）。学校を選ぶとパネルは開いたまま→学年を選ぶと閉じる */

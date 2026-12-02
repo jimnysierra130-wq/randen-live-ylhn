@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, shrink-to-fit=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="author" content="横田 尚也">
@@ -1496,5 +1497,13 @@ new MutationObserver(sync).observe(cal,{attributes:true,attributeFilter:['class'
 var sy=0;bd.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;},{passive:true});
 bd.addEventListener('touchmove',function(e){var dy=e.touches[0].clientY-sy,top=bd.scrollTop<=0,bot=bd.scrollTop+bd.clientHeight>=bd.scrollHeight-1;if((top&&dy>0)||(bot&&dy<0))e.preventDefault();},{passive:false});
 ['gcalov','gcalhd'].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});});})();</script>
+<script>/* 公開版（iPhone等）で古い版が表示されたままになるのを防ぐ（2026-12-03 ユーザー指摘）。
+   開いた時にサーバーの更新日時を確かめ、手元の表示より新しければ1回だけ読み込み直す（入力内容はこの端末に保存されているので消えない） */
+(function(){if(!/^https?:$/.test(location.protocol)||!window.fetch)return;var K='rdn_fresh_'+location.pathname;
+try{if(sessionStorage.getItem(K)===String(Math.floor(Date.now()/60000)))return;}catch(e){}
+fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(r){var lm=r.headers.get('last-modified');if(!lm)return;
+  var srv=Date.parse(lm),mine=Date.parse(document.lastModified);if(!isNaN(srv)&&!isNaN(mine)&&srv-mine>60000){
+    try{sessionStorage.setItem(K,String(Math.floor(Date.now()/60000)));}catch(e){}
+    location.replace(location.pathname+'?v='+srv+location.hash);}}).catch(function(){});})();</script>
 </body>
 </html>

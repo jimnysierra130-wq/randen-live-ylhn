@@ -1448,7 +1448,7 @@ setTimeout(function(){if(!window.jkKRun)return;var mk=function(id,v){var e=$(id)
   var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);if(a3!==null&&ra)mk('kGA4',a3+ra);
   var a4=tm($('kGA4').value);if(a4!==null)mk('kGB3',a4+ryu());
   var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);if(b3!==null&&rb)mk('kGB4',b3+rb);},400);
-var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：往路の発車を入れると到着（四条大宮⇔嵐山22分）、復路の発車（到着＋留置時間）、復路の到着が入ります。手で直した時刻はそのまま。';
+var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：往路の発車を入れると到着（四条大宮⇔嵐山22分）、復路の発車（到着＋留置時間）、復路の到着が入ります。前の時刻・留置・行程を変えると、後ろの時刻は計算し直します。';
 var w=$('kGBxadd')||null;var anchor=$('kGWarn');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(tag,anchor);})();</script>
 <style>.kautonote{grid-column:1 / -1;font-size:10.5px;color:#78909c;margin:-2px 0 2px}</style>
 </body>

@@ -1383,5 +1383,24 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 @media(max-width:430px){.kopg #kOp .seg[data-v="pm"] span{display:block;font-size:10px !important;line-height:1.1}.kopg #kOp .seg[data-v="pm"]{flex-direction:column;padding-top:3px;padding-bottom:3px}}
 .pmlb .cmb{max-width:24em}
 </style>
+<style>/* 囲み線の太さを統一（2026-12-02 ユーザー指示「全部のハイライトを太く・最適化」）
+   ＝ブロックの外枠3px／中の囲み（枠・強調の箱・カード）2px／入力欄・ボタン・チップ1.5px */
+#pgG .colL .card,#pgK .colL .card{border-width:3px}
+.card.res{border-width:3px}
+.card.grn{border-width:3px !important}
+.card.notes.nx{border:2px solid #b0bec5}
+.k3row .k3c{border-width:2px;border-color:#c3ced6}
+.tbrow{border-width:2px}
+.seg{border-width:1.5px !important}
+.numrow button,.numrow input{border-width:1.5px}
+.gkp>div{border-width:2px}
+.gtot{border-width:2.5px}
+.grc .rc{border-width:2px}
+#gRcards .rc.sel{box-shadow:0 0 0 2.5px #37474f inset}
+.grf input,.grf select,.grf textarea,.grfree textarea,.cmb input,.dcmb .dbox2{border-width:1.5px !important;border-color:#b8c4ca}
+.cmb .cmbp{border-top-width:1.5px;border-bottom-width:1.5px;border-right-width:1.5px;border-color:#b8c4ca}
+.gch{border-width:1.5px}
+.grout{border-width:2px}
+</style>
 </body>
 </html>

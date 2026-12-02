@@ -1410,5 +1410,9 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
   for(var k=0;k<48;k++){var f=document.querySelector('#gcalbody .gdy');if(!f)break;var cur=f.dataset.ymd.slice(0,7);if(cur===ym)break;(cur>ym?pv:nx).click();}
   var c=document.querySelector('#gcalbody .gdy.today');if(c){c.classList.add('tflash');c.scrollIntoView({block:'nearest'});setTimeout(function(){c.classList.remove('tflash');},1600);}});})();</script>
 <style>#gcalbody .gdy.tflash{animation:tfl .4s ease-in-out 4;}@keyframes tfl{50%{background:#ffd54f;transform:scale(1.15)}}</style>
+<style>/* ガルーン欄の未記入の欄を薄い黄色に（2026-12-02 ユーザー提案）＝入れると白に戻る。備考（自由記入）は対象外 */
+#gGr .grf input:placeholder-shown,#kGr .grf input:placeholder-shown,#gGr .grf .dbox2.empty,#kGr .grf .dbox2.empty{background:#fff6cc !important}
+#gGr .grf .cmb input:placeholder-shown+.cmbp,#kGr .grf .cmb input:placeholder-shown+.cmbp{background:#f6ecc0}
+</style>
 </body>
 </html>

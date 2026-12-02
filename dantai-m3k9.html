@@ -1508,13 +1508,13 @@ fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).the
     try{sessionStorage.setItem(K,String(Math.floor(Date.now()/60000)));}catch(e){}
     location.replace(location.pathname+'?v='+srv+location.hash);}}).catch(function(){});})();</script>
 <style>#gcalbody .gdy{position:relative}
-#gcalbody .gdy .km{position:absolute;top:0;right:2px;font-style:normal;font-weight:900;font-size:10px;line-height:1.1}
+#gcalbody .gdy .km{font-style:normal;font-weight:900;font-size:8.5px;line-height:1;vertical-align:4px;margin-left:1px;letter-spacing:-.5px}
 #gcalbody .gdy.kx .km,#gcalbody .gdy.kf .km{color:#c62828}#gcalbody .gdy.kt .km{color:#e65100}#gcalbody .gdy.kb .km,#gcalbody .gdy.ko .km{color:#2e7d32}
 #gcalbody .gdy.kx,#gcalbody .gdy.kf{background:#fde7e7}#gcalbody .gdy.kt{background:#fff3d6}
 #gcalbody .gdy.pick{background:var(--grn)!important}#gcalbody .gdy.pick .km{color:#fff!important}
 .glegend .kl{font-weight:700}.glegend .kl em{font-style:normal;font-weight:900}.glegend em.ko{color:#2e7d32}.glegend em.kt{color:#e65100}.glegend em.kx{color:#c62828}
 .kasof{color:#90a4ae;font-size:10.5px}
-@media(max-width:520px){#gcalbody .gdy .km{font-size:11px}}
+@media(max-width:520px){#gcalbody .gdy .km{position:absolute;top:1px;right:3px;font-size:11px;vertical-align:baseline;margin:0}}
 </style>
 <script>(function(){var a=document.querySelector('.kasof');if(a&&window.KAHI)a.textContent='（台帳 '+KAHI.asof.replace(/-/g,'/')+'時点・最新は台帳で確認）';})();</script>
 </body>

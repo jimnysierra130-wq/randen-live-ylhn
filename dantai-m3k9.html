@@ -342,10 +342,11 @@ body{-webkit-text-size-adjust:100%;}
 <div class="colL">
 <div class="card">
   <button type="button" class="calcrst" data-px="g">リセット</button>
-  <div class="lbl">乗車日<span class="dtnote">（人数の前でも選べます・選ぶと右の早見表がその月の受付状況へ）</span></div>
-  <span class="cmb dcmb dtop"><span class="dbox2 empty dtopbox" id="gDtTop" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="g" aria-label="乗車日を選ぶ">▼</button></span>
-  <div class="lbl">種　別</div>
-  <div class="segs" id="gKind"><div class="seg on" data-v="ippan">一般団体</div><div class="seg" data-v="gakusei">学生団体</div></div>
+  <div class="k3row g3row">
+    <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="gDtTop" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="g" aria-label="乗車日を選ぶ">▼</button></span></div>
+    <div class="k3c"><div class="lbl">種　別</div><div class="segs" id="gKind"><div class="seg on" data-v="ippan">一般団体</div><div class="seg" data-v="gakusei">学生団体</div></div></div>
+    <div class="k3c"><div class="lbl">片道・往復</div><div class="segs" id="gOw"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div></div></div>
+  </div>
   <div class="lbl">人数＝<b>全員の総数</b>（障がい者・介護者も含む）／乳児(1歳未満)は含めない</div>
   <div class="numrow"><span class="nm">大人（総数・介護者含む）</span>
     <button data-t="gAd" data-d="-1">−</button><input id="gAd" type="number" min="0" value="0"><button data-t="gAd" data-d="1">＋</button></div>
@@ -353,8 +354,6 @@ body{-webkit-text-size-adjust:100%;}
   <div class="numrow"><span class="nm">小児（幼児1〜6歳未満もここに含める）</span>
     <button data-t="gCh" data-d="-1">−</button><input id="gCh" type="number" min="0" value="0"><button data-t="gCh" data-d="1">＋</button></div>
   <div class="nchg" id="gNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div>
-  <div class="lbl">片道・往復</div>
-  <div class="segs" id="gOw"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div></div>
   <div class="sublbl">そのうち 障がい者のお客様（内訳を記入）※入力するのは<b>第1種（身体・療育）／精神1級の方だけ</b>（第2種・精神2〜3級は線内割引なし＝入力しない）。割引は<b>介護者同伴が条件</b>＝同伴ペア分のみ5割引で別計算・単独の方は割引なし（団体側で通常運賃として自動計算）</div>
   <div class="numrow sub hon"><span class="nm"><i class="tg">本人</i>そのうち 大人の障がい者</span>
     <button data-t="gHa" data-d="-1">−</button><input id="gHa" type="number" min="0" value="0"><button data-t="gHa" data-d="1">＋</button></div>
@@ -1360,5 +1359,13 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
     g[1].forEach(function(c){bs.appendChild(mk('<b>'+c[0]+'</b><small>'+c[2]+'</small>',fb+' '+c[0]+'号（'+c[1]+'）'));});r.appendChild(bs);ls.appendChild(r);});
   var ng=document.createElement('div');ng.className='pmngl';ng.textContent='✕ 指定不可：モボ1形「KYOTRAM」（01・02・03）・モボ301形（301）＝2026/2/13以降は貸切受付中止';ls.appendChild(ng);
   ov.hidden=false;});});})();</script>
+<style>/* 入力欄の先頭行を3つの枠に（2026-12-02 ユーザー提案）＝団体：乗車日｜種別｜片道・往復／貸切：乗車日｜乗車人数｜両数 */
+.k3row{gap:6px;align-items:stretch;margin-bottom:4px}
+.k3row .k3c{border:1px solid #d5dde1;border-radius:8px;background:#f7f9fa;padding:3px 7px 7px}
+.k3row .k3c .lbl{margin:2px 0 4px}
+.g3row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:430px){.g3row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3row .k3c:first-child{grid-column:1 / -1}}
+.g3row .segs .seg{padding-top:5px;padding-bottom:5px;white-space:nowrap}
+</style>
 </body>
 </html>

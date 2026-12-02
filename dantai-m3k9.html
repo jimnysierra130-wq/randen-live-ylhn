@@ -289,7 +289,7 @@ body{-webkit-text-size-adjust:100%;}
 .grf label .cmb{flex:none;}
 .cmb .cmbp{-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;font-size:11px;}
 /* 1行目＝乗車年月日・乗車種別・団体名（2026-11-29 ユーザー指示：団体名を一番広く） */
-.grtop{grid-column:1 / -1;display:grid;grid-template-columns:11.5em 7em minmax(0,1fr);gap:4px 8px;}.grtop .dcmb .dbox2{font-size:12.5px;padding-left:5px;padding-right:3px}
+.grtop{grid-column:1 / -1;display:grid;grid-template-columns:11.5em 7em minmax(0,1fr) 6.5em;gap:4px 8px;}.grtop .dcmb .dbox2{font-size:12.5px;padding-left:5px;padding-right:3px}
 .grtop label{min-width:0;}
 .grtop .gnm .gsch{flex:0 0 5.2em;max-width:5.2em;width:5.2em;padding-left:4px;padding-right:2px;}
 .grtop .gnm{flex-direction:row;}
@@ -399,7 +399,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="gGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="gGDtBox" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="g" aria-label="日付を選ぶ">▼</button></span></label>
     <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗団体" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗団体|貸切団体|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="gGNm">団体名<span class="cmb"><input id="gGNm" placeholder="〇〇小学校 6年生"><button type="button" class="cmbp sgb" data-for="gGNm" aria-label="学校・学年を選ぶ">▼</button></span></label>
+    <label class="grnm" for="gGNm">団体名・学校名<span class="cmb"><input id="gGNm" placeholder="〇〇小学校"><button type="button" class="cmbp lsb" data-sch="1" data-for="gGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校|御室児童館|壬生保育園(4,5才児)様" aria-label="学校を選ぶ">▼</button></span></label><label class="grgr" for="gGGrd">学年<span class="cmb"><input id="gGGrd" placeholder="6年生"><button type="button" class="cmbp lsb" data-for="gGGrd" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年|（空欄にする）" aria-label="学年を選ぶ">▼</button></span></label>
     </div>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="gGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -530,7 +530,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="grtop">
     <label>乗車年月日<input type="hidden" id="kGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="kGDtBox" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="k" aria-label="日付を選ぶ">▼</button></span></label>
     <label>乗車種別<span class="cmb"><input id="kGRk" value="貸切" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGRk" data-opts="貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="kGNm">団体名<span class="cmb"><input id="kGNm" placeholder="〇〇小学校 6年生"><button type="button" class="cmbp sgb" data-for="kGNm" aria-label="学校・学年を選ぶ">▼</button></span></label>
+    <label class="grnm" for="kGNm">団体名・学校名<span class="cmb"><input id="kGNm" placeholder="〇〇小学校"><button type="button" class="cmbp lsb" data-sch="1" data-for="kGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校|御室児童館|壬生保育園(4,5才児)様" aria-label="学校を選ぶ">▼</button></span></label><label class="grgr" for="kGGrd">学年<span class="cmb"><input id="kGGrd" placeholder="6年生"><button type="button" class="cmbp lsb" data-for="kGGrd" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年|（空欄にする）" aria-label="学年を選ぶ">▼</button></span></label>
     </div>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -901,7 +901,7 @@ function garoon(px){
   /* 書き出し（2026-11-29 ユーザー指示）：団体タブ＝団体／貸切タブ＝貸切 */
   L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の予約が入りました。');L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
-  L.push('【団体名】　'+_sama(v('GNm')));
+  L.push('【団体名】　'+_sama((v('GNm').trim()+' '+((document.getElementById(px+'GGrd')||{value:''}).value.trim())).trim())); /* 学校名＋学年（2026-12-02 欄を2つに分割） */
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+[v('GRp').trim()?_sama(v('GRp')):'',v('GTel').trim()?'TEL '+v('GTel').trim():''].filter(Boolean).join('　'));
   if(px==='g'&&GD){var d=GD;
     L.push('【種　別】　'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk'));
@@ -991,7 +991,7 @@ function garoon(px){
   saveDraft();
 }
 // ─ 一時保存（計算の入力＋予約票の入力） ─
-var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GA5','GA6','GA7','GA8','GB5','GB6','GB7','GB8','GRain','GCnt','GPay','GRcpt','GMemo','GPmCar'];
+var FLD=['GDt','GRk','GNm','GRp','GTel','GA1','GA2','GA3','GA4','GB1','GB2','GB3','GB4','GA5','GA6','GA7','GA8','GB5','GB6','GB7','GB8','GRain','GCnt','GPay','GRcpt','GMemo','GPmCar','GGrd'];
 function saveDraft(){if(_restoring)return;try{
   var o={st:{mode:st.mode,gKind:st.gKind,gOw:st.gOw,kRy:st.kRy,kKt:st.kKt,kRc:st.kRc,kOp:st.kOp},n:{},f:{},c:{}};
   ['gAd','gCh','gHa','gHc','gHb','gKg','gKgc','kNn','kTb'].forEach(function(i){o.n[i]=document.getElementById(i).value;});
@@ -1010,6 +1010,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
     var mv=function(id,L){var el=document.getElementById(px+id);if(!el||el.value)return;for(var q=0;q<L.length;q++)if(on.indexOf(L[q])>=0){el.value=L[q];return;}};
     mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり','人数は未定（概数）']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);var re=document.getElementById(px+'GRcpt');if(re){var MP={'大人・小児・障がい者で別々（3枚・障がい者分＝ご本人＋介護者・端数は大人に含める）':'大人・小児・障がい者で別々（3枚・障がい者分＝障がい者本人＋介護者・端数は大人に含める）','大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）':'大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）','大人・小児の領収書は別々':'大人・小児で別々（2枚・端数は大人に含める）','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）':'大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'};if(MP[re.value])re.value=MP[re.value];} /* 旧文言→新しい並び（2026-12-01） */});
   var rk=document.getElementById('gGRk');if(rk&&(rk.value==='混乗'||rk.value==='貸切'))rk.value+='団体'; /* 旧表記→混乗団体／貸切団体（2026-12-01） */
+  ['g','k'].forEach(function(px){var n=document.getElementById(px+'GNm'),g=document.getElementById(px+'GGrd');if(!n||!g||g.value)return;var m=n.value.match(/[1-6１-６]年生|全学年/);if(m){g.value=m[0];n.value=n.value.replace(m[0],'').replace(/\s+/g,' ').trim();}}); /* 旧版（学年が団体名欄に入っていた）→学年欄へ移す */
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
   document.querySelectorAll('#'+px+'Gr input,#'+px+'Gr textarea:not(.grout),#'+px+'Gr select').forEach(function(e){e.addEventListener('input',function(){garoon(px);});e.addEventListener('change',function(){garoon(px);});});
@@ -1414,5 +1415,6 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 #gGr .grf input:placeholder-shown,#kGr .grf input:placeholder-shown,#gGr .grf .dbox2.empty,#kGr .grf .dbox2.empty{background:#fff6cc !important}
 #gGr .grf .cmb input:placeholder-shown+.cmbp,#kGr .grf .cmb input:placeholder-shown+.cmbp{background:#f6ecc0}
 </style>
+<style>@media(max-width:520px){.grtop{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}.grtop .grnm{grid-column:auto!important}}.grtop .grgr{min-width:0}</style>
 </body>
 </html>

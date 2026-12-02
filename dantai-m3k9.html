@@ -680,11 +680,11 @@ function calcSpecial(p){ // {ha,hc,hb,kg,kgc,ow} hb=6歳未満本人(無賃) / k
   // 介護者側の内訳（大人介護者から先に充当）
   var kgAdU=Math.min(kgAd,pair), kgChU=pair-kgAdU;
   var sub=adD*ua + chD*uc + kgAdU*ua + kgChU*uc; // 6歳未満本人は無賃
-  var warn=(hontai>kgAll)?'介護者が不足：割引は同伴ペア分のみ＝介護者のいないご本人は割引なし（団体側で通常運賃として自動計算済み）':(kgAll>hontai?'介護者は原則ご本人1人につき1人＝超過分の介護者は団体側で通常運賃として自動計算済み':'');
+  var warn=(hontai>kgAll)?'介護者が不足：割引は同伴ペア分のみ＝介護者のいない障がい者本人は割引なし（団体側で通常運賃として自動計算済み）':(kgAll>hontai?'介護者は原則障がい者本人1人につき1人＝超過分の介護者は団体側で通常運賃として自動計算済み':'');
   var ft=[];
-  if(adD>0)ft.push('ご本人 大人（'+(p.ow===1?'片道250円':'往復500円')+'→5割引 '+YEN(ua)+'）×'+adD+'名');
-  if(chD>0)ft.push('ご本人 小児（'+(p.ow===1?'片道120円':'往復240円')+'→5割引 '+YEN(uc)+'）×'+chD+'名');
-  if(hbD>0)ft.push('ご本人 6歳未満'+hbD+'名（無賃）');
+  if(adD>0)ft.push('障がい者本人 大人（'+(p.ow===1?'片道250円':'往復500円')+'→5割引 '+YEN(ua)+'）×'+adD+'名');
+  if(chD>0)ft.push('障がい者本人 小児（'+(p.ow===1?'片道120円':'往復240円')+'→5割引 '+YEN(uc)+'）×'+chD+'名');
+  if(hbD>0)ft.push('障がい者本人 6歳未満'+hbD+'名（無賃）');
   if(kgAdU>0)ft.push('介護者 大人（5割引 '+YEN(ua)+'）×'+kgAdU+'名');
   if(kgChU>0)ft.push('介護者 小児（5割引 '+YEN(uc)+'）×'+kgChU+'名');
   var f=(pair===0)?'':'障がい者運賃（別精算）＝ '+ft.join(' ＋ ')+' ＝ '+YEN(sub)+'（10円未満切上げ）';
@@ -782,16 +782,16 @@ function render(){
       /* 割引は片道運賃で計算（片道の5割引を10円未満切上げ→往復はその2倍）＝calcSpecialと同じ */
       var ex=function(b,u,who){var b1=(st.gOw===1?b:b/2),h=Math.ceil(b1*0.5/10)*10;
         return ' <span class="s">（'+(who?who+'・':'')+'片道'+YEN(b1)+'の5割引＝'+YEN(h)+(h*2!==b1?'（10円未満切上げ）':'')+(st.gOw===1?'':'×往復')+'）</span>';};
-      if(sp.adD>0)sl.push('ご本人 大人 '+YEN(sp.ua)+' × '+sp.adD+'名＝<b>'+YEN(sp.ua*sp.adD)+'</b>'+ex(bA,sp.ua,''));
-      if(sp.chD>0)sl.push('ご本人 小児 '+YEN(sp.uc)+' × '+sp.chD+'名＝<b>'+YEN(sp.uc*sp.chD)+'</b>'+ex(bC,sp.uc,''));
-      if(sp.hbD>0)sl.push('ご本人 6歳未満 '+sp.hbD+'名＝<b>0円</b> <span class="s">（6歳未満のため無賃）</span>');
-      if(sp.kgAdU>0)sl.push('介護者 大人 '+YEN(sp.ua)+' × '+sp.kgAdU+'名＝<b>'+YEN(sp.ua*sp.kgAdU)+'</b>'+ex(bA,sp.ua,'ご本人に付き添う方'));
-      if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名＝<b>'+YEN(sp.uc*sp.kgChU)+'</b>'+ex(bC,sp.uc,'ご本人に付き添う方'));
+      if(sp.adD>0)sl.push('障がい者本人 大人 '+YEN(sp.ua)+' × '+sp.adD+'名＝<b>'+YEN(sp.ua*sp.adD)+'</b>'+ex(bA,sp.ua,''));
+      if(sp.chD>0)sl.push('障がい者本人 小児 '+YEN(sp.uc)+' × '+sp.chD+'名＝<b>'+YEN(sp.uc*sp.chD)+'</b>'+ex(bC,sp.uc,''));
+      if(sp.hbD>0)sl.push('障がい者本人 6歳未満 '+sp.hbD+'名＝<b>0円</b> <span class="s">（6歳未満のため無賃）</span>');
+      if(sp.kgAdU>0)sl.push('介護者 大人 '+YEN(sp.ua)+' × '+sp.kgAdU+'名＝<b>'+YEN(sp.ua*sp.kgAdU)+'</b>'+ex(bA,sp.ua,'障がい者本人に付き添う方'));
+      if(sp.kgChU>0)sl.push('介護者 小児 '+YEN(sp.uc)+' × '+sp.kgChU+'名＝<b>'+YEN(sp.uc*sp.kgChU)+'</b>'+ex(bC,sp.uc,'障がい者本人に付き添う方'));
       document.getElementById('gFS').innerHTML=sp.pair>0
-        ?sl.join('<br>')+'<br><span class="s">※ご本人と介護者のペア分だけ、団体とは別に計算</span>'
+        ?sl.join('<br>')+'<br><span class="s">※障がい者本人と介護者のペア分だけ、団体とは別に計算</span>'
         :((+document.getElementById('gHa').value||0)+(+document.getElementById('gHc').value||0)+(+document.getElementById('gHb').value||0)>0
           ?'介護者の同伴がないため割引なし<br><span class="s">（団体の人数に含めて計算済み）</span>'
-          :'障がい者ご本人の入力がないため割引なし<br><span class="s">（介護者は団体の人数に含めて計算済み）</span>');
+          :'障がい者本人の入力がないため割引なし<br><span class="s">（介護者は団体の人数に含めて計算済み）</span>');
       document.getElementById('gAS').textContent=YEN(aS);
     }
     /* 合計→端数→お支払い金額（2026-11-29 ユーザー指示：合計のあとに端数を足す形）。端数が無い時は「お支払い金額」1行 */
@@ -824,8 +824,8 @@ function render(){
       var hA=(r.adA>0&&adj>0)?'<small>（端数'+YEN(adj)+'含む）</small>':'', hC=(r.adA===0&&adj>0)?'<small>（端数'+YEN(adj)+'含む）</small>':'';
       L3.push('<div class="rl"><span class="gc otn">大人</span>'+(aA>0?YEN(aA)+hA+'＋介護者（大人'+sp.kgAdU+'名）'+YEN(kgA)+'＝<b class="rt3">'+YEN(aA+kgA)+'</b>':'介護者（大人'+sp.kgAdU+'名）<b class="rt3">'+YEN(kgA)+'</b>')+'</div>');
       if(aC+kgC>0)L3.push('<div class="rl"><span class="gc ch">小児</span>'+(kgC>0?(aC>0?YEN(aC)+hC+'＋介護者（小児'+sp.kgChU+'名）'+YEN(kgC)+'＝<b class="rt3">'+YEN(aC+kgC)+'</b>':'介護者（小児'+sp.kgChU+'名）<b class="rt3">'+YEN(kgC)+'</b>'):YEN(aC)+hC)+'</div>');
-      if(hon>0)L3.push('<div class="rl"><span class="gc sp">障がい者ご本人</span>'+YEN(hon)+spAC(sp.adD,sp.chD)+'</div>');
-      else L3.push('<div class="rd">障がい者ご本人は無賃（6歳未満）のため領収書なし</div>');
+      if(hon>0)L3.push('<div class="rl"><span class="gc sp">障がい者本人</span>'+YEN(hon)+spAC(sp.adD,sp.chD)+'</div>');
+      else L3.push('<div class="rd">障がい者本人は無賃（6歳未満）のため領収書なし</div>');
       document.getElementById('gRC').innerHTML=L3.join('');}
     var nt=[];
     if(aS>0&&(aA>0||aC>0)){

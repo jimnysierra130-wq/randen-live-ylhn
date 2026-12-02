@@ -1421,7 +1421,7 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 #gGr .grf input:placeholder-shown,#kGr .grf input:placeholder-shown,#gGr .grf .dbox2.empty,#kGr .grf .dbox2.empty{background:#fff6cc !important}
 #gGr .grf .cmb input:placeholder-shown+.cmbp,#kGr .grf .cmb input:placeholder-shown+.cmbp{background:#f6ecc0}
 </style>
-<style>@media(max-width:520px){.grtop{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}.grtop .grnm{grid-column:auto!important}}.grtop .grgr{min-width:0}</style>
+<style>.grtop .grgr{min-width:0}</style>
 <script>/* 貸切の時刻を自動で入れる（2026-12-03 ユーザー指示）
    往路の発車を入れる→往路の到着＝発車＋所要時間（四条大宮⇔嵐山22分）。復路の発車＝往路の到着＋留置時間（なし/30分まで＝30分・60分・90分）。復路の到着＝復路の発車＋所要時間。
    手で直した欄はその後は自動で上書きしない（空欄にすると自動に戻る） */
@@ -1479,7 +1479,7 @@ new MutationObserver(function(){setTimeout(upd,0);}).observe(document.getElement
 .dcmb .dbox2{text-overflow:clip}
 </style>
 <script>/* 日付の文字が欄に入りきらない時は、入るまで文字を小さくする（どの端末でも切れないように） */
-(function(){function fit(e){if(!e||!e.offsetParent)return;e.style.fontSize='';var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>9&&n<12){f-=0.5;e.style.fontSize=f+'px';n++;}}
+(function(){function fit(e){if(!e||!e.offsetParent)return;e.style.fontSize='';var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth&&f>9&&n<12){f-=0.5;e.style.fontSize=f+'px';n++;}}
 var L=Array.from(document.querySelectorAll('.dcmb .dbox2'));var all=function(){L.forEach(fit);};
 L.forEach(function(e){new MutationObserver(function(){setTimeout(function(){fit(e);},0);}).observe(e,{childList:true,characterData:true,subtree:true});});
 window.addEventListener('resize',all);document.addEventListener('click',function(){setTimeout(all,50);});setTimeout(all,300);})();</script>

@@ -1406,7 +1406,8 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 <script>/* カレンダーの「今日」ボタン（2026-12-02 ユーザー指示）＝今日を選んで閉じる（今日のマスを押したのと同じ＝ガルーン欄・＋早見表PDFも連動） */
 (function(){var b=document.getElementById('gcToday');if(!b)return;b.addEventListener('click',function(){
   var c=document.querySelector('#gcalbody .gdy.today');
-  if(!c){var n=new Date();gcBase=new Date(n.getFullYear(),n.getMonth(),1);gcDraw();c=document.querySelector('#gcalbody .gdy.today');}
+  if(!c){var pv=document.getElementById('gcPrev'),nx=document.getElementById('gcNext'),fst=document.querySelector('#gcalbody .gdy'),t0=new Date(),ty=t0.getFullYear()+'-'+('0'+(t0.getMonth()+1)).slice(-2)+'-'+('0'+t0.getDate()).slice(-2),fwd=fst&&fst.dataset.ymd<ty;
+    for(var k=0;k<36&&!c;k++){(fwd?nx:pv).click();c=document.querySelector('#gcalbody .gdy.today');}} /* 表示中の範囲に今日が無い時は今日の月まで送る */
   if(c)c.click();});})();</script>
 </body>
 </html>

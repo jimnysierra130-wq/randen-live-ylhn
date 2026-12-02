@@ -343,7 +343,7 @@ body{-webkit-text-size-adjust:100%;}
 <div class="card">
   <button type="button" class="calcrst" data-px="g">リセット</button>
   <div class="k3row g3row">
-    <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="gDtTop" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="g" aria-label="乗車日を選ぶ">▼</button></span></div>
+    <div class="k3c"><div class="lbl">乗車日<button type="button" class="tdy" data-px="g">今日</button></div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="gDtTop" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="g" aria-label="乗車日を選ぶ">▼</button></span></div>
     <div class="k3c"><div class="lbl">種　別</div><div class="segs" id="gKind"><div class="seg on" data-v="ippan">一般団体</div><div class="seg" data-v="gakusei">学生団体</div></div></div>
     <div class="k3c"><div class="lbl">片道・往復</div><div class="segs" id="gOw"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div></div></div>
   </div>
@@ -397,7 +397,7 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grh2">団体予約票・ガルーン用の文面<span class="grnote">この端末のブラウザにだけ一時保存（送信しない）</span></div>
   <div class="grf">
     <div class="grtop">
-    <label>乗車年月日<input type="hidden" id="gGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="gGDtBox" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="g" aria-label="日付を選ぶ">▼</button></span></label>
+    <label>乗車年月日<button type="button" class="tdy" data-px="g">今日</button><input type="hidden" id="gGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="gGDtBox" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="g" aria-label="日付を選ぶ">▼</button></span></label>
     <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗団体" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗団体|貸切団体|その他" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grnm" for="gGNm">団体名<span class="cmb"><input id="gGNm" placeholder="〇〇小学校 6年生"><button type="button" class="cmbp sgb" data-for="gGNm" aria-label="学校・学年を選ぶ">▼</button></span></label>
     </div>
@@ -484,7 +484,7 @@ body{-webkit-text-size-adjust:100%;}
 <div class="card">
   <button type="button" class="calcrst" data-px="k">リセット</button>
   <div class="k3row">
-    <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span></div>
+    <div class="k3c"><div class="lbl">乗車日<button type="button" class="tdy" data-px="k">今日</button></div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span></div>
     <div class="k3c"><div class="lbl">乗車人数</div><div class="numrow k3n"><button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div></div>
     <div class="k3c"><div class="lbl">両　数</div><div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div></div>
   </div>
@@ -528,7 +528,7 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grh2">団体予約票・ガルーン用の文面<span class="grnote">この端末のブラウザにだけ一時保存（送信しない）</span></div>
   <div class="grf">
     <div class="grtop">
-    <label>乗車年月日<input type="hidden" id="kGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="kGDtBox" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="k" aria-label="日付を選ぶ">▼</button></span></label>
+    <label>乗車年月日<button type="button" class="tdy" data-px="k">今日</button><input type="hidden" id="kGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="kGDtBox" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="k" aria-label="日付を選ぶ">▼</button></span></label>
     <label>乗車種別<span class="cmb"><input id="kGRk" value="貸切" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGRk" data-opts="貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grnm" for="kGNm">団体名<span class="cmb"><input id="kGNm" placeholder="〇〇小学校 6年生"><button type="button" class="cmbp sgb" data-for="kGNm" aria-label="学校・学年を選ぶ">▼</button></span></label>
     </div>
@@ -1402,5 +1402,10 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 .gch{border-width:1.5px}
 .grout{border-width:2px}
 </style>
+<style>.tdy{margin-left:6px;font:inherit;font-size:10.5px;font-weight:800;color:#fff;background:#546e7a;border:0;border-radius:4px;padding:0 7px;line-height:16px;cursor:pointer;vertical-align:1px}.tdy:hover{background:#37474f}</style>
+<script>/* 乗車日の「今日」ボタン（2026-12-02 ユーザー指示）＝カレンダーで今日を押したのと同じ動き（ガルーン欄・＋早見表のPDFも連動） */
+document.querySelectorAll('.tdy').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var px=b.dataset.px,h=document.getElementById(px+'GDt');if(h)h.value=''; /* 先月・来月を選んでいても今日の月から開くため */
+  if(window.gcOpen)gcOpen(px);else{var x=document.getElementById(px+'GDtBox');if(x)x.click();}
+  var c=document.querySelector('#gcalbody .gdy.today');if(c)c.click();});});</script>
 </body>
 </html>

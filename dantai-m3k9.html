@@ -1483,5 +1483,18 @@ new MutationObserver(function(){setTimeout(upd,0);}).observe(document.getElement
 var L=Array.from(document.querySelectorAll('.dcmb .dbox2'));var all=function(){L.forEach(fit);};
 L.forEach(function(e){new MutationObserver(function(){setTimeout(function(){fit(e);},0);}).observe(e,{childList:true,characterData:true,subtree:true});});
 window.addEventListener('resize',all);document.addEventListener('click',function(){setTimeout(all,50);});setTimeout(all,300);})();</script>
+<style>#gcalov,#gcalhd,.glegend{touch-action:none}#gcalbody{overscroll-behavior:contain;touch-action:pan-y}</style>
+<script>/* 日付選択（カレンダー）を開いている間は後ろの画面を固定（2026-12-03 ユーザー指摘：iPhoneで後ろがスクロールする）。
+   iPhoneのSafariは overflow:hidden だけでは止まらないため、body を position:fixed にして閉じたら元の位置へ戻す */
+(function(){var cal=document.getElementById('gcal'),bd=document.getElementById('gcalbody');if(!cal)return;var y=0,locked=false;
+function lock(){if(locked)return;locked=true;y=window.scrollY||window.pageYOffset||0;var b=document.body.style;b.position='fixed';b.top=(-y)+'px';b.left='0';b.right='0';b.width='100%';b.overflow='hidden';}
+function unlock(){if(!locked)return;locked=false;var b=document.body.style;b.position='';b.top='';b.left='';b.right='';b.width='';b.overflow='';window.scrollTo(0,y);}
+var OV=['lsov','tmov','jkov'].map(function(i){return document.getElementById(i);}).filter(Boolean); /* 一覧・時刻・時刻表のパネルも同じく */
+function sync(){var open=cal.classList.contains('on')||OV.some(function(o){return !o.hidden;});open?lock():unlock();}
+new MutationObserver(sync).observe(cal,{attributes:true,attributeFilter:['class']});OV.forEach(function(o){new MutationObserver(sync).observe(o,{attributes:true,attributeFilter:['hidden']});});
+/* 端まで来た時の引っ張りで後ろへ伝わるのも止める */
+var sy=0;bd.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;},{passive:true});
+bd.addEventListener('touchmove',function(e){var dy=e.touches[0].clientY-sy,top=bd.scrollTop<=0,bot=bd.scrollTop+bd.clientHeight>=bd.scrollHeight-1;if((top&&dy>0)||(bot&&dy<0))e.preventDefault();},{passive:false});
+['gcalov','gcalhd'].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});});})();</script>
 </body>
 </html>

@@ -1470,5 +1470,18 @@ new MutationObserver(function(){setTimeout(upd,0);}).observe(document.getElement
 .glegend{font-size:11px}.gpc{display:none}
 }
 .gsp{display:none}@media(max-width:520px){.gsp{display:inline}}</style>
+<style>/* iPhone：ガルーン欄の乗車年月日を1行まるごと使う（2026-12-03 ユーザー指摘「表示が切れる」）＝乗車年月日／団体名・学校名／乗車種別｜学年 */
+@media(max-width:520px){
+.grtop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"dt dt" "nm nm" "rk gr"}
+.grtop>label:nth-child(1){grid-area:dt}.grtop>label:nth-child(2){grid-area:rk}.grtop>label.grnm{grid-area:nm}.grtop>label.grgr{grid-area:gr}
+.grtop .dcmb .dbox2,.k3row .dtop .dbox2{font-size:14px}
+}
+.dcmb .dbox2{text-overflow:clip}
+</style>
+<script>/* 日付の文字が欄に入りきらない時は、入るまで文字を小さくする（どの端末でも切れないように） */
+(function(){function fit(e){if(!e||!e.offsetParent)return;e.style.fontSize='';var f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>9&&n<12){f-=0.5;e.style.fontSize=f+'px';n++;}}
+var L=Array.from(document.querySelectorAll('.dcmb .dbox2'));var all=function(){L.forEach(fit);};
+L.forEach(function(e){new MutationObserver(function(){setTimeout(function(){fit(e);},0);}).observe(e,{childList:true,characterData:true,subtree:true});});
+window.addEventListener('resize',all);document.addEventListener('click',function(){setTimeout(all,50);});setTimeout(all,300);})();</script>
 </body>
 </html>

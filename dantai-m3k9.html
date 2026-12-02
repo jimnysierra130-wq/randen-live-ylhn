@@ -396,9 +396,9 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grh2">団体予約票・ガルーン用の文面<span class="grnote">この端末のブラウザにだけ一時保存（送信しない）</span></div>
   <div class="grf">
     <div class="grtop">
-    <label>乗車年月日<input type="hidden" id="gGDt"><span class="dbox2" id="gGDtBox" data-px="g" role="button" tabindex="0">タップして選択</span></label>
+    <label>乗車年月日<input type="hidden" id="gGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="gGDtBox" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="g" aria-label="日付を選ぶ">▼</button></span></label>
     <label>乗車種別<span class="cmb"><input id="gGRk" value="混乗団体" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGRk" data-opts="混乗団体|貸切団体|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="gGNm">団体名<span class="gnm"><button type="button" id="gGSch" class="gsch lsb" data-sch="1" data-for="gGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校|御室児童館|壬生保育園(4,5才児)様" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="gGGr" class="gsch lsb" data-gr="1" data-for="gGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="gGNm" placeholder="〇〇小学校 6年生"></span></label>
+    <label class="grnm" for="gGNm">団体名<span class="cmb"><input id="gGNm" placeholder="〇〇小学校 6年生"><button type="button" class="cmbp sgb" data-for="gGNm" aria-label="学校・学年を選ぶ">▼</button></span></label>
     </div>
     <label>代表者 氏名<input id="gGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="gGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -519,9 +519,9 @@ body{-webkit-text-size-adjust:100%;}
   <div class="grh2">団体予約票・ガルーン用の文面<span class="grnote">この端末のブラウザにだけ一時保存（送信しない）</span></div>
   <div class="grf">
     <div class="grtop">
-    <label>乗車年月日<input type="hidden" id="kGDt"><span class="dbox2" id="kGDtBox" data-px="k" role="button" tabindex="0">タップして選択</span></label>
+    <label>乗車年月日<input type="hidden" id="kGDt"><span class="cmb dcmb"><span class="dbox2 empty" id="kGDtBox" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn" data-px="k" aria-label="日付を選ぶ">▼</button></span></label>
     <label>乗車種別<span class="cmb"><input id="kGRk" value="貸切" placeholder="乗車種別（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGRk" data-opts="貸切|その他" aria-label="候補から選ぶ">▼</button></span></label>
-    <label class="grnm" for="kGNm">団体名<span class="gnm"><button type="button" id="kGSch" class="gsch lsb" data-sch="1" data-for="kGNm" data-opts="嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校|御室児童館|壬生保育園(4,5才児)様" aria-label="学校を選ぶ">学校 ▼</button><button type="button" id="kGGr" class="gsch lsb" data-gr="1" data-for="kGNm" data-opts="1年生|2年生|3年生|4年生|5年生|6年生|全学年" aria-label="学年を選ぶ">学年 ▼</button><input id="kGNm" placeholder="〇〇小学校 6年生"></span></label>
+    <label class="grnm" for="kGNm">団体名<span class="cmb"><input id="kGNm" placeholder="〇〇小学校 6年生"><button type="button" class="cmbp sgb" data-for="kGNm" aria-label="学校・学年を選ぶ">▼</button></span></label>
     </div>
     <label>代表者 氏名<input id="kGRp" placeholder="〇〇"></label>
     <label>代表者 TEL<input id="kGTel" inputmode="tel" placeholder="075-000-0000"></label>
@@ -882,7 +882,7 @@ function _route(px,L,R){var v=function(id){return (document.getElementById(px+id
   return (a||'　')+(t1?'（'+t1+'発）':'')+' 〜 '+(b||'　')+(t2?'（'+t2+'着）':'');}
 function garoon(px){
   if(window.jkDiaRender)jkDiaRender(px);
-  var _dv=document.getElementById(px+'GDt').value,_db=document.getElementById(px+'GDtBox'); _db.textContent=_dv?_wd(_dv):'タップして選択'; _db.classList.toggle('empty',!_dv);
+  var _dv=document.getElementById(px+'GDt').value,_db=document.getElementById(px+'GDtBox'); _db.textContent=_dv?_wd(_dv):'日付を選ぶ'; _db.classList.toggle('empty',!_dv);
   var card=document.getElementById(px+'Gr'), box=document.getElementById(px==='g'?'gRes':'kRes');
   var on=box&&box.style.display==='block'; card.style.display=on?'':'none'; if(!on)return;
   var v=function(id){return document.getElementById(px+id).value;};
@@ -1069,7 +1069,8 @@ document.getElementById('gcClose').onclick=gcClose;document.getElementById('gcal
 document.addEventListener('keydown',function(e){if(e.key==='Escape')gcClose();});
 ['g','k'].forEach(function(px){var bx=document.getElementById(px+'GDtBox');
   bx.addEventListener('click',function(e){e.preventDefault();gcOpen(px);});
-  bx.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gcOpen(px);}});});
+  bx.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gcOpen(px);}});
+  var db=document.querySelector('.dbtn[data-px="'+px+'"]');if(db)db.addEventListener('click',function(e){e.preventDefault();gcOpen(px);});});
 
 // 往路を選ぶと、復路が空なら逆向きを自動で入れる
 /* 復路の駅＝往路の逆を自動で入れ、往路を直せば復路も追従（2026-11-29 ユーザー指示「指定がなければ行きと帰りは一緒」）。
@@ -1279,5 +1280,25 @@ setTimeout(sync,50);})();</script>
 .card.notes.nx{padding-top:0;overflow:hidden;}
 .card.notes.nx::before{content:"📖 参考（料金・ルール）";display:block;background:#607d8b;color:#fff;border-radius:0;margin:0 -10px 8px;padding:6px 10px;font-size:13.5px;font-weight:800;}
 </style>
+<style>/* 入力欄の統一（2026-12-02）：候補から選べる欄はすべて「入力欄＋右端の▼」。乗車年月日も白地＋▼ */
+.dcmb{display:flex;}.dcmb .dbox2{flex:1 1 auto;min-width:0;background:#fff;border-radius:6px 0 0 6px;font-size:13px;font-weight:700;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dcmb .dbox2.empty{color:#90a4ae;font-weight:600;}
+.grf label .cmb input::placeholder{color:#a7b4bb;font-weight:600;}
+#lsls .lssh{font-size:11.5px;font-weight:800;color:#546e7a;padding:6px 4px 2px;}
+</style>
+<script>/* 団体名の▼＝学校・学年を1つのパネルで（2026-12-02 統一）。学校を選ぶとパネルは開いたまま→学年を選ぶと閉じる */
+(function(){var ov=document.getElementById('lsov'),ls=document.getElementById('lsls');if(!ov||!ls)return;
+var SCH='嵐山小学校|広沢小学校|常盤野小学校|宇多野小学校|御室小学校|太秦小学校|朱雀第七小学校|御室児童館|壬生保育園(4,5才児)様'.split('|'),GR='1年生|2年生|3年生|4年生|5年生|6年生|全学年'.split('|');
+var RX=/^\S*?(小学校|中学校|高等学校|高校|幼稚園|保育園|児童館)(\([^)]*\)|（[^）]*）)?(様)?\s*/,GRX=/[1-6１-６]年生|全学年/;
+function fire(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}
+function draw(t){ls.innerHTML='';var cs=(t.value.match(RX)||[''])[0].trim(),cg=(t.value.match(GRX)||[''])[0];
+  [['学校・園',SCH,cs,1],['学年',GR,cg,0]].forEach(function(g){var h=document.createElement('div');h.className='lssh';h.textContent=g[0];ls.appendChild(h);
+    g[1].forEach(function(o){var x=document.createElement('button');x.type='button';x.className='lsbt'+(o===g[2]?' on':'');x.textContent=o;
+      x.addEventListener('click',function(){var v=t.value;
+        if(g[3]){var rest=v.replace(RX,'');if(/様$/.test(o))rest=rest.replace(GRX,''); /* 「様」付きの園名は学年を付けない */v=o+' '+rest;t.value=v.replace(/\s+/g,' ').trimEnd()+' ';fire(t);draw(t);}
+        else{if(GRX.test(v))v=v.replace(GRX,o);else{var mm=v.match(RX);v=mm?(mm[0].trim()+' '+o+' '+v.slice(mm[0].length)).trim():(v.trim()?v.trim()+' '+o:o);}
+          t.value=v.replace(/\s+/g,' ').trim();ov.hidden=true;fire(t);t.focus();}});ls.appendChild(x);});});}
+document.querySelectorAll('.sgb').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(b.dataset.for);
+  document.getElementById('lsttl').textContent='団体名（学校・学年）を選ぶ';draw(t);ov.hidden=false;});});})();</script>
 </body>
 </html>

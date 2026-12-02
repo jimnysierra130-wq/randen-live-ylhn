@@ -1432,12 +1432,13 @@ function setA(id,v){var e=$(id);if(!e)return;if(e.value&&e.dataset.auto!=='1')re
 function ryu(){var o=document.querySelector('#kRc .seg.on');var v=o?+o.dataset.v:0;return v===3?90:v===2?60:30;}
 function run(){if(!window.jkKRun)return;
   var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);setA('kGA4',(a3!==null&&ra)?a3+ra:null);
-  var a4=tm($('kGA4').value);setA('kGB3',a4!==null?a4+ryu():null);
+  var kt=document.querySelector('#kKt .seg.on'),one=!kt||kt.dataset.v==='1'; /* 片道は復路なし＝自動で入れた復路は消す */
+  var a4=tm($('kGA4').value);setA('kGB3',(!one&&a4!==null)?a4+ryu():null);
   var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);setA('kGB4',(b3!==null&&rb)?b3+rb:null);}
 ['kGA1','kGA2','kGA3','kGA4','kGB1','kGB2','kGB3','kGB4'].forEach(function(id){var e=$(id);if(!e)return;
   var h=function(){if(busy)return;if(/[34]$/.test(id)){e.dataset.auto=e.value?'':e.dataset.auto;if(!e.value)e.dataset.auto='';}setTimeout(run,0);};
   e.addEventListener('input',h);e.addEventListener('change',h);});
-var rc=$('kRc');if(rc)rc.addEventListener('click',function(){setTimeout(run,0);});
+['kRc','kKt'].forEach(function(i){var x=$(i);if(x)x.addEventListener('click',function(){setTimeout(run,0);});});
 var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：往路の発車を入れると到着（四条大宮⇔嵐山22分）、復路の発車（到着＋留置時間）、復路の到着が入ります。手で直した時刻はそのまま。';
 var w=$('kGBxadd')||null;var anchor=$('kGWarn');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(tag,anchor);})();</script>
 <style>.kautonote{grid-column:1 / -1;font-size:10.5px;color:#78909c;margin:-2px 0 2px}</style>

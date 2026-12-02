@@ -622,7 +622,7 @@ body{-webkit-text-size-adjust:100%;}
 <div id="gcal" role="dialog" aria-label="乗車年月日を選ぶ">
   <div id="gcalhd"><button type="button" id="gcPrev" aria-label="前の月">◀</button><div class="ttl" id="gcTtl"></div><button type="button" id="gcNext" aria-label="次の月">▶</button><button type="button" id="gcToday" class="tdy" aria-label="今月の表示に戻す" title="カレンダーを今月の表示に戻します（日付は選びません）">今日</button><button type="button" id="gcClose" aria-label="閉じる">✕</button></div>
   <div id="gcalbody"></div>
-  <div class="glegend"><i></i>＝今日　<s></s>＝選択中　<b class="kl"><em class="ko">○</em>空き <em class="kt">△</em>貸切残1 <em class="kx">×</em>不可・満</b><span class="kasof"></span>　<span class="gpc">※◀▶で月を送れます（表示中の月から8か月分）</span><span class="gsp">※上下にスクロールして月を送れます（今月から24か月分）</span></div>
+  <div class="glegend"><i></i>＝今日　<s></s>＝選択中　<b class="kl"><em class="ko">○</em>空き <em class="kt">△</em>貸切残1 <em class="kx">×</em>不可・満</b><span class="kasof"></span>　<span class="gpc">※◀▶で月を送れます（表示中の月から8か月分）</span><span class="gsp">※上下にスクロールして月を送れます（台帳に予約がある月まで）</span></div>
 </div>
 <script>
 'use strict';
@@ -1059,7 +1059,8 @@ function gcOpen(px){gcPx=px;var v=document.getElementById(px+'GDt').value,t=new 
 function gcClose(){document.getElementById('gcalov').classList.remove('on');document.getElementById('gcal').classList.remove('on');}
 function gcDraw(){var bd=document.getElementById('gcalbody');bd.innerHTML='';var t=new Date();t.setHours(0,0,0,0);
   var sel=document.getElementById(gcPx+'GDt').value;
-  var NM=24; /* PC・iPhoneとも今月から24か月を縦スクロールで（2026-12-03 ユーザー指示：◀▶の1か月送りは見にくい） */
+  var NM=12; /* PC・iPhoneとも縦スクロール。表示は今月から「台帳に予約が入っている月」まで（2026-12-03 ユーザー指示）。台帳データが無い時は12か月 */
+  if(window.KAHI&&KAHI.until){var u=KAHI.until.split('-');NM=Math.max(1,(+u[0]-gcBase.getFullYear())*12+(+u[1]-1-gcBase.getMonth())+1);}
   var last=new Date(gcBase.getFullYear(),gcBase.getMonth()+NM-1,1);
   document.getElementById('gcTtl').textContent=gcBase.getFullYear()+'年'+(gcBase.getMonth()+1)+'月〜'+last.getFullYear()+'年'+(last.getMonth()+1)+'月　【乗車年月日】';
   for(var m=0;m<NM;m++){var mo=new Date(gcBase.getFullYear(),gcBase.getMonth()+m,1); /* 8か月＝4列×2段 */

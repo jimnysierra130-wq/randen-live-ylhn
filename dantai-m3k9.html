@@ -484,13 +484,12 @@ body{-webkit-text-size-adjust:100%;}
 <div class="colL">
 <div class="card">
   <button type="button" class="calcrst" data-px="k">リセット</button>
-  <div class="lbl">乗車日<span class="dtnote">（人数の前でも選べます・選ぶと右の早見表がその月の受付状況へ）</span></div>
-  <span class="cmb dcmb dtop"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span>
-  <div class="lbl">両　数</div>
-  <div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div>
-  <div class="lbl">乗車人数（大人・小児・幼児(1歳以上)合わせて／乳児(1歳未満)は含めない／<b style="color:#c62828;">障がい者・介護者も同じ運賃で人数に含める＝割引なし</b>）</div>
-  <div class="numrow"><span class="nm">人数</span>
-    <button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div>
+  <div class="k3row">
+    <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span></div>
+    <div class="k3c"><div class="lbl">乗車人数</div><div class="numrow k3n"><button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div></div>
+    <div class="k3c"><div class="lbl">両　数</div><div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div></div>
+  </div>
+  <div class="k3note">乗車日は人数の前でも選べます（右の早見表がその月の受付状況へ）。人数＝大人・小児・幼児(1歳以上)の合計／乳児(1歳未満)は含めない／<b style="color:#c62828;">障がい者・介護者も同じ運賃で人数に含める＝割引なし</b></div>
   <div class="nchg" id="kNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div>
   <div class="lbl">行　程（四条大宮〜嵐山）</div>
   <div class="segs" id="kKt"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div><div class="seg" data-v="3">1.5往復</div><div class="seg" data-v="4">2往復</div></div>
@@ -1329,5 +1328,12 @@ document.querySelectorAll('.sgb').forEach(function(b){b.addEventListener('click'
 function sh(){var on=!!op.querySelector('.seg[data-v="pm"].on');bx.style.display=on?'':'none';}
 new MutationObserver(sh).observe(op,{subtree:true,attributes:true,attributeFilter:['class']});sh();
 var f=document.getElementById('kGPmCar');if(f){var g=function(){if(window.garoon)garoon('k');else{var m=document.getElementById('kGMemo');if(m)m.dispatchEvent(new Event('input',{bubbles:true}));}};f.addEventListener('input',g);f.addEventListener('change',g);}})();</script>
+<style>/* 貸切：乗車日・人数・両数を1行に（2026-12-02 ユーザー提案） */
+.k3row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.95fr);gap:8px;align-items:end}
+.k3c{min-width:0}.k3c .lbl{margin-top:2px}.k3c .segs{margin:0}.k3c .segs .seg{padding-top:5px;padding-bottom:5px}
+.k3n{gap:4px}.k3n input{flex:1 1 auto;min-width:0;width:100%}.k3n button{flex:0 0 auto}
+.k3note{font-size:10.5px;color:#78909c;line-height:1.45;margin:4px 0 2px}
+@media(max-width:430px){.k3row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k3row .k3c:first-child{grid-column:1 / -1}}
+</style>
 </body>
 </html>

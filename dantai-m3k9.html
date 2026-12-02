@@ -1052,7 +1052,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
 var gcPx=null,gcBase=null,GWD='日月火水木金土';
 function _ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function gcOpen(px){gcPx=px;var v=document.getElementById(px+'GDt').value,t=new Date();t.setHours(0,0,0,0);
-  var b=v?new Date(+v.slice(0,4),+v.slice(5,7)-1,1):new Date(t.getFullYear(),t.getMonth(),1);gcBase=b;gcDraw();
+  var b=new Date(t.getFullYear(),t.getMonth(),1);gcBase=b;gcDraw(); /* 日付を選んだ後も、いつも今月から表示（2026-12-02 ユーザー指示）。選択中の日は枠で示す */
   document.getElementById('gcalov').classList.add('on');document.getElementById('gcal').classList.add('on');}
 function gcClose(){document.getElementById('gcalov').classList.remove('on');document.getElementById('gcal').classList.remove('on');}
 function gcDraw(){var bd=document.getElementById('gcalbody');bd.innerHTML='';var t=new Date();t.setHours(0,0,0,0);

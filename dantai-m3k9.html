@@ -1059,7 +1059,7 @@ function gcOpen(px){gcPx=px;var v=document.getElementById(px+'GDt').value,t=new 
 function gcClose(){document.getElementById('gcalov').classList.remove('on');document.getElementById('gcal').classList.remove('on');}
 function gcDraw(){var bd=document.getElementById('gcalbody');bd.innerHTML='';var t=new Date();t.setHours(0,0,0,0);
   var sel=document.getElementById(gcPx+'GDt').value;
-  var NM=(window.matchMedia&&matchMedia('(max-width:520px)').matches)?24:8; /* iPhone幅は縦1列・24か月を縦スクロールで（2026-12-03 ユーザー指示） */
+  var NM=24; /* PC・iPhoneとも今月から24か月を縦スクロールで（2026-12-03 ユーザー指示：◀▶の1か月送りは見にくい） */
   var last=new Date(gcBase.getFullYear(),gcBase.getMonth()+NM-1,1);
   document.getElementById('gcTtl').textContent=gcBase.getFullYear()+'年'+(gcBase.getMonth()+1)+'月〜'+last.getFullYear()+'年'+(last.getMonth()+1)+'月　【乗車年月日】';
   for(var m=0;m<NM;m++){var mo=new Date(gcBase.getFullYear(),gcBase.getMonth()+m,1); /* 8か月＝4列×2段 */
@@ -1517,5 +1517,12 @@ fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).the
 @media(max-width:520px){#gcalbody .gdy .km{position:absolute;top:1px;right:3px;font-size:11px;vertical-align:baseline;margin:0}}
 </style>
 <script>(function(){var a=document.querySelector('.kasof');if(a&&window.KAHI)a.textContent='（台帳 '+KAHI.asof.replace(/-/g,'/')+'時点・最新は台帳で確認）';})();</script>
+<style>/* カレンダー：月送りはスクロールに一本化・受付可否の印は日付の下（2026-12-03 ユーザー指示） */
+#gcPrev,#gcNext{display:none!important}.gpc{display:none!important}.gsp{display:inline!important}
+#gcalbody .gmon h4{position:sticky;top:-8px;background:#fff;z-index:1;padding:3px 0;margin:0 0 2px}
+#gcalbody .gdy{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:3px 0 2px;min-height:34px}
+#gcalbody .gdy .km{position:static!important;display:block;font-size:10px!important;margin:1px 0 0!important;vertical-align:baseline!important;letter-spacing:0;line-height:1}
+@media(max-width:520px){#gcalbody .gdy{min-height:44px}#gcalbody .gdy .km{font-size:12px!important}}
+</style>
 </body>
 </html>

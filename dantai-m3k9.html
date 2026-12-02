@@ -342,6 +342,8 @@ body{-webkit-text-size-adjust:100%;}
 <div class="colL">
 <div class="card">
   <button type="button" class="calcrst" data-px="g">リセット</button>
+  <div class="lbl">乗車日<span class="dtnote">（人数の前でも選べます・選ぶと右の早見表がその月の受付状況へ）</span></div>
+  <span class="cmb dcmb dtop"><span class="dbox2 empty dtopbox" id="gDtTop" data-px="g" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="g" aria-label="乗車日を選ぶ">▼</button></span>
   <div class="lbl">種　別</div>
   <div class="segs" id="gKind"><div class="seg on" data-v="ippan">一般団体</div><div class="seg" data-v="gakusei">学生団体</div></div>
   <div class="lbl">人数＝<b>全員の総数</b>（障がい者・介護者も含む）／乳児(1歳未満)は含めない</div>
@@ -482,6 +484,8 @@ body{-webkit-text-size-adjust:100%;}
 <div class="colL">
 <div class="card">
   <button type="button" class="calcrst" data-px="k">リセット</button>
+  <div class="lbl">乗車日<span class="dtnote">（人数の前でも選べます・選ぶと右の早見表がその月の受付状況へ）</span></div>
+  <span class="cmb dcmb dtop"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span>
   <div class="lbl">両　数</div>
   <div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div>
   <div class="lbl">乗車人数（大人・小児・幼児(1歳以上)合わせて／乳児(1歳未満)は含めない／<b style="color:#c62828;">障がい者・介護者も同じ運賃で人数に含める＝割引なし</b>）</div>
@@ -1300,5 +1304,14 @@ function draw(t){ls.innerHTML='';var cs=(t.value.match(RX)||[''])[0].trim(),cg=(
           t.value=v.replace(/\s+/g,' ').trim();ov.hidden=true;fire(t);t.focus();}});ls.appendChild(x);});});}
 document.querySelectorAll('.sgb').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(b.dataset.for);
   document.getElementById('lsttl').textContent='団体名（学校・学年）を選ぶ';draw(t);ov.hidden=false;});});})();</script>
+<style>.dtnote{font-weight:600;color:#78909c;font-size:10.5px;margin-left:4px}.dtop{margin-bottom:2px}.dtop .dbox2{font-size:13.5px}</style>
+<script>/* 入力欄の先頭に乗車日（2026-12-02 ユーザー指示：人数を入れる前に受付可能日を確かめたい）。
+   ガルーン欄の乗車年月日と同じ値（px+'GDt'）を使う＝どちらで選んでも両方に入り、＋早見表では右のPDFがその月へ */
+(function(){['g','k'].forEach(function(px){var top=document.getElementById(px+'DtTop'),src=document.getElementById(px+'GDtBox');if(!top||!src)return;
+  var open=function(e){if(e)e.preventDefault();if(window.gcOpen)gcOpen(px);else src.click();};
+  top.addEventListener('click',open);top.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')open(e);});
+  var b=document.querySelector('.dbtn2[data-px="'+px+'"]');if(b)b.addEventListener('click',open);
+  var sync=function(){top.textContent=src.textContent;top.classList.toggle('empty',src.classList.contains('empty'));};
+  new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});sync();});})();</script>
 </body>
 </html>

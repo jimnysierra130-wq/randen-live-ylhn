@@ -619,7 +619,7 @@ body{-webkit-text-size-adjust:100%;}
 
 <div id="gcalov"></div>
 <div id="gcal" role="dialog" aria-label="乗車年月日を選ぶ">
-  <div id="gcalhd"><button type="button" id="gcPrev" aria-label="前の月">◀</button><div class="ttl" id="gcTtl"></div><button type="button" id="gcNext" aria-label="次の月">▶</button><button type="button" id="gcToday" class="tdy" aria-label="今日を選ぶ">今日</button><button type="button" id="gcClose" aria-label="閉じる">✕</button></div>
+  <div id="gcalhd"><button type="button" id="gcPrev" aria-label="前の月">◀</button><div class="ttl" id="gcTtl"></div><button type="button" id="gcNext" aria-label="次の月">▶</button><button type="button" id="gcToday" class="tdy" aria-label="今月の表示に戻す" title="カレンダーを今月の表示に戻します（日付は選びません）">今日</button><button type="button" id="gcClose" aria-label="閉じる">✕</button></div>
   <div id="gcalbody"></div>
   <div class="glegend"><i></i>＝今日　<s></s>＝選択中　※◀▶で月を送れます（表示中の月から8か月分）</div>
 </div>
@@ -1404,11 +1404,11 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 </style>
 <style>#gcalhd #gcToday{font:inherit;font-size:13px;font-weight:800;color:#1b6e5a;background:#fff;border:2px solid #fff;border-radius:6px;padding:2px 12px;margin:0 6px;cursor:pointer}#gcalhd #gcToday:hover{background:#e3f4ec}
 .k3row .dtop .dbox2{font-size:12.5px;padding-left:5px;padding-right:3px}</style>
-<script>/* カレンダーの「今日」ボタン（2026-12-02 ユーザー指示）＝今日を選んで閉じる（今日のマスを押したのと同じ＝ガルーン欄・＋早見表PDFも連動） */
+<script>/* カレンダーの「今日」ボタン（2026-12-02 ユーザー指示・改）＝日付は選ばず、カレンダーの表示を今月からに戻して今日のマスを示す（乗車日は変えない） */
 (function(){var b=document.getElementById('gcToday');if(!b)return;b.addEventListener('click',function(){
-  var c=document.querySelector('#gcalbody .gdy.today');
-  if(!c){var pv=document.getElementById('gcPrev'),nx=document.getElementById('gcNext'),fst=document.querySelector('#gcalbody .gdy'),t0=new Date(),ty=t0.getFullYear()+'-'+('0'+(t0.getMonth()+1)).slice(-2)+'-'+('0'+t0.getDate()).slice(-2),fwd=fst&&fst.dataset.ymd<ty;
-    for(var k=0;k<36&&!c;k++){(fwd?nx:pv).click();c=document.querySelector('#gcalbody .gdy.today');}} /* 表示中の範囲に今日が無い時は今日の月まで送る */
-  if(c)c.click();});})();</script>
+  var t0=new Date(),ym=t0.getFullYear()+'-'+('0'+(t0.getMonth()+1)).slice(-2),pv=document.getElementById('gcPrev'),nx=document.getElementById('gcNext');
+  for(var k=0;k<48;k++){var f=document.querySelector('#gcalbody .gdy');if(!f)break;var cur=f.dataset.ymd.slice(0,7);if(cur===ym)break;(cur>ym?pv:nx).click();}
+  var c=document.querySelector('#gcalbody .gdy.today');if(c){c.classList.add('tflash');c.scrollIntoView({block:'nearest'});setTimeout(function(){c.classList.remove('tflash');},1600);}});})();</script>
+<style>#gcalbody .gdy.tflash{animation:tfl .4s ease-in-out 4;}@keyframes tfl{50%{background:#ffd54f;transform:scale(1.15)}}</style>
 </body>
 </html>

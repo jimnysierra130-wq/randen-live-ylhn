@@ -502,7 +502,7 @@ body{-webkit-text-size-adjust:100%;}
   </div>
   <div class="pmbox" id="kPmBox" style="display:none;">
     <label class="pmlb">プレミアムトレインの車両指定<span class="dtnote">（形式だけ・号車まで、どちらでも）</span>
-    <span class="cmb"><input id="kGPmCar" placeholder="指定なし（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="kGPmCar" data-opts="指定なし|モボ101形（号車は問わない）|モボ101形 102号（京紫色（北野線100周年ヘッドマーク））|モボ101形 105号（京紫色（右京警察署＆右京防犯協会ヘッドマーク 2025/12/6〜））|モボ101形 106号（京紫色）|モボ501形（号車は問わない）|モボ501形 501号（京紫色）|モボ501形 502号（京都先端科学大学）|モボ611形（号車は問わない）|モボ611形 611号（京紫色）|モボ611形 612号（京都銀行）|モボ611形 613号（「江ノ電号」）|モボ611形 614号（京紫色）|モボ611形 615号（京都銀行）|モボ611形 616号（京紫色）|モボ621形（号車は問わない）|モボ621形 621号（グッドタイムリビング（嵯峨有栖川・嵯峨広沢））|モボ621形 622号（「豊臣兄弟！」ラッピング（2026/7/10〜12/31予定））|モボ621形 623号（おちゃのこさいさい（2026/5/1〜））|モボ621形 624号（井筒八つ橋「夕子」号）|モボ621形 625号（池内ヨシカツ展（2026/10/22〜2027年秋予定））|モボ631形（号車は問わない）|モボ631形 631号（「江ノ電号」）|モボ631形 632号（京つけもの もり「もり」号）|モボ631形 633号（京紫色）|モボ2001形（号車は問わない）|モボ2001形 2001号（京紫色）|モボ2001形 2002号（京紫色（北野線100周年ヘッドマーク））|モボ21形（レトロ電車）（号車は問わない）|モボ21形 26号（レトロ電車・金帯（北野線100周年ヘッドマーク））|モボ21形 27号（レトロ電車・銀帯）" aria-label="車両を選ぶ">▼</button></span></label>
+    <span class="cmb"><input id="kGPmCar" placeholder="指定なし（選ぶか手で入力）"><button type="button" class="cmbp pmb" data-for="kGPmCar" aria-label="車両を選ぶ">▼</button></span></label>
     <div class="pmng">✕ 指定できない車両：<b>モボ1形「KYOTRAM」（01・02・03）</b>・<b>モボ301形（301号）</b>＝2026/2/13以降は貸切の受付中止・プレミアムトレインでも指定不可</div>
     <details class="pmref"><summary>参考：車両一覧（2026年11月11日現在）</summary><table><tr><th rowspan="3">モボ101形</th><td>102</td><td>京紫色（北野線100周年ヘッドマーク）</td></tr><tr><td>105</td><td>京紫色（右京警察署＆右京防犯協会ヘッドマーク 2025/12/6〜）</td></tr><tr><td>106</td><td>京紫色</td></tr><tr><th rowspan="2">モボ501形</th><td>501</td><td>京紫色</td></tr><tr><td>502</td><td>京都先端科学大学</td></tr><tr><th rowspan="6">モボ611形</th><td>611</td><td>京紫色</td></tr><tr><td>612</td><td>京都銀行</td></tr><tr><td>613</td><td>「江ノ電号」</td></tr><tr><td>614</td><td>京紫色</td></tr><tr><td>615</td><td>京都銀行</td></tr><tr><td>616</td><td>京紫色</td></tr><tr><th rowspan="5">モボ621形</th><td>621</td><td>グッドタイムリビング（嵯峨有栖川・嵯峨広沢）</td></tr><tr><td>622</td><td>「豊臣兄弟！」ラッピング（2026/7/10〜12/31予定）</td></tr><tr><td>623</td><td>おちゃのこさいさい（2026/5/1〜）</td></tr><tr><td>624</td><td>井筒八つ橋「夕子」号</td></tr><tr><td>625</td><td>池内ヨシカツ展（2026/10/22〜2027年秋予定）</td></tr><tr><th rowspan="3">モボ631形</th><td>631</td><td>「江ノ電号」</td></tr><tr><td>632</td><td>京つけもの もり「もり」号</td></tr><tr><td>633</td><td>京紫色</td></tr><tr><th rowspan="2">モボ2001形</th><td>2001</td><td>京紫色</td></tr><tr><td>2002</td><td>京紫色（北野線100周年ヘッドマーク）</td></tr><tr><th rowspan="2">モボ21形（レトロ電車）</th><td>26</td><td>レトロ電車・金帯（北野線100周年ヘッドマーク）</td></tr><tr><td>27</td><td>レトロ電車・銀帯</td></tr><tr class="ng"><th>モボ1形「KYOTRAM」</th><td>01・02・03</td><td>✕ 貸切受付中止（指定不可）</td></tr><tr class="ng"><th>モボ301形</th><td>301</td><td>✕ 貸切受付中止（指定不可）</td></tr></table><div class="pmsrc">出典：嵐電車両一覧（掲示・2026/11/11現在）／貸切・団体.pdf（指定不可の注記）。ラッピングの期間は変わることがあります。</div></details>
   </div>
@@ -1335,5 +1335,30 @@ var f=document.getElementById('kGPmCar');if(f){var g=function(){if(window.garoon
 @media(max-width:430px){.k3row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k3row .k3c:first-child{grid-column:1 / -1}}
 </style>
 <style>.k3nrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 2px}.k3nrow .k3note{margin:0;flex:1 1 260px;min-width:0}.k3nrow .nchg{margin:0;flex:0 0 auto}.k3note b{white-space:nowrap}</style>
+<style>/* 車両指定パネル＝形式ごとに1行・号車をボタンで横並び（2026-12-02 縦スクロールをなくす） */
+#lspn.pmw{max-width:560px}#lspn.pmw #lsls{gap:3px;padding:6px 8px}
+.pmr{display:flex;align-items:flex-start;gap:6px;border-bottom:1px dashed #e3d6e3;padding:3px 0}
+.pmr .pmf{flex:0 0 6.4em;font-size:11.5px;font-weight:800;color:#5d3a5d;padding-top:5px;line-height:1.25}
+.pmr .pmbs{display:flex;flex-wrap:wrap;gap:3px;flex:1 1 auto;min-width:0}
+.pmr .lsbt{padding:2px 6px;font-size:13px;line-height:1.15;text-align:center;min-width:3.6em}
+.pmr .lsbt small{display:block;font-size:10px;font-weight:600;color:#6d5a6d}.pmr .lsbt.any{font-size:11px;color:#546e7a}
+.pmr .lsbt.on{outline:2px solid #7a3e7a}
+.pmngl{font-size:11px;color:#b71c1c;padding:4px 2px 0}
+@media(max-width:430px){.pmr .pmf{flex-basis:5.2em;font-size:10.5px}.pmr .lsbt{font-size:12px;min-width:3.2em}}
+</style>
+<script>(function(){var ov=document.getElementById('lsov'),ls=document.getElementById('lsls'),pn=document.getElementById('lspn');if(!ov||!ls)return;
+var CARS=[["モボ101形", [["102", "京紫色（北野線100周年ヘッドマーク）", "京紫・HM"], ["105", "京紫色（右京警察署＆右京防犯協会ヘッドマーク 2025/12/6〜）", "京紫・HM"], ["106", "京紫色", "京紫"]]], ["モボ501形", [["501", "京紫色", "京紫"], ["502", "京都先端科学大学", "先端科学大"]]], ["モボ611形", [["611", "京紫色", "京紫"], ["612", "京都銀行", "京都銀行"], ["613", "「江ノ電号」", "江ノ電号"], ["614", "京紫色", "京紫"], ["615", "京都銀行", "京都銀行"], ["616", "京紫色", "京紫"]]], ["モボ621形", [["621", "グッドタイムリビング（嵯峨有栖川・嵯峨広沢）", "グッドタイム"], ["622", "「豊臣兄弟！」ラッピング（2026/7/10〜12/31予定）", "豊臣兄弟"], ["623", "おちゃのこさいさい（2026/5/1〜）", "おちゃのこ"], ["624", "井筒八つ橋「夕子」号", "夕子号"], ["625", "池内ヨシカツ展（2026/10/22〜2027年秋予定）", "池内ヨシカツ"]]], ["モボ631形", [["631", "「江ノ電号」", "江ノ電号"], ["632", "京つけもの もり「もり」号", "もり号"], ["633", "京紫色", "京紫"]]], ["モボ2001形", [["2001", "京紫色", "京紫"], ["2002", "京紫色（北野線100周年ヘッドマーク）", "京紫・HM"]]], ["モボ21形（レトロ電車）", [["26", "レトロ電車・金帯（北野線100周年ヘッドマーク）", "金帯・HM"], ["27", "レトロ電車・銀帯", "銀帯"]]]];
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.lsb'))pn.classList.remove('pmw');},true);
+function fire(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}
+document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(b.dataset.for),cur=t.value;
+  pn.classList.add('pmw');document.getElementById('lsttl').textContent='プレミアムトレインの車両指定を選ぶ';ls.innerHTML='';
+  var mk=function(txt,val,cls){var x=document.createElement('button');x.type='button';x.className='lsbt'+(cls?' '+cls:'')+(val===cur?' on':'');x.innerHTML=txt;x.title=val||'指定なし';
+    x.addEventListener('click',function(){t.value=val;ov.hidden=true;fire(t);});return x;};
+  var r0=document.createElement('div');r0.className='pmr';r0.innerHTML='<div class="pmf">指定なし</div>';var bs0=document.createElement('div');bs0.className='pmbs';bs0.appendChild(mk('指定なし','', 'any'));r0.appendChild(bs0);ls.appendChild(r0);
+  CARS.forEach(function(g){var f=g[0],fb=f.split('（')[0],r=document.createElement('div');r.className='pmr';r.innerHTML='<div class="pmf">'+f.replace('（','<br>（')+'</div>';
+    var bs=document.createElement('div');bs.className='pmbs';bs.appendChild(mk('どれでも',f+'（号車は問わない）','any'));
+    g[1].forEach(function(c){bs.appendChild(mk('<b>'+c[0]+'</b><small>'+c[2]+'</small>',fb+' '+c[0]+'号（'+c[1]+'）'));});r.appendChild(bs);ls.appendChild(r);});
+  var ng=document.createElement('div');ng.className='pmngl';ng.textContent='✕ 指定不可：モボ1形「KYOTRAM」（01・02・03）・モボ301形（301）＝2026/2/13以降は貸切受付中止';ls.appendChild(ng);
+  ov.hidden=false;});});})();</script>
 </body>
 </html>

@@ -364,7 +364,7 @@ body{-webkit-text-size-adjust:100%;}
   <div class="numrow sub hon"><span class="nm"><i class="tg">障がい者本人</i>そのうち 6歳未満の障がい者（本人無賃・介護者は割引あり）</span>
     <button data-t="gHb" data-d="-1">−</button><input id="gHb" type="number" min="0" value="0"><button data-t="gHb" data-d="1">＋</button></div>
   <div style="height:4px"></div>
-  <div class="numrow sub kai"><span class="nm"><i class="tg">介護者</i>そのうち 介護者（大人）※原則ご本人1人につき1人（係員が2人目を認めた場合は手計算）</span>
+  <div class="numrow sub kai"><span class="nm"><i class="tg">介護者</i>そのうち 介護者（大人）※原則障がい者本人1人につき1人（係員が2人目を認めた場合は手計算）</span>
     <button data-t="gKg" data-d="-1">−</button><input id="gKg" type="number" min="0" value="0"><button data-t="gKg" data-d="1">＋</button></div>
   <div style="height:4px"></div>
   <div class="numrow sub kai"><span class="nm"><i class="tg">介護者</i>そのうち 介護者（小児）※係員が介護能力を認めた場合</span>
@@ -417,7 +417,7 @@ body{-webkit-text-size-adjust:100%;}
     <label>雨天の場合<span class="cmb"><input id="gGRain" value="" placeholder="雨天の場合"><button type="button" class="cmbp lsb" data-for="gGRain" data-opts="雨天決行|小雨決行|雨天中止|前日連絡あり|当日朝連絡あり" aria-label="候補から選ぶ">▼</button></span></label>
     <label>人数の連絡<span class="cmb"><input id="gGCnt" value="" placeholder="人数の連絡"><button type="button" class="cmbp lsb" data-for="gGCnt" data-opts="前日までに人数確定の連絡あり|後日、人数確定後に連絡あり|当日、乗車前に最終人数の連絡あり|人数に変更がある場合のみ連絡あり|人数は未定（概数）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     <label class="grpy">お支払方法等（いつ・どこで）<span class="cmb"><input id="gGPay" value="当日、乗車前に四条大宮駅にて精算" placeholder="お支払方法（選ぶか手で入力）"><button type="button" class="cmbp lsb" data-for="gGPay" data-opts="当日、乗車前に嵐山駅にて精算|当日、乗車前に帷子ノ辻駅にて精算|当日、乗車前に四条大宮駅にて精算|当日、乗車前に北野白梅町駅にて精算|後日精算|その他（備考に記入）" aria-label="候補から選ぶ">▼</button></span></label>
-    <label>領収書<span class="cmb"><input id="gGRcpt" value="" placeholder="領収書"><button type="button" class="cmbp lsb" data-for="gGRcpt" data-opts="領収書は1枚で|大人・小児で別々（2枚・端数は大人に含める）|大人・小児・障がい者で別々（3枚・障がい者分＝ご本人＋介護者・端数は大人に含める）|大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
+    <label>領収書<span class="cmb"><input id="gGRcpt" value="" placeholder="領収書"><button type="button" class="cmbp lsb" data-for="gGRcpt" data-opts="領収書は1枚で|大人・小児で別々（2枚・端数は大人に含める）|大人・小児・障がい者で別々（3枚・障がい者分＝障がい者本人＋介護者・端数は大人に含める）|大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）|（空欄にする）" aria-label="候補から選ぶ">▼</button></span></label>
     </div>
   </div>
   <div class="grc2" id="gGChips"><span class="gch" data-t="駅へ団体予約票送付済">駅へ団体予約票送付済</span><span class="gch" data-t="貸切台帳記載済">貸切台帳記載済</span></div>
@@ -905,7 +905,7 @@ function garoon(px){
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+[v('GRp').trim()?_sama(v('GRp')):'',v('GTel').trim()?'TEL '+v('GTel').trim():''].filter(Boolean).join('　'));
   if(px==='g'&&GD){var d=GD;
     L.push('【種　別】　'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk'));
-    NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 ご本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
+    NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 障がい者本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
     if(document.querySelector('#gNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');
   }
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');NIN.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');}
@@ -936,7 +936,7 @@ function garoon(px){
     var LB=function(t){while(t.length<4)t+='　';return GIND+'　'+t+'　';},bd=[];
     if(d.adN>0)bd.push(LB('大人')+YEN(d.pa)+'×'+d.adN+'名＝'+YEN(d.rawA));if(d.chN>0)bd.push(LB('小児')+YEN(d.pc)+'×'+d.chN+'名＝'+YEN(d.rawC));
     if(d.adj>0)bd.push(LB('端数')+YEN(d.adj));
-    if(d.aS>0){var q=d.sp,sl=[];if(q.adD)sl.push('ご本人（大人）'+YEN(q.ua)+'×'+q.adD+'名＝'+YEN(q.ua*q.adD));if(q.chD)sl.push('ご本人（小児）'+YEN(q.uc)+'×'+q.chD+'名＝'+YEN(q.uc*q.chD));if(q.kgAdU)sl.push('介護者（大人）'+YEN(q.ua)+'×'+q.kgAdU+'名＝'+YEN(q.ua*q.kgAdU));if(q.kgChU)sl.push('介護者（小児）'+YEN(q.uc)+'×'+q.kgChU+'名＝'+YEN(q.uc*q.kgChU));
+    if(d.aS>0){var q=d.sp,sl=[];if(q.adD)sl.push('障がい者本人（大人）'+YEN(q.ua)+'×'+q.adD+'名＝'+YEN(q.ua*q.adD));if(q.chD)sl.push('障がい者本人（小児）'+YEN(q.uc)+'×'+q.chD+'名＝'+YEN(q.uc*q.chD));if(q.kgAdU)sl.push('介護者（大人）'+YEN(q.ua)+'×'+q.kgAdU+'名＝'+YEN(q.ua*q.kgAdU));if(q.kgChU)sl.push('介護者（小児）'+YEN(q.uc)+'×'+q.kgChU+'名＝'+YEN(q.uc*q.kgChU));
       sl.forEach(function(x,i){bd.push((i===0?LB('障がい者'):GIND+'　'+'　　　　'+'　')+x);});if(sl.length>1)bd.push(GIND+'　'+'　　　　'+'　'+'（障がい者 計'+YEN(d.aS)+'）');}
     if(bd.length)L.push(bd.join('\n'));
     if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'※人数変更の場合は金額変更あり'); /* 「人数は変更の可能性あり」を押した時だけ（2026-12-01） */
@@ -956,11 +956,11 @@ function garoon(px){
       if(rv==='領収書は1枚で')rt='1枚（'+YEN(d.TT)+'）';
       else if(rv==='大人・小児で別々（2枚・端数は大人に含める）'){if(d.aA>0)P.push('大人'+YEN(d.aA)+hs(true));if(d.aC>0)P.push('小児'+YEN(d.aC)+hs(false));
         rt=P.length?P.length+'枚（'+P.join('／')+'）'+(d.aS>0?'＋障がい者分'+YEN(d.aS)+'の扱いは未定':''):(d.aS>0?'1枚（障がい者分'+YEN(d.aS)+'のみ）':rv);}
-      else if(rv==='大人・小児・障がい者で別々（3枚・障がい者分＝ご本人＋介護者・端数は大人に含める）'){if(d.aA>0)P.push('大人'+YEN(d.aA)+hs(true));if(d.aC>0)P.push('小児'+YEN(d.aC)+hs(false));
-        if(d.aS>0){var sx=[];if(hn>0)sx.push('ご本人'+YEN(hn));if(kA+kC>0)sx.push('介護者'+YEN(kA+kC));P.push('障がい者'+YEN(d.aS)+(sx.length>1?'（'+sx.join('・')+'）':''));}
+      else if(rv==='大人・小児・障がい者で別々（3枚・障がい者分＝障がい者本人＋介護者・端数は大人に含める）'){if(d.aA>0)P.push('大人'+YEN(d.aA)+hs(true));if(d.aC>0)P.push('小児'+YEN(d.aC)+hs(false));
+        if(d.aS>0){var sx=[];if(hn>0)sx.push('障がい者本人'+YEN(hn));if(kA+kC>0)sx.push('介護者'+YEN(kA+kC));P.push('障がい者'+YEN(d.aS)+(sx.length>1?'（'+sx.join('・')+'）':''));}
         rt=P.length+'枚（'+P.join('／')+'）';}
-      else if(rv==='大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'){var hz=function(isA,k){var t=[];if(d.adj>0&&((d.adA>0)===isA))t.push('端数'+YEN(d.adj));if(k>0)t.push('介護者分'+YEN(k));return t.length?'（'+t.join('・')+'含む）':'';};if(d.aA+kA>0)P.push('大人'+YEN(d.aA+kA)+hz(true,kA));if(d.aC+kC>0)P.push('小児'+YEN(d.aC+kC)+hz(false,kC));
-        if(hn>0)P.push('障がい者ご本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
+      else if(rv==='大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'){var hz=function(isA,k){var t=[];if(d.adj>0&&((d.adA>0)===isA))t.push('端数'+YEN(d.adj));if(k>0)t.push('介護者分'+YEN(k));return t.length?'（'+t.join('・')+'含む）':'';};if(d.aA+kA>0)P.push('大人'+YEN(d.aA+kA)+hz(true,kA));if(d.aC+kC>0)P.push('小児'+YEN(d.aC+kC)+hz(false,kC));
+        if(hn>0)P.push('障がい者本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
         rt=P.length+'枚（'+P.join('／')+'）';}}
     if(/^0枚/.test(rt))rt=rv; /* 金額が1つも無い時は選んだ文言のまま */
     L.push('【領収書】　'+rt);}
@@ -978,7 +978,7 @@ function garoon(px){
   if(_fv('GCnt'))_it.push({g:/未定|検討中/.test(_fv('GCnt'))?'検討中・未定':'連絡',dataset:{t:_fv('GCnt')}});
   _it.concat(Array.from(document.querySelectorAll('#'+px+'GChips .gch.on'))).forEach(function(e){var t=e.dataset.t;
     if(t==='領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）'&&px==='g'&&GD&&GD.sp){var q=GD.sp,kA=q.kgAdU*q.ua,kC=q.kgChU*q.uc,hn=q.adD*q.ua+q.chD*q.uc; /* 3枚の内訳金額も入れる（領収書の書き方3と同じ計算） */
-      var p3=[];if(GD.aA+kA>0)p3.push('大人'+YEN(GD.aA+kA)+(kA>0?'（介護者分'+YEN(kA)+'含む）':''));if(GD.aC+kC>0)p3.push('小児'+YEN(GD.aC+kC)+(kC>0?'（介護者分'+YEN(kC)+'含む）':''));if(hn>0)p3.push('障がい者ご本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
+      var p3=[];if(GD.aA+kA>0)p3.push('大人'+YEN(GD.aA+kA)+(kA>0?'（介護者分'+YEN(kA)+'含む）':''));if(GD.aC+kC>0)p3.push('小児'+YEN(GD.aC+kC)+(kC>0?'（介護者分'+YEN(kC)+'含む）':''));if(hn>0)p3.push('障がい者本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
       if(kA>0)t=p3.length+'枚（'+p3.join('／')+'）';}
     var g=e.g?e.g:/領収書|端数/.test(e.dataset.t)?'領収書':/検討中|未定/.test(t)?'検討中・未定':/済$/.test(t)?'処理済':'連絡';CG[g].push(t);});
   ['連絡','検討中・未定','領収書'].forEach(function(g){if(CG[g].length)BL.push(g+'：'+CG[g].join('／'));});
@@ -1008,7 +1008,7 @@ function loadDraft(){var o=null;try{o=JSON.parse(localStorage.getItem(SKEY)||'nu
   ['g','k'].forEach(function(px){var on=(o.c&&o.c[px])||[];document.querySelectorAll('#'+px+'GChips .gch, #'+px+'GKari .gch, #'+px+'Nchg .gch').forEach(function(e){e.classList.toggle('on',on.indexOf(e.dataset.t)>=0);});
     /* 旧版で押していたチップ→新しいプルダウン欄へ移す（2026-12-01） */
     var mv=function(id,L){var el=document.getElementById(px+id);if(!el||el.value)return;for(var q=0;q<L.length;q++)if(on.indexOf(L[q])>=0){el.value=L[q];return;}};
-    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり','人数は未定（概数）']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);var re=document.getElementById(px+'GRcpt');if(re){var MP={'大人・小児の領収書は別々':'大人・小児で別々（2枚・端数は大人に含める）','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）':'大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'};if(MP[re.value])re.value=MP[re.value];} /* 旧文言→新しい並び（2026-12-01） */});
+    mv('GCnt',['当日乗車前に最終人数連絡あり','後日、人数確定後に連絡あり','人数は未定（概数）']);var ce=document.getElementById(px+'GCnt');if(ce&&ce.value==='当日乗車前に最終人数連絡あり')ce.value='当日、乗車前に最終人数の連絡あり'; /* 旧文言→新文言（2026-12-01） */mv('GRcpt',['領収書は1枚で','大人・小児の領収書は別々','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）']);var re=document.getElementById(px+'GRcpt');if(re){var MP={'大人・小児・障がい者で別々（3枚・障がい者分＝ご本人＋介護者・端数は大人に含める）':'大人・小児・障がい者で別々（3枚・障がい者分＝障がい者本人＋介護者・端数は大人に含める）','大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）':'大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）','大人・小児の領収書は別々':'大人・小児で別々（2枚・端数は大人に含める）','領収書は3枚（介護者の大人分は大人に含める・障がい者ご本人は別）':'大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）'};if(MP[re.value])re.value=MP[re.value];} /* 旧文言→新しい並び（2026-12-01） */});
   var rk=document.getElementById('gGRk');if(rk&&(rk.value==='混乗'||rk.value==='貸切'))rk.value+='団体'; /* 旧表記→混乗団体／貸切団体（2026-12-01） */
   _restoring=false; sw();}
 ['g','k'].forEach(function(px){
@@ -1267,7 +1267,7 @@ window._telFmt=fmt;window._telLive=live;})();</script>
 <script>/* 「領収書の書き方」1・2・3をタップ→ガルーン欄の領収書プルダウンへ反映（2026-12-01 ユーザー提案）。
    2は障がい者がいる時＝大人・小児・障がい者で3枚、いない時＝大人・小児で2枚。もう一度タップで取り消し。逆にプルダウンを選ぶとカードに印 */
 (function(){var box=document.getElementById('gRcards'),f=document.getElementById('gGRcpt');if(!box||!f)return;
-var O1='領収書は1枚で',O2='大人・小児で別々（2枚・端数は大人に含める）',O3='大人・小児・障がい者で別々（3枚・障がい者分＝ご本人＋介護者・端数は大人に含める）',O4='大人・小児・障がい者ご本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）';
+var O1='領収書は1枚で',O2='大人・小児で別々（2枚・端数は大人に含める）',O3='大人・小児・障がい者で別々（3枚・障がい者分＝障がい者本人＋介護者・端数は大人に含める）',O4='大人・小児・障がい者本人で別々（3枚・介護者の大人分は大人に含める・端数は大人に含める）';
 function hasSp(){return !!document.querySelector('#gRB .gc.sp');}
 function sync(){var v=f.value,n=v===O1?'1':(v===O2||v===O3)?'2':v===O4?'3':'';box.querySelectorAll('.rc').forEach(function(c){c.classList.toggle('sel',c.dataset.n===n);});}
 box.addEventListener('click',function(e){var c=e.target.closest('.rc');if(!c)return;var n=c.dataset.n,

@@ -1451,5 +1451,14 @@ setTimeout(function(){if(!window.jkKRun)return;var mk=function(id,v){var e=$(id)
 var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：往路の発車を入れると到着（四条大宮⇔嵐山22分）、復路の発車（到着＋留置時間）、復路の到着が入ります。前の時刻・留置・行程を変えると、後ろの時刻は計算し直します。';
 var w=$('kGBxadd')||null;var anchor=$('kGWarn');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(tag,anchor);})();</script>
 <style>.kautonote{grid-column:1 / -1;font-size:10.5px;color:#78909c;margin:-2px 0 2px}</style>
+<style>/* iPhone：車両指定の欄は画面幅いっぱい＋入りきらない時は下に全文（2026-12-03 ユーザー指摘） */
+@media(max-width:520px){.pmlb .cmb{max-width:none}.pmlb .cmb input{font-size:12.5px}}
+.pmfull{font-size:11.5px;font-weight:700;color:#5d3a5d;margin-top:3px;line-height:1.35;word-break:break-all}
+</style>
+<script>(function(){var f=document.getElementById('kGPmCar');if(!f)return;var d=document.createElement('div');d.className='pmfull';d.hidden=true;
+var lb=f.closest('label');(lb||f).insertAdjacentElement('afterend',d);
+function upd(){var over=f.value&&f.scrollWidth>f.clientWidth+1;d.hidden=!over;d.textContent=over?f.value:'';}
+['input','change'].forEach(function(e){f.addEventListener(e,upd);});window.addEventListener('resize',upd);
+new MutationObserver(function(){setTimeout(upd,0);}).observe(document.getElementById('kPmBox'),{attributes:true,attributeFilter:['style']});setTimeout(upd,300);})();</script>
 </body>
 </html>

@@ -859,7 +859,7 @@ function render(){
     /* 説明を分かりやすく（2026-12-03 ユーザー指摘「2本？分かりにくい」）＝片道1回あたりの料金×両数×走る回数、回数の内訳は行き・帰り */
     var _GK=['','行き1回','行き1回＋帰り1回','行き2回＋帰り1回','行き2回＋帰り2回'][st.kKt];
     /* 2026-12-03 ユーザー案＝「往復1両 25,000円（片道1回 12,500円）× 2両」 */
-    document.getElementById('kFB').innerHTML=KTL+'1両 '+YEN(12500*r2.trips)+'<span class="s">（片道1回 12,500円）</span> × '+st.kRy+'両<br><span class="s">（'+KTL+'＝四条大宮〜嵐山を'+_GK+'）</span>';
+    document.getElementById('kFB').innerHTML=KTL+'1両 '+YEN(12500*r2.trips)+(r2.trips>1?'<span class="s">（片道1回 12,500円）</span>':'')+' × '+st.kRy+'両<br><span class="s">（'+KTL+'＝四条大宮〜嵐山を'+_GK+'）</span>';
     document.getElementById('kAB').textContent=YEN(r2.base);
     document.getElementById('kBK').style.display=r2.kaiso>0?'':'none';
     document.getElementById('kFK').innerHTML='回送1両 12,500円<span class="s">（片道1回分）</span> × '+st.kRy+'両<br><span class="s">（'+KTL+'は終点で終わるため、電車を出発駅へ戻す回送の車両も片道1回分をいただきます）</span>';

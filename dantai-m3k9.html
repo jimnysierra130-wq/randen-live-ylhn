@@ -1527,5 +1527,32 @@ fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).the
 #gcalbody .gdy .km{position:static!important;display:block;font-size:10px!important;margin:1px 0 0!important;vertical-align:baseline!important;letter-spacing:0;line-height:1}
 @media(max-width:520px){#gcalbody .gdy{min-height:44px}#gcalbody .gdy .km{font-size:12px!important}}
 </style>
+<style>/* 貸切の入力ボタンに金額を表示＝入力しながらお客様へ説明できるように（2026-12-03 ユーザー指示）。紫＝お客様への説明欄と同じ色 */
+#pgK #kRy .seg,#pgK #kKt .seg,#pgK #kRc .seg,#pgK #kOp .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.kpr{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#7a3e7a;background:#f6edf6;border-radius:4px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpr.z{color:#2e7d32;background:#e8f5e9}
+.seg.on .kpr{color:#fff;background:rgba(255,255,255,.22)}
+.kpr2{display:block;font-size:10px;font-weight:600;color:#78909c;white-space:nowrap}
+.seg.on .kpr2{color:#fff;opacity:.9}
+@media(max-width:430px){.kpr{font-size:10px;padding:0 2px}.kpr2{font-size:9px}}
+</style>
+<script>(function(){var Y=function(v){return v.toLocaleString('ja-JP')+'円';};
+function on(id){var o=document.querySelector('#'+id+' .seg.on');return o?o.dataset.v:null;}
+function put(seg,t,z,t2){if(!seg)return;var b=seg.querySelector('.kpr');if(!b){b=document.createElement('span');b.className='kpr';seg.appendChild(b);}b.textContent=t;b.classList.toggle('z',!!z);
+  var c=seg.querySelector('.kpr2');if(t2){if(!c){c=document.createElement('span');c.className='kpr2';seg.appendChild(c);}c.textContent=t2;}else if(c)c.remove();}
+function q(id,v){return document.querySelector('#'+id+' .seg[data-v="'+v+'"]');}
+function paint(){var ry=+(on('kRy')||1);
+  /* 両数＝片道1本あたりの基本料金 */
+  [1,2].forEach(function(r){put(q('kRy',r),Y(12500*r),0,'片道1本');});
+  /* 行程＝車両の料金（基本＋回送）と1人あたりの運賃（細則 別表1） */
+  [1,2,3,4].forEach(function(k){var tr=k,car=ry*12500*tr+(tr%2?ry*12500:0),u=[0,130,260,390,520][k];put(q('kKt',k),Y(car),0,'＋'+u+'円/人');});
+  /* 留置 */
+  put(q('kRc',0),'無料',1);put(q('kRc',2),'＋'+Y(6000));put(q('kRc',3),'＋'+Y(12000));
+  /* オプション（音響はガイド電車に含む） */
+  var gd=on('kOp')!==null&&!!document.querySelector('#kOp .seg[data-v="gd"].on');
+  put(q('kOp','on'),gd?'ガイドに込み':'＋'+Y(3000),gd);put(q('kOp','hm'),'＋'+Y(25000));put(q('kOp','gd'),'＋'+Y(6000));put(q('kOp','pm'),'＋'+Y(35000));}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#pgK'))setTimeout(paint,0);},true);
+document.addEventListener('click',function(){setTimeout(paint,30);});
+window.addEventListener('load',function(){setTimeout(paint,300);});paint();})();</script>
 </body>
 </html>

@@ -981,7 +981,7 @@ function garoon(px){
   if(px==='k'&&KD){var k2=KD,ko=[];
     if(k2.ktn>=2)ko.push('嵐山留置'+(k2.rc===2?'60分':k2.rc===3?'90分':'30分')); /* 往復以上は指定が無くても30分と書く（2026-12-03 ユーザー指示） */else if(k2.rc===2||k2.rc===3)ko.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
     if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm){var _pc=(document.getElementById('kGPmCar')||{value:''}).value.trim();ko.push('プレミアム（車両指定'+(_pc&&_pc!=='指定なし'?'：'+_pc:'')+'）');}
-    if(ko.length)BL.push('貸切の内容：'+ko.join('／'));}
+    if(ko.length)BL.push('貸切の内容：'+ko.join('\n'+GIND+'　　　　　　　')); /* 2026-12-04 ユーザー指示＝縦に1項目1行（「貸切の内容：」の後ろにそろえる） */}
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
   /* 人数の連絡・領収書はプルダウン欄から（2026-12-01 ユーザー指示＝チップから移行） */
   var _it=[],_fv=function(id){var e=document.getElementById(px+id);return e?e.value.trim():'';};

@@ -856,10 +856,12 @@ function render(){
     var KTL=['','片道','往復','1.5往復','2往復'][st.kKt];
     document.getElementById('kSum').textContent=YEN(r2.sum);
     document.getElementById('kMsg').innerHTML=[(nn>90*st.kRy)?(st.kRy===1?'※1両の最大乗車数は90名＝91名以上は2両連結を案内':'※2両連結でも最大乗車数180名を超えています（運輸課に相談）'):'',(st.kOp.on&&st.kOp.gd)?'※音響はガイド電車に含まれるため加算していません':''].filter(Boolean).join('<br>');
-    document.getElementById('kFB').innerHTML='12,500円 × '+st.kRy+'両 × '+r2.trips+'本<br><span class="s">（'+KTL+'＝四条大宮〜嵐山を'+r2.trips+'本）</span>';
+    /* 説明を分かりやすく（2026-12-03 ユーザー指摘「2本？分かりにくい」）＝片道1回あたりの料金×両数×走る回数、回数の内訳は行き・帰り */
+    var _GK=['','行き1回','行き1回＋帰り1回','行き2回＋帰り1回','行き2回＋帰り2回'][st.kKt];
+    document.getElementById('kFB').innerHTML='片道1回 12,500円 × '+st.kRy+'両 × '+r2.trips+'回<br><span class="s">（'+KTL+'＝四条大宮〜嵐山を'+_GK+'）</span>';
     document.getElementById('kAB').textContent=YEN(r2.base);
     document.getElementById('kBK').style.display=r2.kaiso>0?'':'none';
-    document.getElementById('kFK').innerHTML='12,500円 × '+st.kRy+'両<br><span class="s">（'+KTL+'は電車が出発駅へ戻らないため回送分を加算）</span>';
+    document.getElementById('kFK').innerHTML='12,500円 × '+st.kRy+'両<br><span class="s">（'+KTL+'は終点で終わるため、電車を出発駅へ戻す回送1回分）</span>';
     document.getElementById('kAK').textContent=YEN(r2.kaiso);
     document.getElementById('kFF').innerHTML=YEN(r2.unit)+'（'+KTL+'）× '+nn+'名';
     document.getElementById('kAF').textContent=YEN(r2.fare);

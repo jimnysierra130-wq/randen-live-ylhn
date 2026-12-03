@@ -1438,13 +1438,13 @@ var tm=function(t){var m=/^(\d{1,2}):(\d\d)$/.exec((t||'').trim());return m?(+m[
 function setA(id,v){var e=$(id);if(!e)return;if(e.value&&e.dataset.auto!=='1')return; /* 手入力は残す */
   if(v===null){if(e.dataset.auto==='1'){busy=true;e.value='';e.dataset.auto='';e.dataset.av='';e.dispatchEvent(new Event('input',{bubbles:true}));busy=false;}return;}
   var s=hh(v);if(e.value===s){e.dataset.auto='1';e.dataset.av=s;return;}busy=true;e.value=s;e.dataset.auto='1';e.dataset.av=s;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));busy=false;}
-var C10=function(v){return Math.ceil(v/10)*10;},DEP=8; /* 2026-12-03 ユーザー指定：貸切は書いた時刻の8分後に発車（四条大宮・嵐山とも通常08分発。途中駅も同じ扱い）。書く時刻は乗車時間を含めて10分単位＝計算結果は10分に切り上げ */
+var C10=function(v){return Math.ceil(v/10)*10;},DEP=8; /* 2026-12-03 運転指令書（no.52・55・56・60）に合わせ再訂正：発車は○8分・着＝発車＋24分の実時刻（○2分）・復路発＝着＋留置の後の最初の○8分（書く時刻はその8分前＝10分単位）。以下は当初の記述→ */ /* 2026-12-03 ユーザー指定：貸切は書いた時刻の8分後に発車（四条大宮・嵐山とも通常08分発。途中駅も同じ扱い）。書く時刻は乗車時間を含めて10分単位＝計算結果は10分に切り上げ */
 function ryu(){var o=document.querySelector('#kRc .seg.on');var v=o?+o.dataset.v:0;return v===3?90:v===2?60:30;}
 function run(){if(!window.jkKRun)return;
-  var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);setA('kGA4',(a3!==null&&ra)?C10(a3+DEP+ra):null);
+  var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);setA('kGA4',(a3!==null&&ra)?a3+DEP+ra:null);
   var kt=document.querySelector('#kKt .seg.on'),one=!kt||kt.dataset.v==='1'; /* 片道は復路なし＝自動で入れた復路は消す */
-  var a4=tm($('kGA4').value);setA('kGB3',(!one&&a4!==null)?C10(a4+ryu()):null);
-  var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);setA('kGB4',(b3!==null&&rb)?C10(b3+DEP+rb):null);}
+  var a4=tm($('kGA4').value);setA('kGB3',(!one&&a4!==null)?C10(a4+ryu()-DEP):null);
+  var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);setA('kGB4',(b3!==null&&rb)?b3+DEP+rb:null);}
 ['kGA1','kGA2','kGA3','kGA4','kGB1','kGB2','kGB3','kGB4'].forEach(function(id){var e=$(id);if(!e)return;
   var h=function(){if(busy)return;if(/[34]$/.test(id)&&e.value!==e.dataset.av){e.dataset.auto='';e.dataset.av='';} /* 自動で入れた値と違う＝手で直した */
     force(DOWN[id]);setTimeout(run,0);};
@@ -1452,16 +1452,16 @@ function run(){if(!window.jkKRun)return;
 ['kRc','kKt'].forEach(function(i){var x=$(i);if(x)x.addEventListener('click',function(){force(DOWN[i]);setTimeout(run,0);});});
 /* 保存から戻した時刻も、計算どおりの値なら「自動」とみなす（翌日開いて発車を変えても追従するように） */
 setTimeout(function(){if(!window.jkKRun)return;var mk=function(id,v){var e=$(id);if(e&&v!==null&&e.value===hh(v)){e.dataset.auto='1';e.dataset.av=e.value;}};
-  var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);if(a3!==null&&ra)mk('kGA4',C10(a3+DEP+ra));
-  var a4=tm($('kGA4').value);if(a4!==null)mk('kGB3',C10(a4+ryu()));
-  var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);if(b3!==null&&rb)mk('kGB4',C10(b3+DEP+rb));
+  var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);if(a3!==null&&ra)mk('kGA4',a3+DEP+ra);
+  var a4=tm($('kGA4').value);if(a4!==null)mk('kGB3',C10(a4+ryu()-DEP));
+  var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);if(b3!==null&&rb)mk('kGB4',b3+DEP+rb);
   /* 2026-12-03 計算式変更前の保存値（①発＋22分 ②08分発＋22分を10分切上げ）も自動扱いにして、今の式（08分発＋24分を10分切上げ）で入れ直す */
-  var OLD=function(t0,r22){return [hh(t0+r22),hh(C10(t0+DEP+r22))];},old=false,oa=false;
+  var OLD=function(t0,r22,r24){return [hh(t0+r22),hh(C10(t0+DEP+r22)),hh(C10(t0+DEP+r24))];},old=false,oa=false;
   var ra0=jkKRun($('kGA1').value,$('kGA2').value,22),rb0=jkKRun($('kGB1').value,$('kGB2').value,22);
-  if(a3!==null&&ra0&&OLD(a3,ra0).indexOf($('kGA4').value)>=0&&$('kGA4').value!==hh(C10(a3+DEP+ra))){$('kGA4').dataset.auto='1';old=oa=true;}
-  if(b3!==null&&rb0&&OLD(b3,rb0).indexOf($('kGB4').value)>=0&&$('kGB4').value!==hh(C10(b3+DEP+rb))){$('kGB4').dataset.auto='1';old=true;}
+  if(a3!==null&&ra0&&ra&&OLD(a3,ra0,ra).indexOf($('kGA4').value)>=0&&$('kGA4').value!==hh(a3+DEP+ra)){$('kGA4').dataset.auto='1';old=oa=true;}
+  if(b3!==null&&rb0&&rb&&OLD(b3,rb0,rb).indexOf($('kGB4').value)>=0&&$('kGB4').value!==hh(b3+DEP+rb)){$('kGB4').dataset.auto='1';old=true;}
   if(old){if(oa)force(['kGB3','kGB4']);run();}},400); /* 往路着が旧式だった時だけ後ろも計算し直す */
-var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：書く時刻は乗車時間を含めて10分単位（電車は8分後の08分発）。往路の発車を入れると到着（08分発＋24分を10分に切り上げ）、復路の発車（到着＋留置時間）、復路の到着が入ります。前の時刻・留置・行程を変えると、後ろの時刻は計算し直します。';
+var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：書く時刻は乗車時間を含めて10分単位（電車は8分後の08分発）。往路の発車を入れると到着（08分発＋24分＝運転指令書どおりの時刻）、復路の発車（到着＋留置時間の後の08分発に乗る10分単位の時刻）、復路の到着が入ります。前の時刻・留置・行程を変えると、後ろの時刻は計算し直します。';
 var w=$('kGBxadd')||null;var anchor=$('kGWarn');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(tag,anchor);})();</script>
 <style>.kautonote{grid-column:1 / -1;font-size:10.5px;color:#78909c;margin:-2px 0 2px}</style>
 <style>/* iPhone：車両指定の欄は画面幅いっぱい＋入りきらない時は下に全文（2026-12-03 ユーザー指摘） */

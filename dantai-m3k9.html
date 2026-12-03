@@ -485,7 +485,7 @@ body{-webkit-text-size-adjust:100%;}
 <div class="card">
   <button type="button" class="calcrst" data-px="k">リセット</button>
   <div class="k3row">
-    <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span></div>
+    <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span><div class="ktmtop"><span class="ktml">発車</span><span class="cmb tmc"><input id="kTmTop" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp" id="kTmTopB" aria-label="発車時刻を選ぶ">▼</button></span></div><div class="ktmsum" id="kTmSum"></div></div>
     <div class="k3c"><div class="lbl">乗車人数</div><div class="numrow k3n"><button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div></div>
     <div class="k3c"><div class="lbl">両　数</div><div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div></div>
   </div>
@@ -1562,5 +1562,26 @@ function paint(){var ry=+(on('kRy')||1);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#pgK'))setTimeout(paint,0);},true);
 document.addEventListener('click',function(){setTimeout(paint,30);});
 window.addEventListener('load',function(){setTimeout(paint,300);});paint();})();</script>
+<style>/* 貸切の入力欄に往路の発車時刻（ガルーンの往路発と連動）＝2026-12-03 ユーザー指示 */
+.ktmtop{display:flex;align-items:center;gap:5px;margin-top:4px}
+.ktml{font-size:12px;font-weight:700;color:#455a64;white-space:nowrap}
+.ktmtop .cmb{flex:1;min-width:0}
+.ktmtop input{width:100%;min-width:0}
+.ktmsum{font-size:11px;color:#7a3e7a;font-weight:700;margin-top:2px;line-height:1.3;font-variant-numeric:tabular-nums}
+.ktmsum:empty{display:none}
+</style>
+<script>(function(){var $=function(i){return document.getElementById(i);};var T=$('kTmTop'),G=$('kGA3'),B=$('kTmTopB');if(!T||!G)return;var lock=false;
+function fire(e){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}
+function sum(){var a4=$('kGA4').value,b3=$('kGB3').value,b4=$('kGB4').value,s2=$('kGA2').value,s1=$('kGA1').value,t='';
+  if(G.value&&a4){t='→ '+s2+' '+a4+'着';if(b3)t+='／復路 '+b3+'発'+(b4?'→'+s1+' '+b4+'着':'');}
+  $('kTmSum').textContent=t;}
+function fromG(){if(lock)return;if(T.value!==G.value)T.value=G.value;setTimeout(sum,30);}
+['kGA1','kGA2','kGA3','kGA4','kGB3','kGB4'].forEach(function(i){var e=$(i);if(e){e.addEventListener('input',fromG);e.addEventListener('change',fromG);}});
+T.addEventListener('input',function(){var v=T.value;if(/^\d{1,2}:\d{2}$/.test(v)||v===''){lock=true;G.value=v;fire(G);lock=false;setTimeout(sum,30);}});
+T.addEventListener('change',function(){var v=T.value.trim(),m=/^(\d{1,2}):?(\d{2})$/.exec(v);if(m){v=('0'+m[1]).slice(-2)+':'+m[2];T.value=v;}lock=true;G.value=v;fire(G);lock=false;setTimeout(sum,30);});
+/* ▼＝ガルーン欄の往路発の時刻ピッカーを開く（選んだ値は往路発→ここへ反映） */
+B.addEventListener('click',function(){var b=document.querySelector('.tmb[data-for="kGA3"]');if(b)b.click();});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#kRc,#kKt,.calcrst'))setTimeout(function(){fromG();},120);});
+window.addEventListener('load',function(){setTimeout(fromG,500);});setTimeout(fromG,600);})();</script>
 </body>
 </html>

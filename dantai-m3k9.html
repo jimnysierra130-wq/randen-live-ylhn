@@ -909,7 +909,7 @@ function garoon(px){
   /* 並び＝乗車日→団体名→代表者→種別→乗車区間→人数→運賃(料金)→支払方法→備考（2026-12-01 ユーザー指定で区間と人数を入替） */
   var NIN=[];
   /* 書き出し（2026-11-29 ユーザー指示）：団体タブ＝団体／貸切タブ＝貸切 */
-  L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の予約が入りました。');L.push('');
+  var _kari=!!document.querySelector('#'+px+'GKari .gch.on');L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の'+(_kari?'仮予約':'予約')+'が入りました。'); /* 2026-12-04 仮予約のボタンを押した時は書き出しも「仮予約」 */L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
   L.push('【団体名】　'+_sama((v('GNm').trim()+' '+((document.getElementById(px+'GGrd')||{value:''}).value.trim())).trim())); /* 学校名＋学年（2026-12-02 欄を2つに分割） */
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+[v('GRp').trim()?_sama(v('GRp')):'',v('GTel').trim()?'TEL '+v('GTel').trim():''].filter(Boolean).join('　'));
@@ -1001,7 +1001,7 @@ function garoon(px){
   if(CG['処理済'].length)BL.push(CG['処理済'].join('／')); /* 「処理済：」の見出しは付けない（2026-12-01 ユーザー指示） */
   if(BL.length)L.push('【備　考】　・'+BL.join('\n'+GIND+'・'));
   /* 仮予約の旨＝備考の下に独立した1行で（2026-11-29 ユーザー指示） */
-  var kr=document.querySelector('#'+px+'GKari .gch.on');if(kr)L.push(kr.dataset.t+'。');
+  var kr=document.querySelector('#'+px+'GKari .gch.on');if(kr){L.push('');L.push('★お客様には仮予約ということをお伝えし、');L.push('　後日確定の連絡をしますとお伝えしております。');} /* 2026-12-04 ユーザー指示＝バランスよく：1行空けて2行に分け、★でそろえる */
   var go=document.getElementById(px+'GOut'); go.value=L.join('\n'); go.style.height='auto'; go.style.height=(go.scrollHeight+4)+'px';
   saveDraft();
 }

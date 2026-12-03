@@ -1154,11 +1154,11 @@ function route(dia,A,B){var d=direct(dia,A,B);if(d.length||A===KX||B===KX)return
   var l1=direct(dia,A,KX),l2=direct(dia,KX,B),o=[];
   l1.forEach(function(x){for(var k=0;k<l2.length;k++){if(l2[k].dep>=x.arr+XFER){o.push({dep:x.dep,arr:l2[k].arr,ka:x.arr,kd:l2[k].dep});break;}}});return o;}
 function tmin(t){var m=/^(\d\d):(\d\d)$/.exec(t||'');if(!m)return -1;var v=+m[1]*60+(+m[2]);return v<240?v+1440:v;} /* 比較用（0〜3時台は翌日扱い） */
-/* 貸切の所要時間（2026-12-03 ユーザー指定：四条大宮⇔嵐山＝22分ダイヤ）。途中駅は通常ダイヤの所要時間の比で按分。嵐山本線（四条大宮〜嵐山）の駅どうしだけ */
-window.jkKRun=function(a,b){var A=sidx(a),B=sidx(b),Z=JK.S.indexOf('嵐山'),S0=JK.S.indexOf('四条大宮');if(A<0||B<0||A===B||A>Z||B>Z)return null;
-  if((A===S0&&B===Z)||(A===Z&&B===S0))return 22;
+/* 貸切の所要時間（2026-12-03 ユーザー指定：四条大宮⇔嵐山＝24分ダイヤ。当初22分→同日24分に訂正）。途中駅は通常ダイヤの所要時間の比で按分。嵐山本線（四条大宮〜嵐山）の駅どうしだけ */
+window.jkKRun=function(a,b,FULL){FULL=FULL||24;var A=sidx(a),B=sidx(b),Z=JK.S.indexOf('嵐山'),S0=JK.S.indexOf('四条大宮');if(A<0||B<0||A===B||A>Z||B>Z)return null;
+  if((A===S0&&B===Z)||(A===Z&&B===S0))return FULL;
   var med=function(x,y){var r=direct('平日',x,y).map(function(t){return t.arr-t.dep;}).sort(function(p,q){return p-q;});return r.length?r[Math.floor(r.length/2)]:null;};
-  var m=med(A,B),f=A<B?med(S0,Z):med(Z,S0);if(!m||!f)return null;return Math.max(1,Math.round(22*m/f));};
+  var m=med(A,B),f=A<B?med(S0,Z):med(Z,S0);if(!m||!f)return null;return Math.max(1,Math.round(FULL*m/f));};
 function hm(v){v=v%1440;return ('0'+Math.floor(v/60)).slice(-2)+':'+('0'+v%60).slice(-2);}
 /* 祝日（内閣府の祝日法による計算。振替休日・国民の休日を含む） */
 function hol(y){var H={},f=function(m,d){H[m+'-'+d]=1;},nm=function(m,n){var d=new Date(y,m-1,1),w=d.getDay(),day=1+((8-w)%7)+7*(n-1);f(m,day);};
@@ -1428,7 +1428,7 @@ document.querySelectorAll('.pmb').forEach(function(b){b.addEventListener('click'
 </style>
 <style>.grtop .grgr{min-width:0}</style>
 <script>/* 貸切の時刻を自動で入れる（2026-12-03 ユーザー指示）
-   往路の発車を入れる→往路の到着＝発車＋所要時間（四条大宮⇔嵐山22分）。復路の発車＝往路の到着＋留置時間（なし/30分まで＝30分・60分・90分）。復路の到着＝復路の発車＋所要時間。
+   往路の発車を入れる→往路の到着＝発車＋所要時間（四条大宮⇔嵐山24分）。復路の発車＝往路の到着＋留置時間（なし/30分まで＝30分・60分・90分）。復路の到着＝復路の発車＋所要時間。
    手で直した欄はその後は自動で上書きしない（空欄にすると自動に戻る） */
 (function(){var $=function(id){return document.getElementById(id);};var busy=false;
 /* ある欄を変えたら、その後ろの時刻は手で直してあっても計算し直す（2026-12-03 ユーザー指摘「往路の発車を変えても変わらない」） */
@@ -1455,12 +1455,13 @@ setTimeout(function(){if(!window.jkKRun)return;var mk=function(id,v){var e=$(id)
   var a3=tm($('kGA3').value),ra=jkKRun($('kGA1').value,$('kGA2').value);if(a3!==null&&ra)mk('kGA4',C10(a3+DEP+ra));
   var a4=tm($('kGA4').value);if(a4!==null)mk('kGB3',C10(a4+ryu()));
   var b3=tm($('kGB3').value),rb=jkKRun($('kGB1').value,$('kGB2').value);if(b3!==null&&rb)mk('kGB4',C10(b3+DEP+rb));
-  /* 2026-12-03 計算式変更前（発＋22分・5分単位）の保存値も自動扱いにして新しい式で入れ直す */
-  var old=false;if(a3!==null&&ra&&$('kGA4').value===hh(a3+ra)){$('kGA4').dataset.auto='1';old=true;}
-  if(a3!==null&&ra&&$('kGA4').dataset.auto==='1'&&$('kGB3').value&&$('kGB3').value===hh(a3+ra+ryu())){$('kGB3').dataset.auto='1';old=true;}
-  if(b3!==null&&rb&&$('kGB4').value===hh(b3+rb)){$('kGB4').dataset.auto='1';old=true;}
-  if(old){if($('kGA4').dataset.auto==='1'&&a4!==null&&$('kGA4').value!==hh(C10(a3+DEP+ra)))force(['kGB3','kGB4']);run();}},400); /* 往路着が旧式だった時だけ後ろも計算し直す（手で直した復路発は残す） */
-var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：書く時刻は乗車時間を含めて10分単位（電車は8分後の08分発）。往路の発車を入れると到着（08分発＋22分を10分に切り上げ）、復路の発車（到着＋留置時間）、復路の到着が入ります。前の時刻・留置・行程を変えると、後ろの時刻は計算し直します。';
+  /* 2026-12-03 計算式変更前の保存値（①発＋22分 ②08分発＋22分を10分切上げ）も自動扱いにして、今の式（08分発＋24分を10分切上げ）で入れ直す */
+  var OLD=function(t0,r22){return [hh(t0+r22),hh(C10(t0+DEP+r22))];},old=false,oa=false;
+  var ra0=jkKRun($('kGA1').value,$('kGA2').value,22),rb0=jkKRun($('kGB1').value,$('kGB2').value,22);
+  if(a3!==null&&ra0&&OLD(a3,ra0).indexOf($('kGA4').value)>=0&&$('kGA4').value!==hh(C10(a3+DEP+ra))){$('kGA4').dataset.auto='1';old=oa=true;}
+  if(b3!==null&&rb0&&OLD(b3,rb0).indexOf($('kGB4').value)>=0&&$('kGB4').value!==hh(C10(b3+DEP+rb))){$('kGB4').dataset.auto='1';old=true;}
+  if(old){if(oa)force(['kGB3','kGB4']);run();}},400); /* 往路着が旧式だった時だけ後ろも計算し直す */
+var tag=document.createElement('div');tag.className='kautonote';tag.textContent='時刻の自動：書く時刻は乗車時間を含めて10分単位（電車は8分後の08分発）。往路の発車を入れると到着（08分発＋24分を10分に切り上げ）、復路の発車（到着＋留置時間）、復路の到着が入ります。前の時刻・留置・行程を変えると、後ろの時刻は計算し直します。';
 var w=$('kGBxadd')||null;var anchor=$('kGWarn');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(tag,anchor);})();</script>
 <style>.kautonote{grid-column:1 / -1;font-size:10.5px;color:#78909c;margin:-2px 0 2px}</style>
 <style>/* iPhone：車両指定の欄は画面幅いっぱい＋入りきらない時は下に全文（2026-12-03 ユーザー指摘） */

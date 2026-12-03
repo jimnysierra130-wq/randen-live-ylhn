@@ -861,8 +861,9 @@ function render(){
     document.getElementById('kAK').textContent=YEN(r2.kaiso);
     document.getElementById('kFF').innerHTML=YEN(r2.unit)+'（'+KTL+'）× '+nn+'名';
     document.getElementById('kAF').textContent=YEN(r2.fare);
-    document.getElementById('kBR').classList.toggle('off',r2.ryu===0);
-    document.getElementById('kFR').innerHTML=r2.ryu>0?'嵐山で '+(st.kRc===2?'31〜60分':'61〜90分')+' 留置':'なし（30分まで無料）';
+    /* 往復以上は留置時間を必ず表示（指定が無ければ30分）＝2026-12-03 ユーザー指示 */
+    document.getElementById('kBR').classList.toggle('off',r2.ryu===0&&st.kKt<2);
+    document.getElementById('kFR').innerHTML=st.kKt>=2?'嵐山で '+(st.kRc===2?'60分':st.kRc===3?'90分':'30分')+' 留置'+(r2.ryu>0?'<span class="s">（'+(st.kRc===2?'31〜60分':'61〜90分')+'）</span>':'<span class="s">（30分まで無料）</span>'):(r2.ryu>0?'嵐山で '+(st.kRc===2?'31〜60分':'61〜90分')+' 留置':'なし（30分まで無料）');
     document.getElementById('kAR').textContent=YEN(r2.ryu);
     var op=r2.optParts, ol=[];
     if(op.tb)ol.push('テーブル 3,000円 × '+tb+'台');
@@ -878,7 +879,7 @@ function render(){
     var kp=[{k:'kb',n:'基本料金',v:r2.base},{k:'kk',n:'回送料',v:r2.kaiso},{k:'kf',n:'運賃',v:r2.fare},{k:'kr',n:'留置料',v:r2.ryu},{k:'ko',n:'オプション',v:r2.opt}].filter(function(c){return c.v>0;});
     document.getElementById('kBar').innerHTML=kp.map(function(c){return '<div style="flex:'+c.v+';background:var(--'+c.k+');"></div>';}).join('');
     document.getElementById('kChips').innerHTML=kp.map(function(c){return '<span class="gc '+c.k+'">'+c.n+' '+YEN(c.v)+'</span>';}).join('');
-    KD={ry:st.kRy,nn:nn,kt:KTL,rc:st.kRc,r2:r2,tb:tb,op:st.kOp};
+    KD={ry:st.kRy,nn:nn,kt:KTL,ktn:st.kKt,rc:st.kRc,r2:r2,tb:tb,op:st.kOp};
     document.getElementById('kSumLine').innerHTML=kp.map(function(c){return '<span style="color:var(--'+c.k+'T)">'+c.v.toLocaleString('ja-JP')+'</span>';}).join(' ＋ ')+' ＝ <b>'+YEN(r2.sum)+'</b>';
   }
 }
@@ -970,7 +971,7 @@ function garoon(px){
   var rn=v('GRain').trim(), BL=[];
   if(rn)BL.push(/雨/.test(rn)?rn:'雨天の場合、'+rn); /* 「前日連絡あり」等には「雨天の場合、」を付ける（2026-11-29） */
   if(px==='k'&&KD){var k2=KD,ko=[];
-    if(k2.rc===2||k2.rc===3)ko.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
+    if(k2.ktn>=2)ko.push('嵐山留置'+(k2.rc===2?'60分':k2.rc===3?'90分':'30分')); /* 往復以上は指定が無くても30分と書く（2026-12-03 ユーザー指示） */else if(k2.rc===2||k2.rc===3)ko.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
     if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm){var _pc=(document.getElementById('kGPmCar')||{value:''}).value.trim();ko.push('プレミアム（車両指定'+(_pc&&_pc!=='指定なし'?'：'+_pc:'')+'）');}
     if(ko.length)BL.push('貸切の内容：'+ko.join('／'));}
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};

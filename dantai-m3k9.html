@@ -502,6 +502,7 @@ body{-webkit-text-size-adjust:100%;}
     <div class="seg" data-v="gd">ガイド電車</div><div class="seg" data-v="pm">プレミアム<span style="font-size:11px;">【車両指定】</span></div>
   </div>
   </div>
+  <div class="kry2note" id="kRyNote">2両（連結）の料金：<b>留置料・ガイド電車・音響・プレミアムは1両ごと（×2両）</b>／ヘッドマークは2両でも1件／テーブルは台数分</div>
   <div class="pmbox" id="kPmBox" style="display:none;">
     <label class="pmlb">プレミアムトレインの車両指定<span class="dtnote">（形式だけ・号車まで、どちらでも）</span>
     <span class="cmb"><input id="kGPmCar" placeholder="指定なし（選ぶか手で入力）"><button type="button" class="cmbp pmb" data-for="kGPmCar" aria-label="車両を選ぶ">▼</button></span></label>
@@ -653,8 +654,9 @@ function calcKashi(p){ // {ry, nn, kt:1-4, rc:0|2|3, gd, tb, on, hm, pm}
   var kaiso=(TRIPS%2===1)?p.ry*12500:0;  // 奇数本（片道・1.5往復）のみ回送料
   var unit=[0,130,260,390,520][p.kt];
   var fare=p.nn*unit;
-  var ryu=(p.rc<=1)?0:(p.rc===2?6000:12000);
-  var gd=p.gd?6000:0, tb=p.tb*3000, on=(p.on&&!p.gd)?3000:0, hm=p.hm?25000:0, pm=p.pm?35000:0;
+  /* 2026-12-03 ユーザー指示「実例に合わせて」＝台帳の2両（連結）の請求実例どおり、留置料・ガイド・音響・プレミアムは1両ごと（×両数）。ヘッドマークは1件。テーブルは台数 */
+  var ryu=((p.rc<=1)?0:(p.rc===2?6000:12000))*p.ry;
+  var gd=p.gd?6000*p.ry:0, tb=p.tb*3000, on=(p.on&&!p.gd)?3000*p.ry:0, hm=p.hm?25000:0, pm=p.pm?35000*p.ry:0;
   var sum=base+kaiso+fare+ryu+gd+tb+on+hm+pm;
   var KTL=['','片道','往復','1.5往復','2往復'];
   var parts=['基本料金 '+YEN(base)];
@@ -864,14 +866,16 @@ function render(){
     /* 往復以上は留置時間を必ず表示（指定が無ければ30分）＝2026-12-03 ユーザー指示 */
     document.getElementById('kBR').classList.toggle('off',r2.ryu===0&&st.kKt<2);
     document.getElementById('kFR').innerHTML=st.kKt>=2?'嵐山で '+(st.kRc===2?'60分':st.kRc===3?'90分':'30分')+' 留置'+(r2.ryu>0?'<span class="s">（'+(st.kRc===2?'31〜60分':'61〜90分')+'）</span>':'<span class="s">（30分まで無料）</span>'):(r2.ryu>0?'嵐山で '+(st.kRc===2?'31〜60分':'61〜90分')+' 留置':'なし（30分まで無料）');
+    if(r2.ryu>0&&st.kRy>1)document.getElementById('kFR').innerHTML+='<br><span class="s">'+YEN(r2.ryu/st.kRy)+' × '+st.kRy+'両（留置料は1両ごと）</span>';
     document.getElementById('kAR').textContent=YEN(r2.ryu);
     var op=r2.optParts, ol=[];
     if(op.tb)ol.push('テーブル 3,000円 × '+tb+'台');
-    if(op.on)ol.push('音響 '+YEN(op.on));
+    var XR=function(v){return st.kRy>1?' <span class="s">（'+YEN(v/st.kRy)+' × '+st.kRy+'両）</span>':'';};
+    if(op.on)ol.push('音響 '+YEN(op.on)+XR(op.on));
     else if(st.kOp.on&&op.gd)ol.push('音響 0円<span class="s">（ガイド電車に含む）</span>');
-    if(op.hm)ol.push('ヘッドマーク '+YEN(op.hm));
-    if(op.gd)ol.push('ガイド電車 '+YEN(op.gd));
-    if(op.pm)ol.push('プレミアム【車両指定】 '+YEN(op.pm));
+    if(op.hm)ol.push('ヘッドマーク '+YEN(op.hm)+(st.kRy>1?' <span class="s">（2両でも1件）</span>':''));
+    if(op.gd)ol.push('ガイド電車 '+YEN(op.gd)+XR(op.gd));
+    if(op.pm)ol.push('プレミアム【車両指定】 '+YEN(op.pm)+XR(op.pm));
     document.getElementById('kBO').classList.toggle('off',r2.opt===0);
     document.getElementById('kFO').innerHTML=ol.length?ol.join('<br>'):'なし';
     document.getElementById('kAO').textContent=YEN(r2.opt);
@@ -946,7 +950,7 @@ function garoon(px){
     /* 運賃欄に領収書の記載はしない（2026-11-29 ユーザー指示）＝領収書の希望は備考のボタンで */
   }
   if(px==='k'&&KD){var k=KD,r=k.r2;
-    var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));if(r.ryu)pt.push('留置料 '+YEN(r.ryu));/* オプションはまとめず1つずつ（2026-11-29 ユーザー指示） */var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on));if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm));
+    var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));var XG=function(v){return k.ry>1?'（'+YEN(v/k.ry)+'×'+k.ry+'両）':'';};if(r.ryu)pt.push('留置料 '+YEN(r.ryu)+XG(r.ryu));/* オプションはまとめず1つずつ（2026-11-29 ユーザー指示） */var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on)+XG(op.on));if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd)+XG(op.gd));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm)+XG(op.pm));
     L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+pt.map(function(x){return GIND+'　'+x;}).join('\n')); /* 内訳は1項目1行（2026-12-01） */if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'※人数・オプション変更の場合は金額変更あり');
   }
   L.push('【支払方法】　'+v('GPay'));
@@ -1542,6 +1546,8 @@ fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).the
 .kpr.z{color:#2e7d32;background:#e8f5e9}
 .seg.on .kpr{color:#fff;background:rgba(255,255,255,.22)}
 .kpr2{display:block;font-size:10px;font-weight:600;color:#78909c;white-space:nowrap}
+.kry2note{display:none;font-size:11.5px;line-height:1.45;color:#7a3e7a;background:#f6edf6;border:1px solid #d9b8d9;border-radius:6px;padding:4px 8px;margin:5px 0 2px}
+.kry2note.on{display:block}
 .seg.on .kpr2{color:#fff;opacity:.9}
 .kpr.k2{white-space:pre-line;line-height:1.2}.kpr.ks{font-size:9px;padding:0 1px;letter-spacing:-.02em}#pgK #kKt .seg,#pgK #kRy .seg{padding-left:2px !important;padding-right:2px !important;min-width:0;overflow:hidden}
 @media(max-width:430px){.kpr{font-size:9.5px;padding:0 2px}.kpr2{font-size:9px}}
@@ -1565,10 +1571,12 @@ function paint(){var ry=+(on('kRy')||1);
   /* 行程＝車両の料金（基本＋回送）と1人あたりの運賃（細則 別表1） */
   [1,2,3,4].forEach(function(k){var tr=k,car=ry*12500*tr+(tr%2?ry*12500:0),u=[0,130,260,390,520][k];put(q('kKt',k),Y(car)+'\n＋'+u+'円/人'); /* PCは1行（改行は空白扱い）、iPhoneは2行 */});
   /* 留置 */
-  put(q('kRc',0),'無料',1);put(q('kRc',2),'＋'+Y(6000));put(q('kRc',3),'＋'+Y(12000));
+  var x2=function(v){return ry>1?Y(v)+'×'+ry+'両':null;}; /* 2両は1両ごと（台帳の実例どおり・2026-12-03） */
+  put(q('kRc',0),'無料',1);put(q('kRc',2),'＋'+Y(6000*ry),0,x2(6000));put(q('kRc',3),'＋'+Y(12000*ry),0,x2(12000));
   /* オプション（音響はガイド電車に含む） */
   var gd=on('kOp')!==null&&!!document.querySelector('#kOp .seg[data-v="gd"].on');
-  put(q('kOp','on'),gd?'ガイドに込み':'＋'+Y(3000),gd);put(q('kOp','hm'),'＋'+Y(25000));put(q('kOp','gd'),'＋'+Y(6000));put(q('kOp','pm'),'＋'+Y(35000));fit();}
+  put(q('kOp','on'),gd?'ガイドに込み':'＋'+Y(3000*ry),gd,gd?null:x2(3000));put(q('kOp','hm'),'＋'+Y(25000),0,ry>1?'2両でも1件':null);put(q('kOp','gd'),'＋'+Y(6000*ry),0,x2(6000));put(q('kOp','pm'),'＋'+Y(35000*ry),0,x2(35000));
+  var nt=document.getElementById('kRyNote');if(nt){nt.classList.toggle('on',ry>1);}fit();}
 /* はみ出し対策（2026-12-03 iPhoneで札がボタンからはみ出した）＝画面幅の決め打ちでなく、実際にはみ出したら2行→それでも出たら文字を縮める */
 function fit(){document.querySelectorAll('#pgK .kpr').forEach(function(b){b.classList.remove('k2','ks');var sg=b.parentNode;if(!sg.offsetWidth)return;var W=sg.clientWidth-4;
   if(b.scrollWidth>W&&/\n/.test(b.textContent))b.classList.add('k2');if(b.scrollWidth>W)b.classList.add('ks');});}

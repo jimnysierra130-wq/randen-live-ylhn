@@ -949,13 +949,13 @@ function garoon(px){
     if(d.aS>0){var q=d.sp,sl=[];if(q.adD)sl.push('障がい者本人（大人）'+YEN(q.ua)+'×'+q.adD+'名＝'+YEN(q.ua*q.adD));if(q.chD)sl.push('障がい者本人（小児）'+YEN(q.uc)+'×'+q.chD+'名＝'+YEN(q.uc*q.chD));if(q.kgAdU)sl.push('介護者（大人）'+YEN(q.ua)+'×'+q.kgAdU+'名＝'+YEN(q.ua*q.kgAdU));if(q.kgChU)sl.push('介護者（小児）'+YEN(q.uc)+'×'+q.kgChU+'名＝'+YEN(q.uc*q.kgChU));
       sl.forEach(function(x,i){bd.push((i===0?LB('障がい者'):GIND+'　'+'　　　　'+'　')+x);});if(sl.length>1)bd.push(GIND+'　'+'　　　　'+'　'+'（障がい者 計'+YEN(d.aS)+'）');}
     if(bd.length)L.push(bd.join('\n'));
-    if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'※人数変更の場合は金額変更あり'); /* 「人数は変更の可能性あり」を押した時だけ（2026-12-01） */
+    if(document.querySelector('#gNchg .gch.on'))L.push(GIND+'★人数変更の場合は金額変更あり'); /* 2026-12-04 ★に統一 */ /* 「人数は変更の可能性あり」を押した時だけ（2026-12-01） */
     var rc=[];if(d.aA>0)rc.push('大人 '+YEN(d.aA)+(d.adj>0&&d.adA>0?'（端数調整'+d.adj+'円含む）':''));if(d.aC>0)rc.push('小児 '+YEN(d.aC)+(d.adj>0&&d.adA===0?'（端数調整'+d.adj+'円含む）':''));if(d.aS>0)rc.push('障がい者 '+YEN(d.aS));
     /* 運賃欄に領収書の記載はしない（2026-11-29 ユーザー指示）＝領収書の希望は備考のボタンで */
   }
   if(px==='k'&&KD){var k=KD,r=k.r2;
     var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));var XG=function(v){return k.ry>1?'（'+YEN(v/k.ry)+'×'+k.ry+'両）':'';};if(r.ryu)pt.push('留置料 '+YEN(r.ryu)+XG(r.ryu));/* オプションはまとめず1つずつ（2026-11-29 ユーザー指示） */var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on)+XG(op.on));if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd)+XG(op.gd));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm)+XG(op.pm));
-    L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+pt.map(function(x){return GIND+'　'+x;}).join('\n')); /* 内訳は1項目1行（2026-12-01） */if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'※人数・オプション変更の場合は金額変更あり');
+    L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+pt.map(function(x){return GIND+'　'+x;}).join('\n')); /* 内訳は1項目1行（2026-12-01） */if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'★人数・オプション変更の場合は金額変更あり'); /* 2026-12-04 ★に統一 */
   }
   L.push('【支払方法】　'+v('GPay'));
   /* 【領収書】＝支払方法の下に独立した項目（2026-12-01 ユーザー指示）。選んだ分け方で各領収書の金額まで出す（計算欄の「領収書の書き方」と同じ計算） */

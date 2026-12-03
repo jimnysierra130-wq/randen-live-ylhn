@@ -326,6 +326,7 @@ body{-webkit-text-size-adjust:100%;}
 .grtop .gnm .gsch.lsb{padding:3px 6px;}
 .grwarn{color:#c62828;font-weight:800;font-size:12.5px;background:#ffebee;border:1px solid #ef9a9a;border-radius:6px;padding:4px 8px;}
 .nchg{margin:3px 0 2px;text-align:right;}.nchg .gch.on{background:#c62828;border-color:#c62828;color:#fff;}
+.nchg.nchgin{margin:5px 0 0;text-align:center}.nchg.nchgin .gch{display:block;width:100%;box-sizing:border-box;text-align:center;font-size:12px;padding:3px 4px;white-space:nowrap}
 .grc .rl b.rt3{font-size:14px;color:#c62828;}.grc .rl small{margin-left:1px;}
 .gkp .kow{display:block;font-size:12px;font-weight:800;color:#b34700;white-space:nowrap;line-height:1.2;}
 </style>
@@ -486,10 +487,10 @@ body{-webkit-text-size-adjust:100%;}
   <button type="button" class="calcrst" data-px="k">リセット</button>
   <div class="k3row">
     <div class="k3c"><div class="lbl">乗車日</div><span class="cmb dcmb dtop" title="人数の前でも選べます（右の早見表がその月の受付状況へ）"><span class="dbox2 empty dtopbox" id="kDtTop" data-px="k" role="button" tabindex="0">日付を選ぶ</span><button type="button" class="cmbp dbtn2" data-px="k" aria-label="乗車日を選ぶ">▼</button></span><div class="ktmtop"><span class="ktml">発車</span><span class="cmb tmc"><input id="kTmTop" class="tmi" inputmode="numeric" maxlength="5" placeholder="--:--" autocomplete="off"><button type="button" class="cmbp" id="kTmTopB" aria-label="発車時刻を選ぶ">▼</button></span></div><div class="ktmsum" id="kTmSum"></div></div>
-    <div class="k3c"><div class="lbl">乗車人数</div><div class="numrow k3n"><button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div></div>
+    <div class="k3c"><div class="lbl">乗車人数</div><div class="numrow k3n"><button data-t="kNn" data-d="-1">−</button><input id="kNn" type="number" min="0" value="0"><button data-t="kNn" data-d="1">＋</button></div><div class="nchg nchgin" id="kNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div></div><!-- 2026-12-04 ユーザー提案＝人数変更ボタンを乗車人数の枠内へ -->
     <div class="k3c"><div class="lbl">両　数</div><div class="segs" id="kRy"><div class="seg on" data-v="1">1両</div><div class="seg" data-v="2">2両</div></div></div>
   </div>
-  <div class="k3nrow"><div class="k3note"><div><span class="kin">人数に含める</span>大人・小児・幼児(1歳〜)・障がい者・介護者<b>(割引なし)</b></div><div><span class="kout">含めない</span>乳児(1歳未満)</div></div><div class="nchg" id="kNchg"><span class="gch" data-t="人数変更の可能性あり">人数は変更の可能性あり</span></div></div>
+  <div class="k3nrow"><div class="k3note"><div><span class="kin">人数に含める</span>大人・小児・幼児(1歳〜)・障がい者・介護者<b>(割引なし)</b></div><div><span class="kout">含めない</span>乳児(1歳未満)</div></div></div>
   <div class="lbl">行　程（四条大宮〜嵐山）</div>
   <div class="segs" id="kKt"><div class="seg on" data-v="1">片道</div><div class="seg" data-v="2">往復</div><div class="seg" data-v="3">1.5往復</div><div class="seg" data-v="4">2往復</div></div>
   <div class="lbl">留置時間（嵐山）</div>

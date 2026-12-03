@@ -1567,13 +1567,13 @@ window.addEventListener('load',function(){setTimeout(paint,300);});paint();})();
 .ktml{font-size:12px;font-weight:700;color:#455a64;white-space:nowrap}
 .ktmtop .cmb{flex:1;min-width:0}
 .ktmtop input{width:100%;min-width:0}
-.ktmsum{font-size:11px;color:#7a3e7a;font-weight:700;margin-top:2px;line-height:1.3;font-variant-numeric:tabular-nums}
+.ktmsum{white-space:pre-line;font-size:11px;color:#7a3e7a;font-weight:700;margin-top:2px;line-height:1.3;font-variant-numeric:tabular-nums}
 .ktmsum:empty{display:none}
 </style>
 <script>(function(){var $=function(i){return document.getElementById(i);};var T=$('kTmTop'),G=$('kGA3'),B=$('kTmTopB');if(!T||!G)return;var lock=false;
 function fire(e){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}
 function sum(){var a4=$('kGA4').value,b3=$('kGB3').value,b4=$('kGB4').value,s2=$('kGA2').value,s1=$('kGA1').value,t='';
-  if(G.value&&a4){t='→ '+s2+' '+a4+'着';if(b3)t+='／復路 '+b3+'発'+(b4?'→'+s1+' '+b4+'着':'');}
+  if(G.value&&a4){t='→ '+s2+' '+a4+'着';if(b3)t+='\n復路 '+b3+'発'+(b4?'→'+s1+' '+b4+'着':'');}
   $('kTmSum').textContent=t;}
 function fromG(){if(lock)return;if(T.value!==G.value)T.value=G.value;setTimeout(sum,30);}
 ['kGA1','kGA2','kGA3','kGA4','kGB3','kGB4'].forEach(function(i){var e=$(i);if(e){e.addEventListener('input',fromG);e.addEventListener('change',fromG);}});

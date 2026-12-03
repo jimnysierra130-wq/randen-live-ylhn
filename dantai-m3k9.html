@@ -954,7 +954,12 @@ function garoon(px){
     /* 運賃欄に領収書の記載はしない（2026-11-29 ユーザー指示）＝領収書の希望は備考のボタンで */
   }
   if(px==='k'&&KD){var k=KD,r=k.r2;
-    var pt=['基本料金 '+YEN(r.base)];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso));pt.push('運賃 '+YEN(r.fare));var XG=function(v){return k.ry>1?'（'+YEN(v/k.ry)+'×'+k.ry+'両）':'';};if(r.ryu)pt.push('留置料 '+YEN(r.ryu)+XG(r.ryu));/* オプションはまとめず1つずつ（2026-11-29 ユーザー指示） */var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on)+XG(op.on));if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd)+XG(op.gd));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm)+XG(op.pm));
+    /* 2026-12-04 ユーザー指示＝料金に具体的に書く（何の・いくつ・×何両）、備考は料金に出ない具体的な内容だけ（重複をなくす） */
+    var XG=function(v){return k.ry>1?YEN(v/k.ry)+'×'+k.ry+'両':'';},PR=function(a){a=a.filter(Boolean);return a.length?'（'+a.join('・')+'）':'';};
+    var _rm=k.rc===2?60:k.rc===3?90:30;
+    var pt=['基本料金 '+YEN(r.base)+PR([k.kt,k.ry+'両'])];if(r.kaiso)pt.push('回送料 '+YEN(r.kaiso)+PR(['片道分の回送',XG(r.kaiso)]));pt.push('運賃 '+YEN(r.fare)+'（'+YEN(r.unit)+'×'+k.nn+'名）');
+    if(r.ryu||k.ktn>=2)pt.push('留置料 '+YEN(r.ryu)+PR(['嵐山'+_rm+'分'+(r.ryu?'':'まで無料'),r.ryu?XG(r.ryu):'']));
+    var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（3,000円×'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on)+PR([XG(op.on)]));else if(k.op.on&&op.gd)pt.push('音響 0円（ガイド電車に含む）');if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm)+(k.ry>1?'（2両でも1件）':''));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd)+PR([XG(op.gd)]));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm)+PR([XG(op.pm)]));
     L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+pt.map(function(x){return GIND+'　'+x;}).join('\n')); /* 内訳は1項目1行（2026-12-01） */if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'★人数・オプション変更の場合は金額変更あり'); /* 2026-12-04 ★に統一 */
   }
   L.push('【支払方法】　'+v('GPay'));
@@ -979,9 +984,9 @@ function garoon(px){
   var rn=v('GRain').trim(), BL=[];
   if(rn)BL.push(/雨/.test(rn)?rn:'雨天の場合、'+rn); /* 「前日連絡あり」等には「雨天の場合、」を付ける（2026-11-29） */
   if(px==='k'&&KD){var k2=KD,ko=[];
-    if(k2.ktn>=2)ko.push('嵐山留置'+(k2.rc===2?'60分':k2.rc===3?'90分':'30分')); /* 往復以上は指定が無くても30分と書く（2026-12-03 ユーザー指示） */else if(k2.rc===2||k2.rc===3)ko.push('嵐山留置'+(k2.rc===2?'60分':'90分'));
-    if(k2.tb)ko.push('テーブル'+k2.tb+'台');if(k2.op.on&&!k2.op.gd)ko.push('音響');if(k2.op.hm)ko.push('ヘッドマーク');if(k2.op.gd)ko.push('ガイド電車');if(k2.op.pm){var _pc=(document.getElementById('kGPmCar')||{value:''}).value.trim();ko.push('プレミアム（車両指定'+(_pc&&_pc!=='指定なし'?'：'+_pc:'')+'）');}
-    if(ko.length)BL.push('貸切の内容：'+ko.join('\n'+GIND+'　　　　　　　')); /* 2026-12-04 ユーザー指示＝縦に1項目1行（「貸切の内容：」の後ろにそろえる） */}
+    /* 2026-12-04 留置・テーブル・音響・ヘッドマーク・ガイドは【料金】に具体的に出すので備考には書かない。備考は料金に出ない中身（プレミアムの車両指定）だけ */
+    if(k2.op.pm){var _pc=(document.getElementById('kGPmCar')||{value:''}).value.trim();ko.push('プレミアムトレインの車両指定：'+(_pc&&_pc!=='指定なし'?_pc:'未定（指定なし）'));}
+    ko.forEach(function(x){BL.push(x);});}
   var CG={'連絡':[],'検討中・未定':[],'領収書':[],'処理済':[]};
   /* 人数の連絡・領収書はプルダウン欄から（2026-12-01 ユーザー指示＝チップから移行） */
   var _it=[],_fv=function(id){var e=document.getElementById(px+id);return e?e.value.trim():'';};

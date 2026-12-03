@@ -1529,12 +1529,20 @@ fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).the
 </style>
 <style>/* 貸切の入力ボタンに金額を表示＝入力しながらお客様へ説明できるように（2026-12-03 ユーザー指示）。紫＝お客様への説明欄と同じ色 */
 #pgK #kRy .seg,#pgK #kKt .seg,#pgK #kRc .seg,#pgK #kOp .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
-.kpr{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#7a3e7a;background:#f6edf6;border-radius:4px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpr{display:block;margin-top:1px;font-size:10.5px;line-height:1.3;font-weight:700;color:#7a3e7a;background:#f6edf6;border-radius:4px;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kpr.z{color:#2e7d32;background:#e8f5e9}
 .seg.on .kpr{color:#fff;background:rgba(255,255,255,.22)}
 .kpr2{display:block;font-size:10px;font-weight:600;color:#78909c;white-space:nowrap}
 .seg.on .kpr2{color:#fff;opacity:.9}
-@media(max-width:430px){.kpr{font-size:10px;padding:0 2px}.kpr2{font-size:9px}}
+@media(max-width:430px){.kpr{font-size:9.5px;padding:0 2px}#kKt .kpr{white-space:pre-line;line-height:1.2}.kpr2{font-size:9px}}
+/* 入力欄をコンパクトに（2026-12-03 ユーザー指示「もう少し小さく」） */
+#pgK .card .lbl{margin-top:4px;margin-bottom:2px}
+#pgK #kRy .seg,#pgK #kKt .seg,#pgK #kRc .seg,#pgK #kOp .seg{padding-top:3px !important;padding-bottom:3px !important;font-size:13px}
+#pgK .segs{gap:4px}
+#pgK .kopg{gap:4px}
+#pgK .k3row{margin-bottom:4px}
+#pgK .k3nrow{margin-bottom:2px}
+@media(max-width:430px){#pgK #kRy .seg,#pgK #kKt .seg,#pgK #kRc .seg,#pgK #kOp .seg{font-size:12px}}
 </style>
 <script>(function(){var Y=function(v){return v.toLocaleString('ja-JP')+'円';};
 function on(id){var o=document.querySelector('#'+id+' .seg.on');return o?o.dataset.v:null;}
@@ -1543,9 +1551,9 @@ function put(seg,t,z,t2){if(!seg)return;var b=seg.querySelector('.kpr');if(!b){b
 function q(id,v){return document.querySelector('#'+id+' .seg[data-v="'+v+'"]');}
 function paint(){var ry=+(on('kRy')||1);
   /* 両数＝片道1本あたりの基本料金 */
-  [1,2].forEach(function(r){put(q('kRy',r),Y(12500*r),0,'片道1本');});
+  [1,2].forEach(function(r){put(q('kRy',r),Y(12500*r));});
   /* 行程＝車両の料金（基本＋回送）と1人あたりの運賃（細則 別表1） */
-  [1,2,3,4].forEach(function(k){var tr=k,car=ry*12500*tr+(tr%2?ry*12500:0),u=[0,130,260,390,520][k];put(q('kKt',k),Y(car),0,'＋'+u+'円/人');});
+  [1,2,3,4].forEach(function(k){var tr=k,car=ry*12500*tr+(tr%2?ry*12500:0),u=[0,130,260,390,520][k];put(q('kKt',k),Y(car)+'\n＋'+u+'円/人'); /* PCは1行（改行は空白扱い）、iPhoneは2行 */});
   /* 留置 */
   put(q('kRc',0),'無料',1);put(q('kRc',2),'＋'+Y(6000));put(q('kRc',3),'＋'+Y(12000));
   /* オプション（音響はガイド電車に含む） */

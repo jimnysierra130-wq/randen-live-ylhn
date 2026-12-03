@@ -1549,6 +1549,7 @@ fetch(location.pathname+'?chk='+Date.now(),{method:'HEAD',cache:'no-store'}).the
 .kpr.z{color:#2e7d32;background:#e8f5e9}
 .seg.on .kpr{color:#fff;background:rgba(255,255,255,.22)}
 .kpr2{display:block;font-size:10px;font-weight:600;color:#78909c;white-space:nowrap}
+#kKt .kpr2{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25}
 .kry2note{display:none;font-size:11.5px;line-height:1.45;color:#7a3e7a;background:#f6edf6;border:1px solid #d9b8d9;border-radius:6px;padding:4px 8px;margin:5px 0 2px}
 .kry2note.on{display:block}
 .seg.on .kpr2{color:#fff;opacity:.9}
@@ -1570,9 +1571,10 @@ function put(seg,t,z,t2){if(!seg)return;var b=seg.querySelector('.kpr');if(!b){b
 function q(id,v){return document.querySelector('#'+id+' .seg[data-v="'+v+'"]');}
 function paint(){var ry=+(on('kRy')||1);
   /* 両数＝片道1本あたりの基本料金 */
-  [1,2].forEach(function(r){put(q('kRy',r),Y(12500*r));});
+  /* 説明欄と同じ書き方に（2026-12-03 ユーザー提案）＝両数：片道1回の料金／行程：1両あたりの車両料金と運賃 */
+  [1,2].forEach(function(r){put(q('kRy',r),'片道1回\n'+Y(12500*r),0,r>1?Y(12500)+'×'+r+'両':null);});
   /* 行程＝車両の料金（基本＋回送）と1人あたりの運賃（細則 別表1） */
-  [1,2,3,4].forEach(function(k){var tr=k,car=ry*12500*tr+(tr%2?ry*12500:0),u=[0,130,260,390,520][k];put(q('kKt',k),Y(car)+'\n＋'+u+'円/人'); /* PCは1行（改行は空白扱い）、iPhoneは2行 */});
+  [1,2,3,4].forEach(function(k){var tr=k,one=12500*tr+(tr%2?12500:0),u=[0,130,260,390,520][k];put(q('kKt',k),'1両 '+Y(one)+(tr%2?'\n（回送込）':''),0,(ry>1?'×'+ry+'両＝'+Y(one*ry)+' ':'')+'＋運賃'+u+'円/人'); /* 1両あたり（片道・1.5往復は回送1回分を含む）。2両はその下に×2両の合計 */});
   /* 留置 */
   var x2=function(v){return ry>1?Y(v)+'×'+ry+'両':null;}; /* 2両は1両ごと（台帳の実例どおり・2026-12-03） */
   put(q('kRc',0),'無料',1);put(q('kRc',2),'＋'+Y(6000*ry),0,x2(6000));put(q('kRc',3),'＋'+Y(12000*ry),0,x2(12000));

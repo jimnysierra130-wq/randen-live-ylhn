@@ -228,7 +228,7 @@ function deps(){
   out.sort(function(a,b){return a.t-b.t;});return out;
 }
 function sysPos(sys,d,nm){var rt=ROUTE[d]&&ROUTE[d][sys];if(!rt||!rt.legs||!rt.legs.length)return null;var legs=rt.legs,rests=rt.rests||[];
-  function _saiinKind(k){var lg=legs[k];if(!lg)return null;var org=(lg.sp&&lg.sp.length)?lg.sp[0][0]:lg.o;if(org!=='西院')return null;var depS=(lg.sp&&lg.sp.length&&lg.sp[0][2]!=null)?lg.sp[0][2]:(tmMin(lg.ot)!=null?tmMin(lg.ot)*60:null);var arr0=(lg.sp&&lg.sp.length)?lg.sp[0][1]:null;var sub,win;if(lg.type==='便乗'){sub='便乗前';win=10;}else if(k===0&&arr0==null){sub='出庫';win=15;}else{sub='乗務前';win=10;}return {sub:sub,win:win,dep:depS,kaisou:(lg.type==='回送')};}
+  function _saiinKind(k){var lg=legs[k];if(!lg)return null;var org=(lg.sp&&lg.sp.length)?lg.sp[0][0]:lg.o;if(org!=='西院')return null;var depS=(lg.sp&&lg.sp.length&&lg.sp[0][2]!=null)?lg.sp[0][2]:(tmMin(lg.ot)!=null?tmMin(lg.ot)*60:null);var arr0=(lg.sp&&lg.sp.length)?lg.sp[0][1]:null;var sub,win;if(lg.type==='便乗'){sub='便乗前';win=10;}else if(k===0&&arr0==null){sub='出庫';win=15;}else{var _pe=(k>=1)?tmMin(legs[k-1].dt):null,_od=tmMin(lg.ot);sub=(k===0||(_pe!=null&&_od!=null&&(_od-_pe)>=120))?'出勤':'休憩終了';win=10;}/* 2026-12-04 言い方をiPhone・PCのマップと同じに（その日の最初・2時間以上あいた後＝出勤／それ以外＝休憩終了。従来は一律「乗務前」） */return {sub:sub,win:win,dep:depS,kaisou:(lg.type==='回送')};}
   var isK=false;for(var i=0;i<legs.length;i++){if(legs[i].line==='北野線'){isK=true;break;}}var line=isK?'北野':'本線';
   var first=tmMin(legs[0].ot),last=tmMin(legs[legs.length-1].dt);
   if(first!=null&&nm<first){var _k0=_saiinKind(0);if(_k0&&_k0.dep!=null&&nm>=Math.floor(_k0.dep/60)-_k0.win)return {st:'predep',line:line,sub:_k0.sub,dep:_k0.dep,kaisou:_k0.kaisou};return {st:'before',line:line,text:'出勤前'};}

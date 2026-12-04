@@ -10404,7 +10404,7 @@ window.addEventListener('load',function(){
   setSelects(eki);
   setDate(d0);
   try{
-    if(navigator.geolocation && location.protocol!=='file:' && !window._IPAD){/* 2026-11-28 ユーザー指示＝iPadでは位置情報を使わない（毎回の許可確認を出さない） */  /* file://(PCローカル)は位置情報を使わない=Edgeの許可ポップアップ抑止。公開版(https)は従来どおり */
+    if(navigator.geolocation && location.protocol!=='file:' && !window._IPAD && !(window.innerWidth>=760)){/* 2026-11-28 ユーザー指示＝iPadでは位置情報を使わない（毎回の許可確認を出さない） *//* 2026-12-04深夜 ユーザー指示：PC（幅760px以上）も位置情報を使わない。地図の現在地（_mapGeo）だけ止めて、時刻表の「最寄り駅へ自動で切り替え」がここに残っていたため、許可の確認が出続けていた。位置情報を使うのはiPhoneだけ。PC・iPadの駅は最後に選んだ駅（無ければ先頭の駅） */  /* file://(PCローカル)は位置情報を使わない=Edgeの許可ポップアップ抑止。公開版(https)は従来どおり */
       var _LINE_M=150;  /* 線路(レール)からの垂直距離がこれ以下なら沿線内(乗車中)→最寄り駅。超なら沿線外(自宅250m等)→西院。個人座標は非公開(駅の線形のみ) */
       var _LINEKEYS=[['arashiyama','saga','rokuoin','kurumazaki','arisugawa','katabira','uzumasa','kaikonoyashiro','tenjingawa','yamanouchi','nishioji','saiin','shijoomiya'],['katabira','satsueijo','tokiwa','narutaki','utano','omuro','myoshinji','ryoanji','tojiin','kitano']];
       var _mdist=function(la,lo,k){var dla=(GEO[k][0]-la)*111132,dlo=(GEO[k][1]-lo)*111320*Math.cos(la*Math.PI/180);return Math.sqrt(dla*dla+dlo*dlo);};

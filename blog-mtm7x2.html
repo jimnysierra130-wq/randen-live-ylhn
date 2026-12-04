@@ -67,6 +67,11 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 #ft ul{list-style:none;padding-left:6px;margin-top:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:3px}
 #ft li::before{content:'・';color:var(--hd)}
 @media(max-width:640px){.thumb{width:86px;height:58px}.name{font-size:12.5px}.prev .big{width:100%;max-height:220px}}
+/* ── 2026-12-05 総点検 ── */
+html:not(.jsr) .card[data-c="adimg"],html:not(.jsr) .card[data-c="admov"],html:not(.jsr) .card[data-c="pcolle"],html:not(.jsr) .card[data-c="myfans"],html:not(.jsr) .card[data-c="tabelog"]{display:none}/* 開いた直後の約1〜2秒、絞り込み前の全カード（食べログ一覧ほか）が先に見えていた＝最初の描画から隠す */
+.card{content-visibility:auto;contain-intrinsic-size:auto 160px}/* 画面外のカードの描画を後回しにして軽くする（約1,100枚・iPhone相当で操作可能まで1.7〜2.1秒→0.7〜0.9秒） */
+.cn{font-size:.8em}/* Newバッジが縮まず、PC（幅1200〜1536）でチップが2段になっていた */
+@media(pointer:coarse){#q{font-size:16px !important}}/* iPhoneは16px未満の入力欄で画面が拡大される */
 </style>
 </head>
 <body>
@@ -524,43 +529,43 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-23135282-rkkv-000-1-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">毎日午後5時ごろ点灯!レトロ調車両を約1万3000球のLEDで装飾した熊本市電「イルミネーション電車」が運行スタート</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-23135282-rkkv-000-1-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">毎日午後5時ごろ点灯!レトロ調車両を約1万3000球のLEDで装飾した熊本市電「イルミネーション電車」が運行スタート</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/fe59a5a19d57e94ea8ca18f626af71aa78051315" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15310" data-c="rail" data-txt="愛媛「みかん電車」発進 県産品をPR 柑橘つり革や限定ソング 車内を彩る 愛の記念日「オレンジデー」認知へ Yahoo!フォロー 路面電車 鉄道ニュース 日本農業新聞">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00010001-agrinews-000-1-view.jpg?w=192&amp;amp;h=128&amp;amp;cx=26&amp;amp;cy=0&amp;amp;cw=333&amp;amp;ch=333&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">愛媛「みかん電車」発進 県産品をPR 柑橘つり革や限定ソング 車内を彩る 愛の記念日「オレンジデー」認知へ</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00010001-agrinews-000-1-view.jpg?w=192&amp;h=128&amp;cx=26&amp;cy=0&amp;cw=333&amp;ch=333&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">愛媛「みかん電車」発進 県産品をPR 柑橘つり革や限定ソング 車内を彩る 愛の記念日「オレンジデー」認知へ</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/8eb97beff9ba3c3b39ba8853a92c36a3f2e4a2ef" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15311" data-c="car" data-txt="タカラトミー、滝川クリステルさんと「トミカ」新ロゴ初披露 滝川さんの「今年の1台」はジムニー Yahoo!フォロー ジムニー ジムニー・車 Car Watch">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00000004-impcaw-000-1-view.jpg?w=192&amp;amp;h=120&amp;amp;cx=285&amp;amp;cy=0&amp;amp;cw=600&amp;amp;ch=600&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">タカラトミー、滝川クリステルさんと「トミカ」新ロゴ初披露 滝川さんの「今年の1台」はジムニー</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00000004-impcaw-000-1-view.jpg?w=192&amp;h=120&amp;cx=285&amp;cy=0&amp;cw=600&amp;ch=600&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">タカラトミー、滝川クリステルさんと「トミカ」新ロゴ初披露 滝川さんの「今年の1台」はジムニー</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/841f9dba9fd70e14aa7d25d55177c7cf29ea2d95" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15312" data-c="car" data-txt="滝川クリステル、20歳で初めて乗った車明かす「意外ですか？」 マニュアル車好きも明かす Yahoo!フォロー ジムニー ジムニー・車 ENCOUNT">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-01109986-encount-000-1-view.jpg?w=192&amp;amp;h=128&amp;amp;cx=305&amp;amp;cy=0&amp;amp;cw=800&amp;amp;ch=800&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">滝川クリステル、20歳で初めて乗った車明かす「意外ですか？」 マニュアル車好きも明かす</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-01109986-encount-000-1-view.jpg?w=192&amp;h=128&amp;cx=305&amp;cy=0&amp;cw=800&amp;ch=800&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">滝川クリステル、20歳で初めて乗った車明かす「意外ですか？」 マニュアル車好きも明かす</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/b59d20e5678d65c544dc8c8fd38d20cdf6a2cc57" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15313" data-c="car" data-txt="「汚れに強くてオシャレ！」ジムニーらしいフロアマットは、アウトドアシーンで大活躍すること間違いなし⁉︎ Yahoo!フォロー ジムニー ジムニー・車 MotorFan">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-01693085-motorfan-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">「汚れに強くてオシャレ！」ジムニーらしいフロアマットは、アウトドアシーンで大活躍すること間違いなし⁉︎</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-01693085-motorfan-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">「汚れに強くてオシャレ！」ジムニーらしいフロアマットは、アウトドアシーンで大活躍すること間違いなし⁉︎</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/3bc81fb37f464aa04c0406ac3a60b6d23c6f6d1e" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15314" data-c="car" data-txt="スズキ、今冬発表の『スペーシア ベース』新型を先行展示…「GOOUT CAMP冬／GOOUT JIMNY CAMP 2026」に出展へ Yahoo!フォロー ジムニー ジムニー・車 レスポンス">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00000003-rps-000-1-view.jpg?w=299&amp;amp;h=192&amp;amp;cx=54&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スズキ、今冬発表の『スペーシア ベース』新型を先行展示…「GOOUT CAMP冬／GOOUT JIMNY CAMP 2026」に出展へ</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00000003-rps-000-1-view.jpg?w=299&amp;h=192&amp;cx=54&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スズキ、今冬発表の『スペーシア ベース』新型を先行展示…「GOOUT CAMP冬／GOOUT JIMNY CAMP 2026」に出展へ</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/050b169d153f255993b468efa3f5141f68dc48e6" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15315" data-c="car" data-txt="そぎ落としの美学「スズキ アルト ハイブリッドX」 大好きなスズキの（ほぼ）全車種乗ります その8 Yahoo!フォロー ジムニー ジムニー・車 AUTO BILD JAPAN Web">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/04</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00010000-autobild-000-1-view.jpg?w=266&amp;amp;h=192&amp;amp;cx=37&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">そぎ落としの美学「スズキ アルト ハイブリッドX」 大好きなスズキの（ほぼ）全車種乗ります その8</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261204-00010000-autobild-000-1-view.jpg?w=266&amp;h=192&amp;cx=37&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">そぎ落としの美学「スズキ アルト ハイブリッドX」 大好きなスズキの（ほぼ）全車種乗ります その8</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/4090a28a343acb2637f804b443d6072cd8b02817" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15316" data-c="admov" data-txt="ひかりとみつき MGS 3P・4P新着 動画 品番230OREMO-652・2026/12/04配信開始。レーベル俺の素人-Z-。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -860,31 +865,31 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/12/03</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00000025-minkei-000-3-view.jpg?w=256&amp;amp;h=192&amp;amp;cx=32&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">宇都宮ライトラインが待望の「プラレール」に クリスマスを前に発売</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00000025-minkei-000-3-view.jpg?w=256&amp;h=192&amp;cx=32&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">宇都宮ライトラインが待望の「プラレール」に クリスマスを前に発売</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/2e4f45aaca84fdbff0f5a3e30bb454cf820cc9cf" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15263" data-c="rail" data-txt="阪神・阪急・神鉄・山陽つなぐ神戸高速鉄道、市民もよく知らない「誕生の謎」 高架で国鉄神戸駅に乗り入れる「幻の計画」も Yahoo!フォロー 路面電車 鉄道ニュース 東洋経済オンライン">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/12/03</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00966343-toyo-000-2-view.jpg?w=342&amp;amp;h=192&amp;amp;cx=75&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">阪神・阪急・神鉄・山陽つなぐ神戸高速鉄道、市民もよく知らない「誕生の謎」 高架で国鉄神戸駅に乗り入れる「幻の計画」も</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00966343-toyo-000-2-view.jpg?w=342&amp;h=192&amp;cx=75&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">阪神・阪急・神鉄・山陽つなぐ神戸高速鉄道、市民もよく知らない「誕生の謎」 高架で国鉄神戸駅に乗り入れる「幻の計画」も</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/3147c8de7a02c5518730291888ff71705c00eb2e" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15264" data-c="rail" data-txt="養老鉄道でイベント続々！国際交流フェスタや４駅会場に文化祭 音楽列車やグルメ販売 Yahoo!フォロー 鉄道イベント 鉄道ニュース 岐阜新聞デジタル">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/12/03</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00909441-gifuweb-000-1-view.jpg?w=192&amp;amp;h=144&amp;amp;cx=130&amp;amp;cy=0&amp;amp;cw=900&amp;amp;ch=900&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">養老鉄道でイベント続々！国際交流フェスタや４駅会場に文化祭 音楽列車やグルメ販売</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00909441-gifuweb-000-1-view.jpg?w=192&amp;h=144&amp;cx=130&amp;cy=0&amp;cw=900&amp;ch=900&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">養老鉄道でイベント続々！国際交流フェスタや４駅会場に文化祭 音楽列車やグルメ販売</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/f6aff8b57adb69a260a35c93e35b27990db3fef2" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c15265" data-c="car" data-txt="スズキが「GOOUT CAMP冬/GOOUT JIMNY CAMP 2026」に出展！今冬発表の「スペーシア ベース」を先行展示！ Yahoo!フォロー ジムニー ジムニー・車 MotorFan">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/03</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-01695073-motorfan-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スズキが「GOOUT CAMP冬/GOOUT JIMNY CAMP 2026」に出展！今冬発表の「スペーシア ベース」を先行展示！</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-01695073-motorfan-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スズキが「GOOUT CAMP冬/GOOUT JIMNY CAMP 2026」に出展！今冬発表の「スペーシア ベース」を先行展示！</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/f50218f55280732ac2bdc928f5437790504aaa9b" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15266" data-c="air" data-txt="韓国のジンエアー・パラタ航空…LCCも全席で無料Wi－Fi Yahoo!フォロー LCC 航空 中央日報日本語版">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/12/03</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00000051-cnippou-000-1-view.png?w=287&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国のジンエアー・パラタ航空…LCCも全席で無料Wi－Fi</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261203-00000051-cnippou-000-1-view.png?w=287&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国のジンエアー・パラタ航空…LCCも全席で無料Wi－Fi</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/eaf7245ed8ae550775a40f3782a6e8b13325c692" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15267" data-c="admov" data-txt="ひかり&amp;みつき MGS 3P・4P新着 動画 品番230OREMO-651・2026/12/03配信開始。レーベル俺の素人-Z-。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -1106,31 +1111,31 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/12/02</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-01662672-rkckochi-000-3-view.jpg?w=341&amp;amp;h=192&amp;amp;cx=75&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">路面電車の軌道敷内に車が転落 けが人なし【高知】</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-01662672-rkckochi-000-3-view.jpg?w=341&amp;h=192&amp;cx=75&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">路面電車の軌道敷内に車が転落 けが人なし【高知】</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/279206fad9be6b85e388dce681530bf8dbf41c4f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15223" data-c="rail" data-txt="火災で2人死亡3人けが、大阪 堺の木造2階建て集合住宅 Yahoo!フォロー 路面電車 鉄道ニュース 共同通信">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/12/02</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-00000052-kyodonews-000-5-view.jpg?w=290&amp;amp;h=192&amp;amp;cx=49&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">火災で2人死亡3人けが、大阪 堺の木造2階建て集合住宅</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-00000052-kyodonews-000-5-view.jpg?w=290&amp;h=192&amp;cx=49&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">火災で2人死亡3人けが、大阪 堺の木造2階建て集合住宅</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/351405340269460d59c8ea3dcadf58e59019b10d" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15224" data-c="rail" data-txt="【てつたま】『アストラムラインまつり』から『ひろでんの日』まで、鉄道イベントはしご！『エキタグ』と『ひろくま電車』を満喫！ Yahoo!フォロー 鉄道イベント 鉄道ニュース テレビ新広島">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/12/02</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-90037076-tssv-000-3-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">【てつたま】『アストラムラインまつり』から『ひろでんの日』まで、鉄道イベントはしご！『エキタグ』と『ひろくま電車』を満喫！</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-90037076-tssv-000-3-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">【てつたま】『アストラムラインまつり』から『ひろでんの日』まで、鉄道イベントはしご！『エキタグ』と『ひろくま電車』を満喫！</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/001c9fa8b66ee263ec16170a4a857d1ef420544c" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c15225" data-c="car" data-txt="ジムニーなど5車種に専用チューニング！ カロッツェリアのディスプレイオーディオが音質強化！ Yahoo!フォロー ジムニー ジムニー・車 ベストカーWeb">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/02</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-00000015-bestcar-000-1-view.jpg?w=302&amp;amp;h=192&amp;amp;cx=55&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">ジムニーなど5車種に専用チューニング！ カロッツェリアのディスプレイオーディオが音質強化！</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-00000015-bestcar-000-1-view.jpg?w=302&amp;h=192&amp;cx=55&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">ジムニーなど5車種に専用チューニング！ カロッツェリアのディスプレイオーディオが音質強化！</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/37fe1e2eabc77eb008dc94c5c687c68070f3975c" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15226" data-c="car" data-txt="スマホの画面を映したり音楽を流すだけじゃなくて傾斜計まで搭載！ アルパインからジムニー専用ディスプレイオーディオ「ビッグDA PRO」が登場 Yahoo!フォロー ジムニー ジムニー・車 WEB CARTOP">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/02</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-00010005-wcartop-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スマホの画面を映したり音楽を流すだけじゃなくて傾斜計まで搭載！ アルパインからジムニー専用ディスプレイオーディオ「ビッグDA PRO」が登場</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261202-00010005-wcartop-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スマホの画面を映したり音楽を流すだけじゃなくて傾斜計まで搭載！ アルパインからジムニー専用ディスプレイオーディオ「ビッグDA PRO」が登場</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/ed15c6f9f687bba9fff29e3e87bd4644e49bd304" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15227" data-c="admov" data-txt="かほ&amp;かりん MGS 3P・4P新着 動画 品番748SPAY-873・2026/12/02配信開始。レーベル素人ペイペイ。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -1304,13 +1309,13 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/01</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261201-01144812-kurumans-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">人気殺到のスズキ「ジムニーノマド」最新の納期はどうなっている？ 「長期戦」の覚悟も必要か</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261201-01144812-kurumans-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">人気殺到のスズキ「ジムニーノマド」最新の納期はどうなっている？ 「長期戦」の覚悟も必要か</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/faafe23ae28a388baf7e811aa64469dfd74bc96e" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15178" data-c="car" data-txt="納車まで1年半以上の超人気5ドア！ 進化した「ジムニーノマド」の完成度がすごい Yahoo!フォロー ジムニー ジムニー・車 ゴルフ総合サイト ALBA Net">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/12/01</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261201-00000006-alba-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">納車まで1年半以上の超人気5ドア！ 進化した「ジムニーノマド」の完成度がすごい</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261201-00000006-alba-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">納車まで1年半以上の超人気5ドア！ 進化した「ジムニーノマド」の完成度がすごい</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/06d7ed287817cd295c0ee1657809bf8b5d3a20a4" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15179" data-c="admov" data-txt="「これでも私は上司ですー。」高飛車女上司、不出来な部下に下品に媚びるマングリ淫語羞恥。 美乃すずめ MGS 3P・4P新着 動画 品番513DLDSS-584・2026/12/01配信開始。レーベルDAHLIA。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -1586,49 +1591,49 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-04468910-soon-000-2-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">黄金色のじゅうたん路面彩る 栃木県でLRTとイチョウが競演</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-04468910-soon-000-2-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">黄金色のじゅうたん路面彩る 栃木県でLRTとイチョウが競演</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/59e67886f5da55bcd331166215fb30e49feb393f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15142" data-c="rail" data-txt="寒さなんの、まちなか熱気 富山トランジットモール×越中大手市場 グルメに、ライブに、ラグビーに Yahoo!フォロー 路面電車 鉄道ニュース 北國新聞社">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-02405473-hokkoku-000-2-view.jpg?w=192&amp;amp;h=125&amp;amp;cx=273&amp;amp;cy=0&amp;amp;cw=652&amp;amp;ch=652&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">寒さなんの、まちなか熱気 富山トランジットモール×越中大手市場 グルメに、ライブに、ラグビーに</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-02405473-hokkoku-000-2-view.jpg?w=192&amp;h=125&amp;cx=273&amp;cy=0&amp;cw=652&amp;ch=652&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">寒さなんの、まちなか熱気 富山トランジットモール×越中大手市場 グルメに、ライブに、ラグビーに</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/e8a0442082a445fc40d90dc38881f39d7359afaf" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15143" data-c="rail" data-txt="のせでん電車運転体験会をリニューアル 1700系引退直前記念特別運転体験会/兵庫県 Yahoo!フォロー 鉄道イベント 鉄道ニュース サンテレビ">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00010007-suntvv-000-1-view.jpg?w=341&amp;amp;h=192&amp;amp;cx=75&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">のせでん電車運転体験会をリニューアル 1700系引退直前記念特別運転体験会/兵庫県</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00010007-suntvv-000-1-view.jpg?w=341&amp;h=192&amp;cx=75&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">のせでん電車運転体験会をリニューアル 1700系引退直前記念特別運転体験会/兵庫県</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/68b856af30fb248dd7f0acc06db2b4b790cbb43f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c15144" data-c="car" data-txt="発売直後から納車待ちが続く！スズキ「ジムニー ノマド」人気の理由を探る Yahoo!フォロー ジムニー ジムニー・車 ＠ＤＩＭＥ">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00010002-dime-000-1-view.jpg?w=341&amp;amp;h=192&amp;amp;cx=75&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">発売直後から納車待ちが続く！スズキ「ジムニー ノマド」人気の理由を探る</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00010002-dime-000-1-view.jpg?w=341&amp;h=192&amp;cx=75&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">発売直後から納車待ちが続く！スズキ「ジムニー ノマド」人気の理由を探る</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/e31892839f84a30c6e6a2ec746edbcb960bd03f4" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15145" data-c="car" data-txt="ジムニーやスペーシアがおもちゃに！スズキと知育玩具メーカーがコラボ 赤ちゃん向け商品など3種類を12月1日発売 Yahoo!フォロー ジムニー ジムニー・車 テレビ静岡NEWS">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-90040169-sut-000-1-view.jpg?w=251&amp;amp;h=192&amp;amp;cx=30&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">ジムニーやスペーシアがおもちゃに！スズキと知育玩具メーカーがコラボ 赤ちゃん向け商品など3種類を12月1日発売</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-90040169-sut-000-1-view.jpg?w=251&amp;h=192&amp;cx=30&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">ジムニーやスペーシアがおもちゃに！スズキと知育玩具メーカーがコラボ 赤ちゃん向け商品など3種類を12月1日発売</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/d70cda092119ad7de3f7463aab1690361639513e" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15146" data-c="car" data-txt="スズキ「ジムニーノマド」用の新色グリル「Tr27」ビヨンドジャパンが発表！ レトロな「トレノ風デザイン」が渋い！ Yahoo!フォロー ジムニー ジムニー・車 くるまのニュース">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-01147940-kurumans-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スズキ「ジムニーノマド」用の新色グリル「Tr27」ビヨンドジャパンが発表！ レトロな「トレノ風デザイン」が渋い！</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-01147940-kurumans-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">スズキ「ジムニーノマド」用の新色グリル「Tr27」ビヨンドジャパンが発表！ レトロな「トレノ風デザイン」が渋い！</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/2bed6588a6a79b95da4d547b1f90ec25917737c6" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15147" data-c="car" data-txt="SUVや軽自動車、ミニバン、商用バンの屋根の上にテントが出現《ポップアップルーフ採用》最新キャンピングカー事情 Yahoo!フォロー ジムニー ジムニー・車 東洋経済オンライン">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00965789-toyo-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">SUVや軽自動車、ミニバン、商用バンの屋根の上にテントが出現《ポップアップルーフ採用》最新キャンピングカー事情</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00965789-toyo-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">SUVや軽自動車、ミニバン、商用バンの屋根の上にテントが出現《ポップアップルーフ採用》最新キャンピングカー事情</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/c6d12334c6b5c6b1e539a6efbe1deda144fd5f17" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15148" data-c="air" data-txt="韓国LCC 3社、釜山に「統合ジンエアー」本社 市と韓進グループ合意 Yahoo!フォロー LCC 航空 Aviation Wire">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/30</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00015003-awire-000-1-view.jpg?w=298&amp;amp;h=192&amp;amp;cx=53&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国LCC 3社、釜山に「統合ジンエアー」本社 市と韓進グループ合意</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261130-00015003-awire-000-1-view.jpg?w=298&amp;h=192&amp;cx=53&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国LCC 3社、釜山に「統合ジンエアー」本社 市と韓進グループ合意</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/24b5e1748eb1a6d55527154760ea0e99614d532a" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15149" data-c="admov" data-txt="美人姉妹とSEXできるメンエスは実在した！(3)常連客になって交渉したら...！ MGS 3P・4P新着 動画 品番083PPP-3554・2026/11/30配信開始。レーベルパラダイステレビ。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -1814,25 +1819,25 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/29</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00727549-norimono-000-1-view.jpg?w=192&amp;amp;h=128&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=1467&amp;amp;ch=1467&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">もはや貴重な「城と路面電車」の光景 富山は“廃線復活” 大津は痕跡ゼロ？ 歴史の跡を空から観察</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00727549-norimono-000-1-view.jpg?w=192&amp;h=128&amp;cx=0&amp;cy=0&amp;cw=1467&amp;ch=1467&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">もはや貴重な「城と路面電車」の光景 富山は“廃線復活” 大津は痕跡ゼロ？ 歴史の跡を空から観察</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/ababb05d01d095a0a0740af3d23f7184da7fdac8" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15108" data-c="rail" data-txt="スポーツで鉄道沿線ににぎわいを！ 「近江鉄道 ジュニアサッカーフェスティバル」 Yahoo!フォロー 鉄道イベント 鉄道ニュース BBCびわ湖放送">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/29</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00000001-bbcbiwakov-000-1-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">スポーツで鉄道沿線ににぎわいを！ 「近江鉄道 ジュニアサッカーフェスティバル」</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00000001-bbcbiwakov-000-1-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">スポーツで鉄道沿線ににぎわいを！ 「近江鉄道 ジュニアサッカーフェスティバル」</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/6c0029bef58982106fa0939bc3f512cc198d1d86" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c15109" data-c="car" data-txt="デリカミニの強力ライバルが大幅進化！ スズキ軽初の安全装備＆ブレーキホールドを得た「ハスラー」の実力 Yahoo!フォロー ジムニー ジムニー・車 アスキー">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/29</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00000004-ascii-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">デリカミニの強力ライバルが大幅進化！ スズキ軽初の安全装備＆ブレーキホールドを得た「ハスラー」の実力</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00000004-ascii-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">デリカミニの強力ライバルが大幅進化！ スズキ軽初の安全装備＆ブレーキホールドを得た「ハスラー」の実力</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/179e78cef1bd857b0eae8e30197299071e04824a" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15110" data-c="air" data-txt="LCCで「往復1万円」の航空券を予約しましたが、帰りにお土産が増えて荷物の追加料金が必要に！ 夫は「安く乗るつもりだったのに…」とがっかりしています。追加料金まで含めると、大手航空会社のほうがお得だったのでしょうか？ Yahoo!フォロー LCC 航空 ファイナンシャルフィールド">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/29</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00010016-ffield-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">LCCで「往復1万円」の航空券を予約しましたが、帰りにお土産が増えて荷物の追加料金が必要に！ 夫は「安く乗るつもりだったのに…」とがっかりしています。追加料金まで含めると、大手航空会社のほうがお得だったのでしょうか？</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261129-00010016-ffield-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">LCCで「往復1万円」の航空券を予約しましたが、帰りにお土産が増えて荷物の追加料金が必要に！ 夫は「安く乗るつもりだったのに…」とがっかりしています。追加料金まで含めると、大手航空会社のほうがお得だったのでしょうか？</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/0eee8b1f322b902cef19a38c23dc8717450cf9b9" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" data-nothumb="1" id="c15111" data-c="randen" data-txt="四条大宮から嵐電来る時いつもこれ。 X 嵐電（動画） 嵐電 エキスポライナー：四条大宮から嵐電来る時いつもこれ。 #原神 #Genshinimpact #サンドローネ #コロンビーナ">
 <div class="chd" style="border-color:#0e7490;background:#e0f2f7">
@@ -1946,7 +1951,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00000082-yomseibu-000-21-view.jpg?w=192&amp;amp;h=146&amp;amp;cx=54&amp;amp;cy=0&amp;amp;cw=381&amp;amp;ch=381&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">西郷隆盛生誕２００年に向け、鹿児島市電でラッピング電車を走らせる計画…プロジェクトの意見交換</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00000082-yomseibu-000-21-view.jpg?w=192&amp;h=146&amp;cx=54&amp;cy=0&amp;cw=381&amp;ch=381&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">西郷隆盛生誕２００年に向け、鹿児島市電でラッピング電車を走らせる計画…プロジェクトの意見交換</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/75cc1ff870c2b934241080ec20c27b24a3d4c921" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c15056" data-c="kyoto" data-txt="【京都市伏見区】12月6日、墨染寺で恒例の「大黒祭」が開催されます！ ランドセル祈祷やハズレなしの福引きも。 号外NET 伏見区 京都 京阪墨染駅から徒歩約5分のところにある日蓮宗「墨染寺（ぼくせんじ）」。別名「桜寺」とも呼ばれ、春には美しい桜が楽しめることで知られるお寺です。 こちらの墨染寺で、2026年12月6…">
 <div class="chd" style="border-color:#c0392b;background:#fdeeec">
@@ -2024,43 +2029,43 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-90009327-ishikawa-000-1-thumb.jpg?w=296&amp;amp;h=296&amp;amp;cx=0&amp;amp;cy=64&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">約40トンの新幹線先頭車両と綱引き 北陸新幹線の白山総合車両所が一般公開、5000人が熱中</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-90009327-ishikawa-000-1-thumb.jpg?w=296&amp;h=296&amp;cx=0&amp;cy=64&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">約40トンの新幹線先頭車両と綱引き 北陸新幹線の白山総合車両所が一般公開、5000人が熱中</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/779c6dcfc5db018688043acadfb37ace81647205" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c15069" data-c="car" data-txt="妻のハスラーを6インチ「シャコアゲ」！ 「ジムニー用バンパー流用」や「D.I.Y溶接」で唯一無二の1台 Yahoo!フォロー ジムニー ジムニー・車 Auto Messe Web">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00010007-amweb-000-1-view.jpg?w=192&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">妻のハスラーを6インチ「シャコアゲ」！ 「ジムニー用バンパー流用」や「D.I.Y溶接」で唯一無二の1台</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00010007-amweb-000-1-view.jpg?w=192&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">妻のハスラーを6インチ「シャコアゲ」！ 「ジムニー用バンパー流用」や「D.I.Y溶接」で唯一無二の1台</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/3d499db37b229186ced4974cf51ac757a0be7679" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15070" data-c="car" data-txt="テリー伊藤、“4日で5万台売れた”入手困難なスズキSUVを購入「天井が高いからいい。悪いところがない。広いしね」と絶賛 Yahoo!フォロー ジムニー ジムニー・車 BuzzFeed Japan">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-10062288-bfj-000-1-view.jpg?w=183&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=625&amp;amp;ch=625&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">テリー伊藤、“4日で5万台売れた”入手困難なスズキSUVを購入「天井が高いからいい。悪いところがない。広いしね」と絶賛</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-10062288-bfj-000-1-view.jpg?w=183&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=625&amp;ch=625&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">テリー伊藤、“4日で5万台売れた”入手困難なスズキSUVを購入「天井が高いからいい。悪いところがない。広いしね」と絶賛</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/4ccaedff92fc1525f2172bd9b08733490be05e58" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15071" data-c="car" data-txt="見て乗って試して、これはもう名車と実感した 発表直後に注文殺到で受注停止になったジムニー・ノマドにようやく試乗 Yahoo!フォロー ジムニー ジムニー・車 ENGINE WEB">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-03354458-engine-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">見て乗って試して、これはもう名車と実感した 発表直後に注文殺到で受注停止になったジムニー・ノマドにようやく試乗</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-03354458-engine-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">見て乗って試して、これはもう名車と実感した 発表直後に注文殺到で受注停止になったジムニー・ノマドにようやく試乗</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/f03e26b423dde02d36b2fe5e9797cdaafdf677df" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15072" data-c="car" data-txt="代走切り札・辰見 カープ昇給率歴代３位３４７％２１００万円更改 使い道は愛車ジムニーのカスタム「顔から変えてみよう」 Yahoo!フォロー ジムニー ジムニー・車 デイリースポーツ">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00000032-dal-000-3-view.jpg?w=192&amp;amp;h=180&amp;amp;cx=134&amp;amp;cy=0&amp;amp;cw=2066&amp;amp;ch=2066&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">代走切り札・辰見 カープ昇給率歴代３位３４７％２１００万円更改 使い道は愛車ジムニーのカスタム「顔から変えてみよう」</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00000032-dal-000-3-view.jpg?w=192&amp;h=180&amp;cx=134&amp;cy=0&amp;cw=2066&amp;ch=2066&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">代走切り札・辰見 カープ昇給率歴代３位３４７％２１００万円更改 使い道は愛車ジムニーのカスタム「顔から変えてみよう」</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/bc030ec95f17ce41745df29297716504a5dd423c" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15073" data-c="car" data-txt="【広島】球団３番目の大幅昇給！辰見鴻之介が３４７％で更改 ４７０万円→２２００万円のアップ分で愛車ジムニーをカスタム 代走２７盗塁のプロ野球新記録を樹立 Yahoo!フォロー ジムニー ジムニー・車 スポーツ報知">
 <div class="chd" style="border-color:#2563eb;background:#e8f0fd">
 <span class="cat" style="background:#2563eb">ジムニー・車</span><span class="bnm">Yahoo!フォロー ジムニー</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-11271212-sph-000-1-view.jpg?w=184&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=1147&amp;amp;ch=1147&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">【広島】球団３番目の大幅昇給！辰見鴻之介が３４７％で更改 ４７０万円→２２００万円のアップ分で愛車ジムニーをカスタム 代走２７盗塁のプロ野球新記録を樹立</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-11271212-sph-000-1-view.jpg?w=184&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=1147&amp;ch=1147&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚙</div>'"><div class="name">【広島】球団３番目の大幅昇給！辰見鴻之介が３４７％で更改 ４７０万円→２２００万円のアップ分で愛車ジムニーをカスタム 代走２７盗塁のプロ野球新記録を樹立</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/e004b0b6bf4c20dd94c5c953c9a12e994a73b132" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー ジムニー）</a></div>
 </div><div class="card" id="c15074" data-c="air" data-txt="格安航空会社がファーストクラスを導入 気になる全貌はいかに「あまりにも質素」「よくてもセカンドクラス」 Yahoo!フォロー LCC 航空 クーリエ・ジャポン">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/28</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00000007-courrier-000-1-view.jpg?w=192&amp;amp;h=108&amp;amp;cx=567&amp;amp;cy=0&amp;amp;cw=1194&amp;amp;ch=1194&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">格安航空会社がファーストクラスを導入 気になる全貌はいかに「あまりにも質素」「よくてもセカンドクラス」</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261128-00000007-courrier-000-1-view.jpg?w=192&amp;h=108&amp;cx=567&amp;cy=0&amp;cw=1194&amp;ch=1194&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">格安航空会社がファーストクラスを導入 気になる全貌はいかに「あまりにも質素」「よくてもセカンドクラス」</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/0b87cc98c531cbb85a077d21f3482707fdd9e6b6" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15075" data-c="admov" data-txt="平成素人図鑑 放課後ポルノビデオ こっそり集めた秘蔵コレクションNo.4 MGS 3P・4P新着 動画 品番920JJJK-014・2026/11/28配信開始。レーベル平成コレクション。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -2180,31 +2185,31 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/27</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-00000105-reut-000-2-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">ノルウェーＬＣＣ、運航子会社が破産申請 燃料高騰が打撃</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-00000105-reut-000-2-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">ノルウェーＬＣＣ、運航子会社が破産申請 燃料高騰が打撃</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/88a38bb1cd69339332871d47e0c0f38262b91065" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15027" data-c="air" data-txt="出張帰りのLCCの機内 「何か足に当たってる？」 座席の下から仏様がこんにちは！の衝撃体験【漫画】 Yahoo!フォロー LCC 航空 まいどなニュース">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/27</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-11812919-maidonans-000-43168670-view.jpg?w=192&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">出張帰りのLCCの機内 「何か足に当たってる？」 座席の下から仏様がこんにちは！の衝撃体験【漫画】</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-11812919-maidonans-000-43168670-view.jpg?w=192&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">出張帰りのLCCの機内 「何か足に当たってる？」 座席の下から仏様がこんにちは！の衝撃体験【漫画】</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/701c0e2d3911c772d8f1d7c575c6144d46ed44ec" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15028" data-c="air" data-txt="苦境のノルウェーＬＣＣ、リース会社が機材返還要求 圧力強まる Yahoo!フォロー LCC 航空 ロイター">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/27</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-00000091-reut-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">苦境のノルウェーＬＣＣ、リース会社が機材返還要求 圧力強まる</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-00000091-reut-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">苦境のノルウェーＬＣＣ、リース会社が機材返還要求 圧力強まる</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/2bf1337f788cff3878958fd0921d34b5e6871587" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15029" data-c="air" data-txt="韓国・エアプサンなどLCC3社、2027年3月に統合へ…本社は釜山に Yahoo!フォロー LCC 航空 KOREA WAVE">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/27</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-03664431-clc_korea-000-1-view.jpg?w=192&amp;amp;h=128&amp;amp;cx=169&amp;amp;cy=0&amp;amp;cw=683&amp;amp;ch=683&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国・エアプサンなどLCC3社、2027年3月に統合へ…本社は釜山に</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-03664431-clc_korea-000-1-view.jpg?w=192&amp;h=128&amp;cx=169&amp;cy=0&amp;cw=683&amp;ch=683&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国・エアプサンなどLCC3社、2027年3月に統合へ…本社は釜山に</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/ab0bd57e7125eb62ab797c9e578599f579045fab" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15030" data-c="air" data-txt="【LCCピーチ】顧客の個人情報、最大約944万件漏えい 外部サービス「KARTE」への不正アクセスの影響で Yahoo!フォロー LCC 航空 MBSニュース">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/27</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-00096909-mbsnews-000-2-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">【LCCピーチ】顧客の個人情報、最大約944万件漏えい 外部サービス「KARTE」への不正アクセスの影響で</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261127-00096909-mbsnews-000-2-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">【LCCピーチ】顧客の個人情報、最大約944万件漏えい 外部サービス「KARTE」への不正アクセスの影響で</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/c9435a9bc992fc655d7c1f8e58a0a006f662d28f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c15034" data-c="admov" data-txt="物件の案内で汗まみれになった肌色ストッキングの足、20代の不動産女、妻の焦点の合わない目、そして半端ない脚マンコ、口マンコ… マンコ。 那賀崎ゆきね MGS パンスト新着 動画 品番921KTDH-012・2026/11/27配信開始。レーベルFetishWoman。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -2324,19 +2329,19 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/26</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261126-10004304-tetsucom-000-1-view.jpg?w=337&amp;amp;h=192&amp;amp;cx=73&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">マイクロバスが「鉄道シミュレーター車両」に⁉ 東急グループが開発「RideLIVE」、2027年2月から順次イベント展開</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261126-10004304-tetsucom-000-1-view.jpg?w=337&amp;h=192&amp;cx=73&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">マイクロバスが「鉄道シミュレーター車両」に⁉ 東急グループが開発「RideLIVE」、2027年2月から順次イベント展開</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/9b61a8c9b38225c95dacc4829426024d3c16b758" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14986" data-c="air" data-txt="韓国3社統合LCCの本社 釜山に確定＝来年3月発足へ Yahoo!フォロー LCC 航空 聯合ニュース">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/26</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261126-00543311-yonh-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国3社統合LCCの本社 釜山に確定＝来年3月発足へ</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261126-00543311-yonh-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">韓国3社統合LCCの本社 釜山に確定＝来年3月発足へ</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/14712b7cbac6a7ea544849de4ec305ce0c8a1a9f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c14987" data-c="air" data-txt="ノルウェー格安航空ノース・アトランティック、財務「危機的」 株価85％急落 Yahoo!フォロー LCC 航空 ロイター">
 <div class="chd" style="border-color:#4338ca;background:#eae9fb">
 <span class="cat" style="background:#4338ca">航空</span><span class="bnm">Yahoo!フォロー LCC</span><span class="dt">2026/11/26</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261126-00000030-reut-000-2-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">ノルウェー格安航空ノース・アトランティック、財務「危機的」 株価85％急落</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261126-00000030-reut-000-2-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>✈️</div>'"><div class="name">ノルウェー格安航空ノース・アトランティック、財務「危機的」 株価85％急落</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/3f1ae396a2a03bd59cdc3c7c24cd161263422aad" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー LCC）</a></div>
 </div><div class="card" id="c14991" data-c="kyoto" data-txt="京都三条京阪［ディオスマーラータン 京都店］鴨川を眺めながら、自分好みの麻辣湯を グッチジャパンの京都最新グルメ 京都 鴨川の絶景と麻辣湯の融合 三条大橋の西側、三条通沿いのビル3階 ［ディオスマーラータン 京都店］が2026年3月10日オープン。 窓の向こうに鴨川が広がる、開放感たっぷりの麻辣湯専…">
 <div class="chd" style="border-color:#c0392b;background:#fdeeec">
@@ -2426,13 +2431,13 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/25</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261125-00005124-kkbvc-000-1-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">高見馬場交差点にポケットパーク こたつも！？ 鹿児島県</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261125-00005124-kkbvc-000-1-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">高見馬場交差点にポケットパーク こたつも！？ 鹿児島県</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/3aab2c7742459d47d30be529fef4ea597c61177f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c14933" data-c="rail" data-txt="カニ味噌×バターフランス 梅あん×牛皮 真っ黒な見た目と裏腹に…栗の甘み感じる「ブラックオータム」 福井の人気パン店に秋の限定商品が続々 Yahoo!フォロー 路面電車 鉄道ニュース 福井テレビ">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/25</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261125-90017957-ftb-000-1-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">カニ味噌×バターフランス 梅あん×牛皮 真っ黒な見た目と裏腹に…栗の甘み感じる「ブラックオータム」 福井の人気パン店に秋の限定商品が続々</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261125-90017957-ftb-000-1-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">カニ味噌×バターフランス 梅あん×牛皮 真っ黒な見た目と裏腹に…栗の甘み感じる「ブラックオータム」 福井の人気パン店に秋の限定商品が続々</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/44918b6c5bf7e548cbbb4268dad0a0dbf0e78bcb" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c14944" data-c="kyoto" data-txt="京都人には祇園祭の厄除けちまきの印象が強すぎる件 京都目線 京都 ・京都で「ちまき」と言えば食べられない笹の詰まった祇園祭の厄除けちまきを想像してしまいます。 ・もちろん、和菓子や中華のちまきが売っていますので食べる機会はありますが、どちらかと言…">
 <div class="chd" style="border-color:#c0392b;background:#fdeeec">
@@ -2534,7 +2539,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 路面電車</span><span class="dt">2026/11/24</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261124-23106072-rsk-000-2-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">来年3月の路面電車の岡山駅前広場への乗り入れ前に 12月14日実際のレールで試験走行</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261124-23106072-rsk-000-2-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚋</div>'"><div class="name">来年3月の路面電車の岡山駅前広場への乗り入れ前に 12月14日実際のレールで試験走行</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/c9bfef7f5ca7edeee56822232ab93aeed67f6323" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 路面電車）</a></div>
 </div><div class="card" id="c14905" data-c="thai" data-txt="ホーチミン地下鉄でレタントンへ、アオザイマッサージ屋は壊滅したのか？ パタヤ千夜一夜 タイ・パタヤ ひさしぶりにホーチミンにやって来た。 前回のベトナム旅行ではハノイ泊だったので、ホーチミンは約3年ぶりの滞在だ。 その間にホーチミンで起きた大きな変化といえば、ホーチミン地下鉄の開…">
 <div class="chd" style="border-color:#b7791f;background:#fbf3e0">
@@ -2582,19 +2587,19 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/23</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261123-90040056-sut-000-1-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">ミニ電車・電車洗浄体験・バス運転手体験も 子供たち「乗り物の世界」満喫 伊豆箱根鉄道本社でふれ合いイベント開催 静岡・三島市</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261123-90040056-sut-000-1-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">ミニ電車・電車洗浄体験・バス運転手体験も 子供たち「乗り物の世界」満喫 伊豆箱根鉄道本社でふれ合いイベント開催 静岡・三島市</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/c74383adc8eb7a243ee21cd0ab2deb4f3673e4a2" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14849" data-c="rail" data-txt="「運転手さんになりました」チカホで市電フェスティバル 路面電車に親しむイベントにぎわう 札幌市 Yahoo!フォロー 鉄道イベント 鉄道ニュース STVニュース北海道">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/23</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261123-04455519-stv-000-4-thumb.jpg?w=299&amp;amp;h=168&amp;amp;cx=2&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">「運転手さんになりました」チカホで市電フェスティバル 路面電車に親しむイベントにぎわう 札幌市</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261123-04455519-stv-000-4-thumb.jpg?w=299&amp;h=168&amp;cx=2&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">「運転手さんになりました」チカホで市電フェスティバル 路面電車に親しむイベントにぎわう 札幌市</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/a25ab0604d3f2da12acd10dd68875568f9e9a50d" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14850" data-c="rail" data-txt="岳南電車に乗ってさあ出発！ 愛犬と「遠くに散歩に行く」イベント 静岡・富士市 Yahoo!フォロー 鉄道イベント 鉄道ニュース 静岡朝日テレビ">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/23</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261123-00103680-satvv-000-1-thumb.jpg?w=298&amp;amp;h=168&amp;amp;cx=1&amp;amp;cy=0&amp;amp;cw=296&amp;amp;ch=168&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">岳南電車に乗ってさあ出発！ 愛犬と「遠くに散歩に行く」イベント 静岡・富士市</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261123-00103680-satvv-000-1-thumb.jpg?w=298&amp;h=168&amp;cx=1&amp;cy=0&amp;cw=296&amp;ch=168&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">岳南電車に乗ってさあ出発！ 愛犬と「遠くに散歩に行く」イベント 静岡・富士市</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/9b89867451a1ac18ea3194a99900bb9fae7aef44" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14857" data-c="kyoto" data-txt="大阪京橋［居酒屋とよ］世代交代しても変わらない人気ぶり グッチジャパンの京都最新グルメ 京都 京橋の名店「居酒屋とよ」 大阪京橋に1992年創業の老舗立ち飲み店。 豪快な海鮮に逸品などインパクトあるメニューがズラリ。 特に「まぐろホホ肉のあぶり」の調理で店主が火を使って焼き…">
 <div class="chd" style="border-color:#c0392b;background:#fdeeec">
@@ -2666,13 +2671,13 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/22</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261122-00933959-nihonkai-000-1-view.jpg?w=144&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=1496&amp;amp;ch=1496&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">感謝の気持ちで若桜号ピカピカに 若桜鉄道で初の車両清掃ボランティアイベント 地元住民ら20人心込め</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261122-00933959-nihonkai-000-1-view.jpg?w=144&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=1496&amp;ch=1496&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">感謝の気持ちで若桜号ピカピカに 若桜鉄道で初の車両清掃ボランティアイベント 地元住民ら20人心込め</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/318db7392cb53791022ab286f3979c2f5ec8fe61" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14795" data-c="rail" data-txt="観光列車「あめつち」で地酒ぐびっ ＪＲ西日本 １２月まで土日イベント Yahoo!フォロー 鉄道イベント 鉄道ニュース 山陰中央新報">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/22</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261122-00000001-saninchuo-000-1-view.jpg?w=192&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=800&amp;amp;ch=800&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">観光列車「あめつち」で地酒ぐびっ ＪＲ西日本 １２月まで土日イベント</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261122-00000001-saninchuo-000-1-view.jpg?w=192&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=800&amp;ch=800&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">観光列車「あめつち」で地酒ぐびっ ＪＲ西日本 １２月まで土日イベント</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/08b4fa895af5ec6483db32261055a50cc7de404f" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14804" data-c="myfans" data-txt="レスになった専業主婦 セレブ人妻33歳の本気イキ 大志-Taishi- AV男優の裏垢 myfans レスになった専業主婦、セレブ人妻33歳の本気イキ。以前3Pしたスタイル抜群の専業主婦の方。">
 <div class="chd" style="border-color:#7c3aed;background:#f1eafd">
@@ -2720,13 +2725,13 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/21</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261121-00000029-minkei-000-2-view.jpg?w=192&amp;amp;h=144&amp;amp;cx=300&amp;amp;cy=0&amp;amp;cw=900&amp;amp;ch=900&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">千葉駅で「千葉えきまつり」 屋台横丁や鉄道企画でにぎわい</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261121-00000029-minkei-000-2-view.jpg?w=192&amp;h=144&amp;cx=300&amp;cy=0&amp;cw=900&amp;ch=900&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">千葉駅で「千葉えきまつり」 屋台横丁や鉄道企画でにぎわい</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/3ad2aaa50b6f7988dfd97ac6ea0f30239a764f35" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14759" data-c="rail" data-txt="《1人で電車移動も》地上波から消えていた人気アイドル（55） イベントギャラ50万でも驕らない「堅実な芸能活動」 Yahoo!フォロー 鉄道イベント 鉄道ニュース 女性自身">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/21</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261121-00000019-jisin-000-1-view.jpg?w=192&amp;amp;h=192&amp;amp;cx=0&amp;amp;cy=0&amp;amp;cw=1200&amp;amp;ch=1200&amp;amp;order=c2r&amp;amp;pri=l&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">《1人で電車移動も》地上波から消えていた人気アイドル（55） イベントギャラ50万でも驕らない「堅実な芸能活動」</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261121-00000019-jisin-000-1-view.jpg?w=192&amp;h=192&amp;cx=0&amp;cy=0&amp;cw=1200&amp;ch=1200&amp;order=c2r&amp;pri=l&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">《1人で電車移動も》地上波から消えていた人気アイドル（55） イベントギャラ50万でも驕らない「堅実な芸能活動」</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/e8cb7e2676f4a9f4a3da636e82cb6757f8aedcb1" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14766" data-c="thai" data-txt="バンコクの相席屋台で自己紹介したら…かわいい名前が次々に！ YouTube DK-Travel 〜嫁探しの旅〜 タイ・パタヤ バンコクの相席屋台で自己紹介したら…かわいい名前が次々に！。旅の続きは、このショートの関連動画から本編へ。 過去の旅の映像から編集しています。価格・設備・交通事情は撮影当時のもので…">
 <div class="chd" style="border-color:#b7791f;background:#fbf3e0">
@@ -2858,13 +2863,13 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/19</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261119-11810050-ksbv-000-43094049-view.jpg?w=341&amp;amp;h=192&amp;amp;cx=75&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">JR西日本 「みずほPayPayドーム福岡」のイベント開催に合わせて臨時「ひかり」（博多→岡山方面）を運行 岡山</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261119-11810050-ksbv-000-43094049-view.jpg?w=341&amp;h=192&amp;cx=75&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">JR西日本 「みずほPayPayドーム福岡」のイベント開催に合わせて臨時「ひかり」（博多→岡山方面）を運行 岡山</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/13a0eb417cc0e04ccb119d54b0a1d7114736f33e" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14654" data-c="rail" data-txt="南海の観光列車「GRAN天空」で初のクリスマスイベントを開催！ 音楽と美食を楽しむ特別列車が12月24日に運行 Yahoo!フォロー 鉄道イベント 鉄道ニュース VAGUE">
 <div class="chd" style="border-color:#57534e;background:#f0efec">
 <span class="cat" style="background:#57534e">鉄道ニュース</span><span class="bnm">Yahoo!フォロー 鉄道イベント</span><span class="dt">2026/11/19</span>
 </div>
-<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261119-10476211-vague-000-1-view.jpg?w=288&amp;amp;h=192&amp;amp;cx=48&amp;amp;cy=0&amp;amp;cw=192&amp;amp;ch=192&amp;amp;up=0&amp;amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">南海の観光列車「GRAN天空」で初のクリスマスイベントを開催！ 音楽と美食を楽しむ特別列車が12月24日に運行</div></div>
+<div class="crow"><img class="thumb" src="https://follow-pctr.c.yimg.jp/t/amd-img/20261119-10476211-vague-000-1-view.jpg?w=288&amp;h=192&amp;cx=48&amp;cy=0&amp;cw=192&amp;ch=192&amp;up=0&amp;q=70" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\'thumb ph\'>🚃</div>'"><div class="name">南海の観光列車「GRAN天空」で初のクリスマスイベントを開催！ 音楽と美食を楽しむ特別列車が12月24日に運行</div></div>
 <div class="custw"><a class="cust" href="https://news.yahoo.co.jp/articles/96b8cd44f335fbbc2ab0bb07551825d348cfebf0" target="_blank" rel="noopener">🔗 元記事を読む（Yahoo!フォロー 鉄道イベント）</a></div>
 </div><div class="card" id="c14664" data-c="admov" data-txt="クソほどシコれる 黒パンスト×肉感ポーズ 下品な淫語責めと悩殺ボディで大量射精を誘発する小悪魔 糸井瑠花 MGS パンスト新着 動画 品番337MILK-314・2026/11/19配信開始。レーベルMILK。">
 <div class="chd" style="border-color:#9c27b0;background:#f5e8f7">
@@ -7297,12 +7302,15 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 </div>
 <div id="ft">
 <details><summary>監視中のブログ一覧（50サイト）</summary><ul><li>Kyotopi</li><li>京都のお墨付き！</li><li>ラーメンマニアがおすすめの京都ラーメン</li><li>号外NET 伏見区</li><li>京都速報</li><li>京都観光旅行ガイド</li><li>グッチジャパンの京都最新グルメ</li><li>京都目線</li><li>京都三昧、書き候</li><li>滋賀つーしん</li><li>パタヤ千夜一夜</li><li>gontaro blog</li><li>theoactoneのブログ</li><li>のりすけブログ</li><li>48rider.com</li><li>ジムニーfamilyドットコム</li><li>京福電鉄 お知らせ（公式）</li><li>Google ニュース「京福電気鉄道」</li><li>前面展望 まとめ（livedoor）</li><li>性癖エロ画像 センギリ</li><li>ながえSTYLE（メーカー公式・作品新着）</li><li>YouTube【公式】RANDENチャンネル @RANDEN_Official</li><li>YouTube 正史 @正史-m6t</li><li>YouTube 男前倶楽部 @bangkok.pattaya</li><li>YouTube DKのサバイサバイちゃんねる @DKsabai</li><li>YouTube MOTO中尉 Thailand Japanese Biker @MOTO中尉</li><li>YouTube DK-Travel 〜嫁探しの旅〜 @DK-Travel555</li><li>YouTube ポメこやちゃんねる @koyachannel9073</li><li>みんカラ ジムニーシエラ（パーツレビュー／整備手帳／Q&amp;A）</li><li>みんカラ検索 MDV-M912</li><li>Yahoo!フォロー「路面電車」</li><li>Yahoo!フォロー「鉄道イベント」</li><li>Yahoo!フォロー「ジムニー（スズキ）」</li><li>Yahoo!フォロー「格安航空会社（LCC）」</li><li>MGS動画 3P・4Pジャンル新着</li><li>MGS動画 パンストモノジャンル新着</li><li>MGS動画 黒人男優ジャンル新着</li><li>myfans（フォロー中クリエイターの新着）</li><li>Pcolle お気に入りタイムライン</li><li>食べログ 保存リスト（68店舗・同期）</li><li>X 嵐電（動画検索）</li><li>X 嵐電【公式】@Randen_Official</li><li>X ラド観光／FDA @rado_fda</li><li>Instagram @kyotram（KYOTRAM・実質休止）</li><li>Instagram @randengreen（嵐電グリーン）</li><li>Instagram @fujibakama.r（嵐電沿線フジバカマプロジェクト）</li><li>Instagram @hanahoko_official（嵐山駅はんなり・ほっこりスクエア）</li><li>Instagram @gun_dan127（重厚軍団）</li><li>Instagram @maadxear_</li><li>価格.com 新着通知リスト（Myページ）</li></ul></details>
-<p>記事をタップすると写真・要約・元記事リンクが開きます。要約は各ブログの公開記事を基に自動生成しています。写真は各記事より引用（リンク先に著作権あり）。</p>
+<p>「元記事を読む」を押すと、元の記事が新しいタブで開きます。写真は各記事より引用（リンク先に著作権あり）。検索は題名・ブログ名・店名などで、空白で区切ると絞り込めます。</p>
 </div>
 <script>
 /* 2026-11-23 同じ日の中を「媒体→作成者」の順にまとめて連続表示（各グループは初出位置・表示時のみ並替。媒体=X/YouTube/IG/Yahoo!/みんカラ/MGS/myfans/Pcolle/それ以外はブログ・サイト） */
 (function _grpSame(){function med(cd,b){var c=cd.dataset.c;if(c==='myfans'||c==='pcolle')return c;var P=[['X ','X'],['YouTube','YouTube'],['IG ','IG'],['Yahoo!','Yahoo'],['みんカラ','minkara'],['MGS ','MGS'],['Google ニュース','gnews']];for(var i=0;i<P.length;i++){if(b.indexOf(P[i][0])===0)return P[i][1];}return 'blog';}document.querySelectorAll('.cards[data-date]').forEach(function(g){if(!/^\d{4}-\d{2}-\d{2}$/.test(g.getAttribute('data-date')))return;var mo=[],mm={};[].slice.call(g.children).forEach(function(cd){var bn=cd.querySelector('.bnm');var b=bn?(bn.textContent||'').trim():'';var k=b;if(cd.dataset.c==='pcolle'){var pm=(cd.dataset.txt||'').match(/販売者[:：]\s*([^・]+)/);if(pm)k=pm[1].trim();}var md=med(cd,b);if(!Object.prototype.hasOwnProperty.call(mm,md)){mm[md]={o:[],a:{}};mo.push(md);}var G=mm[md];if(!Object.prototype.hasOwnProperty.call(G.a,k)){G.a[k]=[];G.o.push(k);}G.a[k].push(cd);});mo.forEach(function(md){var G=mm[md];G.o.forEach(function(k){G.a[k].forEach(function(cd){g.appendChild(cd);});});});});})();
-var q='';var cat='all';
+var q='';var cat='all';var qs=[];
+/* 2026-12-05 検索：入力だけ小文字にして比べていたため、英大文字を含む語が1件も当たらなかった（Kyotopi 0件・YouTube 2件/96枚）。両側を同じ形にそろえ、ブログ名・題名も対象に。空白区切り＝すべて含むもの */
+function _nz(s){s=String(s||'');try{s=s.normalize('NFKC');}catch(e){}return s.toLowerCase().replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});}
+function _qm(cd){if(!qs.length)return true;var t=cd._t||(cd._t=_nz((cd.dataset.txt||'')+' '+(cd.textContent||'')));for(var i=0;i<qs.length;i++){if(t.indexOf(qs[i])<0)return false;}return true;}
 var SEP=['adimg','admov','pcolle','myfans','tabelog'];
 var ADALL=['adimg','admov','pcolle','myfans'];
 function inAll(c){return SEP.indexOf(c)<0}
@@ -7312,7 +7320,7 @@ function subMatch(cd){if(!window.subf||window.subf==='all'||cat==='all')return t
 function apply(){
   var shown=0;
   document.querySelectorAll('.card').forEach(function(cd){
-    var ok=catMatch(cd.dataset.c)&&(!q||cd.dataset.txt.indexOf(q)>=0)&&subMatch(cd);
+    var ok=catMatch(cd.dataset.c)&&_qm(cd)&&subMatch(cd);
     cd.style.display=ok?'':'none';if(ok)shown++;
   });
   document.querySelectorAll('.cards').forEach(function(g){
@@ -7323,18 +7331,19 @@ function apply(){
   var ovshown=0;
   document.querySelectorAll('.ovt').forEach(function(b){
     var t=document.getElementById(b.dataset.target);
-    var ok=catMatch(b.dataset.c)&&(!q||(t&&t.dataset.txt.indexOf(q)>=0));
+    var ok=catMatch(b.dataset.c)&&(!q||(t&&_qm(t)));
     b.style.display=ok?'':'none';if(ok)ovshown++;
   });
   var so=document.querySelector('.secov'),ow=document.querySelector('.ovw');
   if(so&&ow){so.style.display=ovshown?'':'none';ow.style.display=ovshown?'':'none';
     var sn=so.querySelector('.n');if(sn)sn.textContent=ovshown;}
-  document.getElementById('none').style.display=shown?'none':'block';
+  var _ne=document.getElementById('none');_ne.style.display=shown?'none':'block';
+  if(!shown&&qs.length){var _o=0;document.querySelectorAll('.card').forEach(function(cd){if(_qm(cd))_o++;});if(!_ne.dataset.t0)_ne.dataset.t0=_ne.textContent;_ne.textContent=_ne.dataset.t0+(_o?'（このカテゴリには無し。ほかのカテゴリに '+_o+'件あります）':'');}
 }
 document.querySelectorAll('.chip').forEach(function(ch){ch.addEventListener('click',function(){
   document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
   ch.classList.add('on');cat=ch.dataset.c;apply();});});
-document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();apply();});
+document.getElementById('q').addEventListener('input',function(e){q=_nz(e.target.value.trim());qs=q.split(/\s+/).filter(Boolean);apply();});
 document.querySelectorAll('.crow').forEach(function(r){r.addEventListener('click',function(){var cd=r.parentElement;var was=cd.classList.contains('open');document.querySelectorAll('.card.open').forEach(function(o){o.classList.remove('open')});if(!was)cd.classList.add('open');});});
 document.querySelectorAll('.ovt').forEach(function(b){b.addEventListener('click',function(){
   var t=document.getElementById(b.dataset.target);if(!t)return;
@@ -7343,7 +7352,7 @@ document.querySelectorAll('.ovt').forEach(function(b){b.addEventListener('click'
     document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.c===back)});apply();}
   t.classList.add('open');t.scrollIntoView({behavior:'smooth',block:'center'});
   t.classList.add('flash');setTimeout(function(){t.classList.remove('flash')},2200);});});
-apply();
+apply();document.documentElement.classList.add('jsr');
 /* 当日+前日24時間分をNEW表記(PC/iPhone共通・クライアント日付JST基準) 2026-07-29拡張=0-3時のみだった窓を前日+当日へ */
 (function(){function _jt(){var d=new Date(Date.now()+324e5);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
 function _yt(){var d=new Date(Date.now()+324e5-864e5);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
@@ -7353,13 +7362,13 @@ _mkNew();})();
 (function(){window.subf='all';
 var CATS=[['ラーメン',['ラーメン','つけ麺','油そば','まぜそば','担々麺']],['カレー',['カレー']],['うどん•蕎麦',['うどん','そば','蕎麦','麺類']],['中華',['中華','四川']],['洋食',['洋食','ハンバーグ','ステーキ','オムライス','ピザ','パスタ','バル']],['和食',['和食','日本料理','割烹','寿司','天ぷら','居酒屋','食堂','丼','うなぎ','鍋','とんかつ','焼肉','創作料理','豚料理','牛料理']],['カフェ',['カフェ','喫茶','スイーツ','甘味']]];
 var c2b={};
-document.querySelectorAll('.card').forEach(function(cd){var bn=cd.querySelector('.bnm');var b=bn?(bn.textContent||'').trim():'';var c=cd.dataset.c;if(c==='pcolle'){var _pm=(cd.dataset.txt||'').match(/販売者[:：]\s*([^・]+)/);b=_pm?_pm[1].trim():'販売者不明';}cd.setAttribute('data-blog',b);if(c==='tabelog'){var _tp=(cd.dataset.txt||'').trim().split(' ');var g=_tp.length>=2?_tp[_tp.length-2]:'';var cols=[];CATS.forEach(function(pr){for(var i=0;i<pr[1].length;i++){if(g.indexOf(pr[1][i])>=0){cols.push(pr[0]);break;}}});cd.setAttribute('data-tcol',cols.join('|'));}else{(c2b[c]=c2b[c]||{});if(b)c2b[c][b]=1;if(c==='kyoto'||c==='shiga'){(c2b['kyotoshiga']=c2b['kyotoshiga']||{});if(b)c2b['kyotoshiga'][b]=1;}}});
+document.querySelectorAll('.card').forEach(function(cd){var bn=cd.querySelector('.bnm');var b=bn?(bn.textContent||'').trim():'';var c=cd.dataset.c;if(c==='pcolle'){var _pm=(cd.dataset.txt||'').match(/販売者[:：]\s*([^・]+)/);b=_pm?_pm[1].trim():(b||'販売者不明');}cd.setAttribute('data-blog',b);if(c==='tabelog'){var _tp=(cd.dataset.txt||'').trim().split(' ');var g=_tp.length>=2?_tp[_tp.length-2]:'';var cols=[];CATS.forEach(function(pr){for(var i=0;i<pr[1].length;i++){if(g.indexOf(pr[1][i])>=0){cols.push(pr[0]);break;}}});cd.setAttribute('data-tcol',cols.join('|'));}else{(c2b[c]=c2b[c]||{});if(b)c2b[c][b]=1;if(c==='kyoto'||c==='shiga'){(c2b['kyotoshiga']=c2b['kyotoshiga']||{});if(b)c2b['kyotoshiga'][b]=1;}}});
 var chips=document.getElementById('chips');if(!chips)return;
 var sub=document.createElement('div');sub.id='subchips';chips.parentNode.insertBefore(sub,chips.nextSibling);
 var stl=document.createElement('style');stl.textContent='#subchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;padding:5px 0 4px;border-top:1px solid rgba(255,255,255,.2)}#subchips:empty{display:none}#subchips .schip{font-size:11px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-weight:700;user-select:none;-webkit-user-select:none;white-space:nowrap}#subchips .schip.on{background:#ffd23f;color:#3a2600}';document.head.appendChild(stl);
 function build(c){window.subf='all';var items=null;if(c==='tabelog'){var pres={};document.querySelectorAll('.card[data-c="tabelog"]').forEach(function(cd){(cd.dataset.tcol||'').split('|').filter(Boolean).forEach(function(k){pres[k]=1;});});items=CATS.map(function(p){return p[0];}).filter(function(n){return pres[n];});}else if(c!=='all'&&c2b[c]&&Object.keys(c2b[c]).length>1){items=Object.keys(c2b[c]);var _kd=function(n){if(n.indexOf('YouTube')===0)return 1;if(n.indexOf('IG ')===0)return 4;if(n.indexOf('X ')===0)return 3;if(/^(京福電鉄|ながえSTYLE|MGS )/.test(n)||n.indexOf('公式')>=0)return 0;return 2;};items.sort(function(a,b){var k=_kd(a)-_kd(b);if(k)return k;try{return a.localeCompare(b,'ja');}catch(e){return a<b?-1:(a>b?1:0);}});}
  if(!items||!items.length){sub.innerHTML='';return;}
- var html='<span class="schip on" data-s="all">すべて</span>';items.forEach(function(n){html+='<span class="schip" data-s="'+n.replace(/"/g,'&quot;')+'">'+n+'</span>';});sub.innerHTML=html;if(window._subNew)window._subNew();
+ var html='<span class="schip on" data-s="all">すべて</span>';sub.innerHTML=html;items.forEach(function(n){var _s=document.createElement('span');_s.className='schip';_s.setAttribute('data-s',n);_s.textContent=n;sub.appendChild(_s);});/* 2026-12-05 名前は文字として入れる（外部の表示名にタグが入っていても動かさない） */if(window._subNew)window._subNew();
  sub.querySelectorAll('.schip').forEach(function(sc){sc.addEventListener('click',function(){sub.querySelectorAll('.schip').forEach(function(x){x.classList.remove('on')});sc.classList.add('on');window.subf=sc.getAttribute('data-s');if(typeof apply==='function')apply();try{window.scrollTo(0,0);}catch(e){}});});}
 document.querySelectorAll('#chips .chip').forEach(function(ch){ch.addEventListener('click',function(){build(ch.dataset.c);if(typeof apply==='function')apply();try{window.scrollTo(0,0);}catch(e){}});});
 var onc=document.querySelector('#chips .chip.on');build(onc?onc.dataset.c:'all');if(typeof apply==='function')apply();

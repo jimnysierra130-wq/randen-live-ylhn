@@ -10285,7 +10285,7 @@ window._syncBot=function(){
     var g=document.getElementById('rbtn'),gs=g?g.closest('.gut'):null,ew=document.querySelector('.topbar:not(.botbar) .ekiwrap'),db=document.getElementById('datebtn'),ky=document.getElementById('kyukei2'),th=document.getElementById('themebtn');
     if(gs)bot.appendChild(gs);if(ew)bot.appendChild(ew);
     if(ky&&db)top.insertBefore(ky,db);if(th)top.appendChild(th);
-    /* 2026-12-04 ユーザー指示＝中休は休憩ではなく一旦帰る時間→出勤・退勤の枠の下へ */var ch=document.getElementById('kychu');var chr=ch?ch.closest('.kyrow'):null;if(chr&&db){chr.classList.add('sychu');db.appendChild(chr);}
+    /* 2026-12-04 中休を出退勤枠へ移す案は同日ユーザー判断で取り消し＝休憩欄の北野の下（元の位置）に戻す */
   })();
   function fwd(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('click',fn);}
   fwd('supbox2',function(){if(window._openSupPop)window._openSupPop();});

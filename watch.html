@@ -105,6 +105,7 @@ body{padding:0 6px 18px;font-size:15px;line-height:1.25;}
 .ov{display:none;background:var(--bg);padding:calc(env(safe-area-inset-top, 0px) + 12px) 2px 20px;box-sizing:border-box;min-height:100vh;flex-direction:column;}
 #detailbody{margin:auto 0;width:100%;box-sizing:border-box;}
 html.ovopen,body.ovopen{overflow:hidden;}
+#rlmsg{display:none;position:absolute;left:50%;transform:translateX(-50%);z-index:90;background:rgba(20,24,28,.95);color:#fff;border:1px solid #3a4450;border-radius:14px;padding:8px 14px;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none;}
 .ovtop{position:sticky;top:0;background:rgba(0,0,0,.97);padding:2px 0 8px;}
 .ovx{font-size:19px;font-weight:800;padding:16px 12px;border:0;border-radius:14px;background:#c0392b;color:#fff;width:100%;box-sizing:border-box;}
 .ovbot{margin-top:14px;}
@@ -192,13 +193,25 @@ window._W_RN=function(L,p){var c=window._W_RC();if(!c||c.off||!L)return null;
 function _rearEff(t){if(!t)return '';var cs=t.at||t.from||'';var p={line:((t.sline&&(''+t.sline).indexOf('北野')>=0)||t.hn===true)?'北野':'本線',dir:t.dir,lo:t.lo,lot:t.lot,cs:cs,s:cs,koubu:t.kb||null,binjo:(t.typ==='便乗'||t.type==='便乗')?1:0};var r=null;try{r=window._W_RE(p);}catch(e){r=t.kb||null;}return r||'';}
 function _rearNm(L,t){if(!L)return '';var p={lot:t&&t.lot};var n=null;try{n=window._W_RN(L,p);}catch(e){}if(n)return n;return '';}
 var MAP={},MDATE="",curTab="map",needScroll=true,lastSig="",scrolling=false,scrollT=null,VEH=null,_pgY=0;
+/* 2026-12-04夜 ユーザー指示：ダイヤル（または指）で一番上まで戻した時・一番下まで回し切った時に更新（再読み込み）する。
+   ・端から40px以上離れたあとで端に着き、0.35秒そのままなら更新（開いた直後や、詳細を閉じて上へ戻っただけでは更新しない）
+   ・先に車番データを取りに行って通信できるか確かめる。圏外なら再読み込みせず今の画面を残す（圏外で再読み込みすると画面が消えるため）
+   ・下端で更新した時は、更新後も下端に戻す */
+var _rlA={t:false,b:false},_rlT=null,_rlBusy=false,_rlH=0,_rlR=null;
+try{var _rq=JSON.parse(sessionStorage.getItem('wRl')||'null');sessionStorage.removeItem('wRl');if(_rq&&Date.now()-_rq.t<20000)_rlR=_rq;}catch(e){}
+function _rlOff(){_rlA.t=false;_rlA.b=false;if(_rlT){clearTimeout(_rlT);_rlT=null;}}
+function _rlMsg(s,ms){var el=document.getElementById('rlmsg');if(!el){el=document.createElement('div');el.id='rlmsg';document.body.appendChild(el);}var pe=_pageEl();el.style.top=(((pe&&pe.scrollTop)||0)+Math.round((window.innerHeight||200)*0.4))+'px';el.textContent=s;el.style.display='block';if(ms)setTimeout(function(){el.style.display='none';},ms);}
+function _rlGo(edge){if(_rlBusy)return;_rlBusy=true;_rlMsg('↻ 更新中…',0);var done=false;function fail(){if(done)return;done=true;_rlBusy=false;_rlOff();_rlMsg('更新できません（圏外）',1800);}var tm=setTimeout(fail,7000);try{fetch('carmap.json',{cache:'no-store'}).then(function(r){if(done)return;clearTimeout(tm);if(!r||!r.ok){fail();return;}done=true;try{sessionStorage.setItem('wRl',JSON.stringify({edge:edge,t:Date.now()}));}catch(e){}location.reload();}).catch(function(){clearTimeout(tm);fail();});}catch(e){clearTimeout(tm);fail();}}
+function _rlPos(){var e=_pageEl();if(!e)return null;var vh=window.innerHeight||e.clientHeight||0;return {y:e.scrollTop||0,mx:(e.scrollHeight||0)-vh,h:e.scrollHeight||0};}
+function _rlChk(){if(_rlBusy)return;if(document.documentElement.classList.contains('ovopen')){_rlOff();return;}var p=_rlPos();if(!p)return;if(p.h!==_rlH){_rlH=p.h;_rlA.b=false;}/* 描き直しでページの長さが変わった時は、下端の判定をいったん外す（長さが縮んで下端に着いただけでは更新しない） */if(p.mx<80){_rlOff();return;}if(p.y>40)_rlA.t=true;if(p.y<p.mx-40)_rlA.b=true;var ed=(p.y<=0&&_rlA.t)?'top':((p.y>=p.mx-1&&_rlA.b)?'bottom':'');if(_rlT){clearTimeout(_rlT);_rlT=null;}if(!ed)return;_rlT=setTimeout(function(){_rlT=null;if(_rlBusy||document.documentElement.classList.contains('ovopen'))return;var q=_rlPos();if(!q)return;if((ed==='top'&&q.y<=0&&_rlA.t)||(ed==='bottom'&&q.y>=q.mx-1&&_rlA.b)){_rlOff();_rlGo(ed);}},350);}
+function _rlInit(){if(!_rlR)return;var ed=_rlR.edge;_rlR=null;setTimeout(function(){if(ed==='bottom'){var e=_pageEl();if(e){e.scrollTop=e.scrollHeight;_syncHdr();}}_rlOff();_rlMsg('更新しました',1300);},150);}
 function _pageEl(){return document.scrollingElement||document.documentElement;}
 function _hideEl(id){var el=document.getElementById(id);if(el)el.style.display='none';}
 function _showEl(id){var el=document.getElementById(id);if(el)el.style.display='';}
 function _syncHdr(){var hd=document.getElementById('hdr');if(!hd)return;var e=_pageEl();var y=(e&&e.scrollTop)||0;hd.style.transform='translateY('+y+'px)';}
 var _lastHY=-1,_hdrRAF=false;
 function _hdrTick(){var e=_pageEl();var y=(e&&e.scrollTop)||0;if(y!==_lastHY){_lastHY=y;var hd=document.getElementById('hdr');if(hd)hd.style.transform='translateY('+y+'px)';}if(scrolling&&window.requestAnimationFrame){window.requestAnimationFrame(_hdrTick);}else{_hdrRAF=false;}}
-function _showDetail(){var dv=document.getElementById('detail');if(dv.style.display!=='flex'){var e=_pageEl();_pgY=(e&&e.scrollTop)||0;}_hideEl('hdr');_hideEl('body');_hideEl('ft');document.documentElement.classList.add('ovopen');dv.style.display='flex';dv.scrollTop=0;var e2=_pageEl();if(e2)e2.scrollTop=0;if(window.requestAnimationFrame)requestAnimationFrame(function(){var e3=_pageEl();if(e3)e3.scrollTop=0;});}
+function _showDetail(){var dv=document.getElementById('detail');if(dv.style.display!=='flex'){var e=_pageEl();_pgY=(e&&e.scrollTop)||0;}_rlOff();_hideEl('hdr');_hideEl('body');_hideEl('ft');document.documentElement.classList.add('ovopen');dv.style.display='flex';dv.scrollTop=0;var e2=_pageEl();if(e2)e2.scrollTop=0;if(window.requestAnimationFrame)requestAnimationFrame(function(){var e3=_pageEl();if(e3)e3.scrollTop=0;});}
 var curSta=(function(){try{var hk=decodeURIComponent((location.hash||'').replace('#',''));if(hk&&NAME[hk])return hk;}catch(e){}try{return localStorage.getItem('rdnSta')||'saiin';}catch(e){}return 'saiin';})();
 function saveSta(k){try{localStorage.setItem('rdnSta',k);}catch(e){}}
 /* 起動時にURLのハッシュを除去（駅は上でlocalStorage/hashから読込済）＝URLを常にwatch.htmlに固定し、簡易ブラウザが開くたびに別ウィンドウを溜めないようにする。history.replaceStateは履歴を増やさない。 */
@@ -386,7 +399,7 @@ function render(){
   lastSig=sig;
   var sc=document.scrollingElement||document.documentElement,sy=sc?sc.scrollTop:0;
   document.getElementById('body').innerHTML=renderMap();_fitStops();
-  if(needScroll){if(sc)sc.scrollTop=0;}
+  if(needScroll){if(sc)sc.scrollTop=0;_rlOff();}
   else if(sc){sc.scrollTop=sy;}
   needScroll=false;
 }
@@ -396,13 +409,13 @@ function _fitBad(r){var ts=r.querySelectorAll('.mside .mtr');for(var k=0;k<ts.le
 function _fitStops(){try{var rs=document.querySelectorAll('.mstn.sidestop');for(var i=0;i<rs.length;i++){var r=rs[i];if(!_fitBad(r))continue;r.classList.add('fit1');if(!_fitBad(r))continue;r.classList.remove('fit1');r.classList.add('fit2');if(!_fitBad(r))continue;r.classList.remove('fit2');r.classList.remove('sidestop');r.classList.add('hasstop');}}catch(e){}}
 function setTab(t){curTab=t;needScroll=true;document.getElementById('tD').className=(t==='dep')?'on':'';document.getElementById('tS').className=(t==='sys')?'on':'';document.getElementById('tM').className=(t==='map')?'on':'';render();}
 function closeOv(id){document.getElementById(id).style.display='none';document.documentElement.classList.remove('ovopen');render();}
-function closeAll(){var ovs=document.querySelectorAll('.ov');for(var i=0;i<ovs.length;i++){ovs[i].style.display='none';ovs[i].scrollTop=0;}_showEl('hdr');_showEl('body');_showEl('ft');document.documentElement.classList.remove('ovopen');if(document.body)document.body.classList.remove('ovopen');needScroll=false;render();var e=_pageEl();if(e)e.scrollTop=_pgY;_syncHdr();}
+function closeAll(){var ovs=document.querySelectorAll('.ov');for(var i=0;i<ovs.length;i++){ovs[i].style.display='none';ovs[i].scrollTop=0;}_showEl('hdr');_showEl('body');_showEl('ft');document.documentElement.classList.remove('ovopen');if(document.body)document.body.classList.remove('ovopen');needScroll=false;render();var e=_pageEl();if(e)e.scrollTop=_pgY;_syncHdr();_rlOff();}
 
 function openPick(){var b=document.getElementById('pickbody');if(!b.innerHTML){var hon='',kita='';
   for(var i=0;i<ORDER.length;i++){var k=ORDER[i][0],ln=ORDER[i][1];var btn='<button onclick="pickSta(\''+k+'\')">'+NAME[k]+'</button>';if(ln===0)hon+=btn;else kita+=btn;}
   if(NAME['katabira'])kita+='<button onclick="pickSta(\'katabira\')">'+NAME['katabira']+'</button>';
   b.innerHTML='<div class="pcols"><div class="pcol hon"><h3>本線</h3>'+hon+'</div><div class="pcol kita"><h3>北野線</h3>'+kita+'</div></div>';}
-  document.documentElement.classList.add('ovopen');var pk=document.getElementById('pick');pk.style.display='block';pk.scrollTop=0;}
+  _rlOff();document.documentElement.classList.add('ovopen');var pk=document.getElementById('pick');pk.style.display='block';pk.scrollTop=0;}
 function pickSta(k){curSta=k;saveSta(k);needScroll=true;document.getElementById('pick').style.display='none';document.documentElement.classList.remove('ovopen');render();}
 
 function nearest(la,lo){var best=null,bd=1e18;for(var k in GEO){if(!GEO.hasOwnProperty(k))continue;var g=GEO[k];
@@ -422,7 +435,7 @@ function _vpDet(ci){var o='';/* 2026-11-28 所属は表示しない */var mk=(ci
 function openVeh(car){if(!VEH||!VEH.cars){return;}var parts=(''+car).split('+'),h='';for(var p=0;p<parts.length;p++){var cn=parts[p],ci=VEH.cars[cn];h+='<div class="vpcar"><div class="vpnum">'+_cp(cn)+'号</div>'+(ci?((ci.o?('<div class="vpser">'+(ci.o.k||ci.s||'')+'</div><div class="vpcap">'+(ci.o.p||'')+'</div>'+(ci.o.n?'<div class="vpline"><span class="vpk">備考</span>'+ci.o.n+'</div>':'')):('<div class="vpser">'+(ci.s||'')+'</div>'+(ci.c?'<div class="vpcap">'+ci.c+'</div>':'')))+_vpDet(ci)):'<div class="vpser">車両情報なし</div>')+'</div>';}h+='<div class="vpcredit">'+((VEH&&VEH.meta&&VEH.meta.official_asof)?('形式・塗色・備考＝会社資料「車両一覧」（'+VEH.meta.official_asof+'現在）。その他の'):'')+'車両データ: 鉄道運用Hub（制作: 回送1406）CC BY 4.0。趣味者が編集した推定データで、鉄道事業者は関与していません。</div>';document.getElementById('detailbody').innerHTML='<div class="vptitle">車両情報</div>'+h+'<div class="ovbot"><button class="ovx" onclick="closeAll()">✕ 閉じる</button></div>';_showDetail();}
 function loadCar(){fetch('carmap.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){MAP=j.map||{};MDATE=(j.meta&&j.meta.date)||'';render();}).catch(function(){});}
 
-loadCar();render();loadVeh();setInterval(loadVeh,3600000);
+loadCar();render();loadVeh();setInterval(loadVeh,3600000);_rlInit();
 _syncHdr();setTimeout(_syncHdr,60);setTimeout(_syncHdr,300);window.addEventListener('resize',_syncHdr);
 var _lastBeat=Date.now(),_beatIv=null,_renderIv=null;
 var _cdF={},_nextEv=Infinity;
@@ -439,6 +452,6 @@ window.addEventListener('pageshow',_wake);window.addEventListener('focus',_wake)
 /* 画面ONで復帰イベントが来ない機種向け：タッチ/クラウン(ホイール)を触れたら停止から自動再開 */
 document.addEventListener('touchstart',function(){if(Date.now()-_lastBeat>1400)_wake();},{passive:true});
 window.addEventListener('wheel',function(){if(Date.now()-_lastBeat>800)_wake();},{passive:true});
-window.addEventListener('scroll',function(){_syncHdr();scrolling=true;if(Date.now()-_lastBeat>1400)_wake();if(!_hdrRAF&&window.requestAnimationFrame){_hdrRAF=true;window.requestAnimationFrame(_hdrTick);}if(scrollT)clearTimeout(scrollT);scrollT=setTimeout(function(){scrolling=false;render();},400);},{passive:true});
+window.addEventListener('scroll',function(){_syncHdr();_rlChk();scrolling=true;if(Date.now()-_lastBeat>1400)_wake();if(!_hdrRAF&&window.requestAnimationFrame){_hdrRAF=true;window.requestAnimationFrame(_hdrTick);}if(scrollT)clearTimeout(scrollT);scrollT=setTimeout(function(){scrolling=false;render();},400);},{passive:true});
 setInterval(loadCar,90000);
 </script><script>(function(){function chk(){try{if(Date.now()-_lastBeat>1400)_wake();}catch(e){}}window.addEventListener('resize',chk);document.addEventListener('pointerdown',chk,{passive:true});document.addEventListener('click',chk,true);var hb=document.createElement('div');hb.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none;animation:wtHb 2s linear infinite';document.body.appendChild(hb);hb.addEventListener('animationiteration',chk);hb.addEventListener('webkitAnimationIteration',chk);try{if(window.ResizeObserver)new ResizeObserver(chk).observe(document.documentElement);}catch(e){}try{if(window.IntersectionObserver)new IntersectionObserver(chk).observe(document.getElementById('hdr'));}catch(e){}})();</script></body></html>

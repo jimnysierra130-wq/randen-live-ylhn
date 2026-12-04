@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="author" content="横田 尚也">
 <title>定期券払戻計算</title>
@@ -161,6 +161,17 @@ body{-webkit-text-size-adjust:100%;}
 .tkp .ks{font-size:10px;}
 .dtot td,.dtot th{white-space:nowrap;}
 @media(max-width:520px){.dtot{font-size:11px;}.dtot td,.dtot th{padding:2px 3px;}.tcalc{font-size:12px;}}
+/* ── 2026-12-05 総点検 ── */
+@media(max-width:600px){.tkp{grid-template-columns:repeat(2,minmax(0,1fr));}.dtot{font-size:11px;}.dtot td,.dtot th{padding:2px 3px;}.tcalc{font-size:12px;}}/* 利用者のiPhoneは表示75%＝幅524px。従来の境目520pxを4px超えて4列のまま語の途中で折れていた */
+#sDis .seg{font-size:12px;padding:3px 9px;color:#607d8b;border-color:#b0bec5;}/* 特割の切替が小さく薄く見落としやすかった */
+#sDis .seg.on[data-v="0"]{color:#37474f;background:#e3e8eb;border-color:#b0bec5;}
+.ihd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+#bClr{margin-left:auto;font-size:12px;font-weight:700;color:#546e7a;background:#fff;border:1px solid #b0bec5;border-radius:6px;padding:3px 10px;cursor:pointer;-webkit-user-select:none;user-select:none;}
+#bClr:active{background:#eceff1;}
+#dWarn{display:none;margin-top:5px;border:1.5px solid #c62828;background:#fdecea;color:#b71c1c;border-radius:6px;padding:4px 8px;font-size:12.5px;font-weight:700;line-height:1.5;}
+#dWarn u{cursor:pointer;color:#0d47a1;margin-left:6px;white-space:nowrap;}
+#hint0{color:#607d8b;font-size:13px;font-weight:700;text-align:center;padding:14px 8px;border:1.5px dashed #b0bec5;border-radius:10px;background:#fafcfc;}
+@media(max-width:700px){.seg{padding:9px 3px;font-size:14px;}#sDis .seg{padding:5px 10px;font-size:12.5px;}.dy{padding:9px 0;font-size:14px;}.tkp .kl{font-size:11.5px;}.tkp .ks{font-size:11px;}.gchips{font-size:12px;}.dhint{font-size:12px;}.lbl{font-size:12px;}#calhd button{padding:9px 14px;}}/* iPhoneで押しやすく・読みやすく */
 </style>
 </head>
 <body>
@@ -168,7 +179,7 @@ body{-webkit-text-size-adjust:100%;}
 <div class="cols">
 <div class="colL">
 <div class="card inp">
-  <div class="ihd"><span class="itag">入力</span><span class="segs" id="sDis"><span class="seg on" data-v="0">通常の定期</span><span class="seg" data-v="1">障がい者割引（特割）</span></span></div>
+  <div class="ihd"><span class="itag">入力</span><span class="segs" id="sDis"><span class="seg on" data-v="0">通常の定期</span><span class="seg" data-v="1">障がい者割引（特割）</span></span><span id="bClr" title="次のお客様用に入力を最初の状態へ戻す">クリア</span></div>
   <div class="dhint" id="dHint" style="display:none;">対象＝<b>第1種・精神1級</b>のご本人、または<b>12歳未満の第2種・精神2〜3級</b>のご本人と、その介護者。券種・大人小児は<b>ご本人</b>の内容を選ぶ。介護者は<b>通勤定期（大人）</b>で、本人分と<b>同時に</b>払い戻す。ご本人が小児の定期は割引なし（通常額）。<b>第2種・精神2〜3級で12歳以上</b>のご本人は特割なし＝通常の定期で計算。ご本人が6歳未満（定期券なし）・<b>介護者が小児</b>・介護者2人の場合は運輸課へ。</div>
   <div class="lbl">券　種</div>
   <div class="segs" id="sKind">
@@ -191,10 +202,12 @@ body{-webkit-text-size-adjust:100%;}
     <div class="dbox" id="dSt"><div class="t">使用開始日</div><div class="v empty">タップして選択</div></div>
     <div class="dbox" id="dPb"><div class="t">払戻日</div><div class="v empty">タップして選択</div></div>
   </div>
+  <div id="dWarn"></div>
 </div>
 
 </div>
 <div class="colR">
+<div id="hint0">使用開始日を選ぶと、ここに払戻額と計算の根拠が出ます</div>
 <div class="card res" id="result" style="display:none;">
   <div class="tkp" id="rKp"></div>
   <div class="gtot"><span class="k">払戻額</span><span class="v" id="rRefund"></span></div>
@@ -216,7 +229,8 @@ body{-webkit-text-size-adjust:100%;}
 <table><tr><th style="width:30%">時期</th><th>払戻額</th></tr>
 <tr><td class="k">使用開始前</td><td>未使用のため<b>手数料500円のみ</b>差引き</td></tr>
 <tr><td class="k">開始後7日以内</td><td>発売額 －（経過乗車日数×往復普通運賃）－ 手数料500円<br>※開始日・払戻日とも1日として数える</td></tr>
-<tr><td class="k">8日目以降</td><td>発売額 －（使用月数に応じた定期運賃）－ 手数料500円<br>※1か月を1日でも超えれば翌月扱い（月単位の販売契約のため）<br>※<span class="y">1か月定期は8日目以降払戻なし</span></td></tr></table>
+<tr><td class="k">8日目以降</td><td>発売額 －（使用月数に応じた定期運賃）－ 手数料500円<br>※1か月を1日でも超えれば翌月扱い（月単位の販売契約のため）<br>※<span class="y">1か月定期は8日目以降払戻なし</span></td></tr>
+<tr><td class="k">月末開始（1/31開始等）</td><td>応当日がない月は<b>月末満了</b>として計算済み（券面表示の満了日が正＝結果②の通用期間と同じか確認）</td></tr></table>
 <h3>③ 使用月数に応じた定期運賃（8日目以降の差引額）</h3>
 <table class="c"><tr><th>使用月数</th><th>差し引く定期運賃</th></tr>
 <tr><td>1か月</td><td>1か月運賃</td></tr>
@@ -229,7 +243,7 @@ body{-webkit-text-size-adjust:100%;}
 <li>精算書・実績一覧表を出力し、詳細を記入して報告する</li></ul>
 <h3>⑤ 本ツールの対象外</h3>
 <table><tr><td class="k">重複購入・死亡による払戻</td><td>旬数計算（マニュアル1-3③）＝運輸課扱い</td></tr>
-<tr><td class="k">応当日がない月末開始<br>（1/31開始等）</td><td>月末満了として計算（券面表示の満了日が正）</td></tr></table>
+</table>
 <h3>⑥ 運賃（現行・2023年4月1日改定）</h3>
 <table class="c"><tr><th>種別</th><th>1か月</th><th>3か月</th><th>6か月</th></tr>
 <tr><td>通勤 大人</td><td>8,500</td><td>24,230</td><td>45,900</td></tr>
@@ -272,7 +286,7 @@ function calcRefund(p){ // {kind,age,per,st,pb,how}
   var idx={1:0,3:1,6:2}[p.per], f=p.fares||FARES[p.kind][p.age]; /* p.fares/p.rt＝障がい者割引（特割）用の差し替え */
   var price=f[idx], p1=f[0], p3=f[1];
   var e0=addMonths(p.st,p.per);
-  var end=(e0.getDate()!==p.st.getDate())?e0:new Date(e0.getTime()-86400000);
+  var end=(e0.getDate()!==p.st.getDate())?e0:new Date(e0.getFullYear(),e0.getMonth(),e0.getDate()-1);
   var FEE=(p.how==='corp')?0:500;                                  /* 自社都合＝手数料のみ免除（計算は通常どおり・全額払戻ではない） */
   var FT1=(p.how==='corp')?'':'＋手数料500円';
   var FT2=(p.how==='corp')?'':'＋500円';
@@ -320,12 +334,17 @@ seg('sDis','dis',function(v){return +v;});seg('sKind','kind');seg('sAge','age');
 
 var calTarget=null,calBase=null;
 var today=new Date();today.setHours(0,0,0,0);
-function openCal(target){calTarget=target;
+/* 2026-12-05 画面を開いたまま日付が変わると払戻日が前日のまま残り、払戻額が変わっていた（例：1か月定期の7日目4,500円→8日目0円）。今日を取り直し、払戻日を自分で選んでいない間は今日に追従させる */
+var pbManual=false;
+function syncToday(){var n=new Date();n.setHours(0,0,0,0);if(!sameD(n,today))today=n;if(!pbManual&&!sameD(state.pb,today))state.pb=new Date(today.getTime());}
+function setSeg(id,v){document.getElementById(id).querySelectorAll('.seg').forEach(function(x){x.classList.toggle('on',String(x.dataset.v)===String(v));});}
+function openCal(target){syncToday();calTarget=target;
   var cur=state[target]||today;
   calBase=new Date(cur.getFullYear(),cur.getMonth(),1);
   drawCal();
   document.getElementById('calov').classList.add('on');
-  document.getElementById('cal').classList.add('on');}
+  document.getElementById('cal').classList.add('on');
+  try{var k=document.querySelector('#calbody .dy.pick')||document.querySelector('#calbody .dy.today');if(k){var mo=k.closest('.mon'),bd=document.getElementById('calbody');bd.scrollTop=Math.max(0,mo.offsetTop-bd.offsetTop-8);}}catch(e){}}/* 開いた時に選択中の月（無ければ今月）が見える位置へ */
 function closeCal(){document.getElementById('calov').classList.remove('on');
   document.getElementById('cal').classList.remove('on');}
 function drawCal(){
@@ -360,16 +379,29 @@ function drawCal(){
 }
 document.getElementById('calbody').addEventListener('click',function(e){
   var t=e.target.closest('.dy');if(!t||!t.dataset.ymd)return;
-  state[calTarget]=new Date(+t.dataset.ymd);closeCal();render();});
+  state[calTarget]=new Date(+t.dataset.ymd);if(calTarget==='pb')pbManual=!sameD(state.pb,today);closeCal();render();});
 document.getElementById('cPrev').onclick=function(){calBase=new Date(calBase.getFullYear(),calBase.getMonth()-1,1);drawCal();};
 document.getElementById('cNext').onclick=function(){calBase=new Date(calBase.getFullYear(),calBase.getMonth()+1,1);drawCal();};
 document.getElementById('cClose').onclick=closeCal;
 document.getElementById('calov').onclick=closeCal;
 document.getElementById('dSt').onclick=function(){openCal('st');};
 document.getElementById('dPb').onclick=function(){openCal('pb');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCal();});
+document.getElementById('bClr').onclick=function(){state.dis=0;state.kind='tsukin';state.age='adult';state.per=6;state.how='cust';state.st=null;pbManual=false;state.pb=new Date(today.getTime());
+  setSeg('sDis',0);setSeg('sKind','tsukin');setSeg('sAge','adult');setSeg('sPer',6);setSeg('sHow','cust');render();window.scrollTo(0,0);};
+document.getElementById('dWarn').addEventListener('click',function(e){if(e.target&&e.target.tagName==='U'){pbManual=false;render();}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
+window.addEventListener('focus',function(){render();});
+setInterval(function(){var n=new Date();n.setHours(0,0,0,0);if(!sameD(n,today))render();},30000);
 
 function render(){
+  syncToday();
   document.getElementById('dHint').style.display=state.dis?'':'none';
+  var _w=[],_md=function(d){return (d.getMonth()+1)+'/'+d.getDate();};
+  if(state.pb&&!sameD(state.pb,today))_w.push('⚠ 払戻日が'+(state.pb>today?'未来の日付です':'今日ではありません')+'（今日は'+_md(today)+'）<u>今日にする</u>');
+  if(state.st&&state.pb&&state.pb<state.st)_w.push('⚠ 払戻日が使用開始日より前です＝「未使用」として計算しています。日付の入れ違いではありませんか');
+  var _we=document.getElementById('dWarn');_we.innerHTML=_w.join('<br>');_we.style.display=_w.length?'block':'none';
+  document.getElementById('hint0').style.display=(state.st&&state.pb)?'none':'';
   var vs=document.querySelector('#dSt .v'),vp=document.querySelector('#dPb .v');
   vs.textContent=state.st?fmt(state.st):'タップして選択';vs.className='v'+(state.st?'':' empty');
   vp.textContent=state.pb?fmt(state.pb):'タップして選択';vp.className='v'+(state.pb?'':' empty');
@@ -394,13 +426,13 @@ function render(){
   var md2=function(d){return (d.getMonth()+1)+'/'+d.getDate();};
   var rest=Math.round((r.end-state.pb)/86400000);
   var kp=[['① 定期券',dis?'本人＋介護者 2枚':KL,dis?(state.per+'か月・発売額 計'+YEN(SUM('price'))):'発売額 '+YEN(r.price)],
-    ['② 通用期間',md2(state.st)+'〜'+md2(r.end),out?'期間外':(pre?'まだ使用開始前':'満了まであと'+rest+'日')],
+    ['② 通用期間',(state.st.getFullYear()!==r.end.getFullYear()?state.st.getFullYear()+'/'+md2(state.st)+'〜'+r.end.getFullYear()+'/'+md2(r.end):md2(state.st)+'〜'+md2(r.end)),out?'期間外':(pre?'まだ使用開始前':'満了まであと'+rest+'日')],
     ['③ 使った期間',pre?'未使用':(out?'—':r.days+'日（'+(r.days<=7?'7日以内':r.months+'か月目')+'）'),pre||out?'':md2(state.st)+'〜'+md2(state.pb)],
     ['④ 判定',hj,out?'':(r.fee>0?'手数料500円'+(dis?'×2枚':''):'手数料なし（自社都合）')]];
   var kpe=document.getElementById('rKp');kpe.className='tkp'+(out?' ng':'');
   kpe.innerHTML=kp.map(function(x){return '<div><span class="kl">'+x[0]+'</span><span class="kv">'+x[1]+'</span>'+(x[2]?'<span class="ks">'+x[2]+'</span>':'')+'</div>';}).join('');
   document.getElementById('rRefund').textContent=YEN(SUM('refund'))+(dis?'（2枚合計）':'');
-  document.getElementById('rMsg').textContent=dis?'':r.msg;
+  document.getElementById('rMsg').textContent=(dis||out)?'':r.msg;/* 通用期間外の時は下の1文だけにする（同じ意味の文が2つ並んでいた） */
   var Y=function(n){return n.toLocaleString('ja-JP')+'円';};
   var md=function(d){return (d.getMonth()+1)+'/'+d.getDate();};
   var feeT=(r.fee>0?'手数料500円':''), cE=document.getElementById('rCalc'), tE=document.getElementById('rTbl');
@@ -428,11 +460,11 @@ function render(){
       +T.map(function(t){return '<div>'+NM(t)+Y(t.r.price)+' －（'+CL(n,t.f)+(t.r.fee>0?' ＋ 手数料500円':'')+'）'+TL(t)+(dis?'':' を払い戻し')+'</div>';}).join('')+END;
     var rows=Math.max(state.per-1,n,1), h='<table class="ttbl"><tr><th>使用月数</th><th>使用開始日からの期間</th><th>払い戻し金額</th></tr>';
     for(var k=1;k<=rows;k++){
-      var e0=addMonths(state.st,k), b0=(e0.getDate()!==state.st.getDate())?e0:new Date(e0.getTime()-86400000), part=(b0>state.pb); /* 月末開始は月末満了（calcRefundと同じ） */
+      var e0=addMonths(state.st,k), b0=(e0.getDate()!==state.st.getDate())?e0:new Date(e0.getFullYear(),e0.getMonth(),e0.getDate()-1), part=(b0>state.pb); /* 月末開始は月末満了（calcRefundと同じ） */
       var per=(k<=n)?md(state.st)+'〜'+md(part?state.pb:b0)+(part?'<br>（'+k+'か月目の途中）':''):'';
       var hit=(k===n);
       h+='<tr'+(hit?' class="hit"':(k<n?' class="used"':''))+'><td>'+k+'か月'+(hit?' ◀':'')+'</td><td>'+per+'</td><td>定期運賃 －（'+lab(k)+(r.fee>0?'＋手数料500円':'')+'）'
-        +(hit?T.map(function(t){return '<br><b>'+(t.nm?t.nm+' ':'')+'＝'+Y(t.r.price)+'－'+Y(AM(k,t.f)+t.r.fee)+'＝'+Y(t.r.refund)+'</b>';}).join(''):'')+'</td></tr>';}
+        +(hit?T.map(function(t){return '<br><b>'+(t.nm?t.nm+' ':'')+'＝'+Y(t.r.price)+'－'+Y(AM(k,t.f)+t.r.fee)+'＝'+Y(t.r.refund)+(t.r.price-AM(k,t.f)-t.r.fee<0?'（マイナスのため0円）':'')+'</b>';}).join(''):'')+'</td></tr>';}
     h+='</table><div class="tnote">定期券は月単位の発売＝使用月数は1日でも1か月に切上げ'+(state.per===1?'／<b>1か月定期は8日目以降払い戻し不可</b>':'')+'</div>';
     tE.innerHTML=h;
   }
@@ -451,7 +483,9 @@ function render(){
   bars=bars.filter(function(b){return b.v>0;});
   document.getElementById('rBar').innerHTML=bars.map(function(b){return '<div style="flex:'+b.v+';background:'+b.c+';"></div>';}).join('');
   var capped=T.some(function(t){return t.r.refund===0&&t.r.ded+t.r.fee>t.r.price;});
-  document.getElementById('rChips').innerHTML=out?'':(capped?'<span style="color:#90a4ae">（帯は発売額の範囲で表示＝発売額を超える差引・手数料は含まない）</span><br>':'')+'発売額 '+YEN(r.price)+' のうち '+bars.map(function(b){return '<span class="gc '+b.k+'">'+b.n+' '+YEN(b.v)+'</span>';}).join('');
+  /* 2026-12-05 文字の内訳は実額で出す（従来は帯に合わせて切り詰めた額＝「手数料320円」等が出ていた）。帯の長さだけ発売額の範囲に収める */
+  var chips=out?[]:[{k:'tr',n:'払戻',v:r.refund},{k:'td',n:'差引',v:r.ded},{k:'tf',n:'手数料',v:r.fee}].filter(function(b){return b.v>0;});
+  document.getElementById('rChips').innerHTML=out?'':'発売額 '+YEN(r.price)+(capped?' に対し ':' のうち ')+chips.map(function(b){return '<span class="gc '+b.k+'">'+b.n+' '+YEN(b.v)+'</span>';}).join('')+(capped?'<br><span style="color:#607d8b">（'+(r.refund>0?'0円の1枚は差引＋手数料が発売額を超えるため':'差引＋手数料が発売額を超えるため払戻なし')+'。帯は発売額の範囲で表示）</span>':'');
 }
 render();
 })();}

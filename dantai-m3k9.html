@@ -913,12 +913,13 @@ function garoon(px){
   /* 書き出し（2026-11-29 ユーザー指示）：団体タブ＝団体／貸切タブ＝貸切 */
   var _kari=!!document.querySelector('#'+px+'GKari .gch.on');L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の'+(_kari?'仮予約':'予約')+'が入りました。'); /* 2026-12-04 仮予約のボタンを押した時は書き出しも「仮予約」 */L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
-  L.push('【団体名】　'+_sama((v('GNm').trim()+' '+((document.getElementById(px+'GGrd')||{value:''}).value.trim())).trim())); /* 学校名＋学年（2026-12-02 欄を2つに分割） */
+  /* 2026-12-05 ユーザー決定＝団体の文面は文例の形：【乗車日】【団体名／学校名】【代表者】【人数】（種別・参考運賃はその下）【乗車区間】【支払い】（領収書はその下）【備考】。貸切は従来どおり */
+  L.push(((px==='g'&&(st.gKind==='gakusei'||/学校|学園|保育|幼稚園|こども園|児童館/.test(v('GNm'))))?'【学校名】':'【団体名】')+'　'+_sama((v('GNm').trim()+' '+((document.getElementById(px+'GGrd')||{value:''}).value.trim())).trim())); /* 学校名＋学年（2026-12-02 欄を2つに分割） */
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+[v('GRp').trim()?_sama(v('GRp')):'',v('GTel').trim()?'TEL '+v('GTel').trim():''].filter(Boolean).join('　'));
   if(px==='g'&&GD){var d=GD;
-    L.push('【種　別】　'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk'));
+    var _syu=GIND+'種別：'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk');
     NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 障がい者本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
-    if(document.querySelector('#gNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');
+    if(document.querySelector('#gNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');NIN.push(_syu);
   }
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');NIN.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');}
   var rtOn=(px==='g')?(st.gOw===2):(st.kKt>=2),rw=document.getElementById(px+'GB1').closest('.grrt');if(rw)rw.style.display=rtOn?'':'none'; /* 片道は復路の行を隠す（2026-11-29） */
@@ -957,10 +958,10 @@ function garoon(px){
   /* 見出しは「11:07発と11:17発に分かれて乗車」（2026-12-01 ユーザー指示） */
   var _hd=function(L){var G=_grp(L);if(G.length<2)return ' ';var t=G.map(function(x){return x[0]?x[0]+'発':'時刻未定';});
     return '（'+(t.length===2?t.join('と'):t.slice(0,-1).join('・')+'と'+t[t.length-1])+'に分かれて乗車）\n'+GIND+'　　 ';};
-  if(r1||r2)L.push('【乗車区間】　'+(r1?'往路'+_hd('A')+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路'+_hd('B')+r2:''));
+  var _kukan=(r1||r2)?('【乗車区間】　'+(r1?'往路'+_hd('A')+r1:'')+(r1&&r2?'\n'+GIND:'')+(r2?'復路'+_hd('B')+r2:'')):'';if(px==='k'&&_kukan)L.push(_kukan);
   L=L.concat(NIN);
   if(px==='g'&&GD){var d=GD;
-    L.push('【運　賃】　【参考】総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
+    L.push(GIND+'【参考】総額 '+YEN(d.TT)+'（'+(d.rate>0?d.KN+'・'+d.rate+'割引・無賃'+d.muchin+'名':'団体扱いなし＝通常運賃')+(d.pairK>0?'・障がい者5割引':'')+'・'+(d.ow===1?'片道':'往復')+'）');
     /* 内訳の金額と注意書き（2026-11-30 ユーザー指示：括弧内にも金額／人数変更の場合は変更あり） */
     /* 内訳は1項目1行で縦にそろえる（2026-12-01 ユーザー指示「横に伸びて見にくい」）。見出しは全角4文字幅にそろえる */
     var LB=function(t){while(t.length<4)t+='　';return GIND+'　'+t+'　';},bd=[];
@@ -973,6 +974,7 @@ function garoon(px){
     var rc=[];if(d.aA>0)rc.push('大人 '+YEN(d.aA)+(d.adj>0&&d.adA>0?'（端数調整'+d.adj+'円含む）':''));if(d.aC>0)rc.push('小児 '+YEN(d.aC)+(d.adj>0&&d.adA===0?'（端数調整'+d.adj+'円含む）':''));if(d.aS>0)rc.push('障がい者 '+YEN(d.aS));
     /* 運賃欄に領収書の記載はしない（2026-11-29 ユーザー指示）＝領収書の希望は備考のボタンで */
   }
+  if(px==='g'&&_kukan)L.push(_kukan);
   if(px==='k'&&KD){var k=KD,r=k.r2;
     /* 2026-12-04 ユーザー指示＝料金に具体的に書く（何の・いくつ・×何両）、備考は料金に出ない具体的な内容だけ（重複をなくす） */
     var XG=function(v){return k.ry>1?YEN(v/k.ry)+'×'+k.ry+'両':'';},PR=function(a){a=a.filter(Boolean);return a.length?'（'+a.join('・')+'）':'';};
@@ -982,7 +984,7 @@ function garoon(px){
     var op=r.optParts||{};if(op.tb)pt.push('テーブル '+YEN(op.tb)+'（3,000円×'+k.tb+'台）');if(op.on)pt.push('音響 '+YEN(op.on)+PR([XG(op.on)]));else if(k.op.on&&op.gd)pt.push('音響 0円（ガイド電車に含む）');if(op.hm)pt.push('ヘッドマーク '+YEN(op.hm)+(k.ry>1?'（2両でも1件）':''));if(op.gd)pt.push('ガイド電車 '+YEN(op.gd)+PR([XG(op.gd)]));if(op.pm)pt.push('プレミアム（車両指定） '+YEN(op.pm)+PR([XG(op.pm)]));
     L.push('【料　金】　【参考】合計 '+YEN(r.sum)+'\n'+pt.map(function(x){return GIND+'　'+x;}).join('\n')); /* 内訳は1項目1行（2026-12-01） */if(document.querySelector('#kNchg .gch.on'))L.push(GIND+'★人数・オプション変更の場合は金額変更あり'); /* 2026-12-04 ★に統一 */
   }
-  L.push('【支払方法】　'+v('GPay'));
+  L.push((px==='g'?'【支払い】　':'【支払方法】　')+v('GPay'));
   /* 【領収書】＝支払方法の下に独立した項目（2026-12-01 ユーザー指示）。選んだ分け方で各領収書の金額まで出す（計算欄の「領収書の書き方」と同じ計算） */
   var rv=(document.getElementById(px+'GRcpt')||{value:''}).value.trim();
   if(rv){var rt=rv;
@@ -998,7 +1000,7 @@ function garoon(px){
         if(hn>0)P.push('障がい者本人'+(q.adD&&q.chD?'（大人'+YEN(q.adD*q.ua)+'・小児'+YEN(q.chD*q.uc)+'）':q.adD?'（大人）':'（小児）')+YEN(hn));
         rt=P.length+'枚（'+P.join('／')+'）';}}
     if(/^0枚/.test(rt))rt=rv; /* 金額が1つも無い時は選んだ文言のまま */
-    L.push('【領収書】　'+rt);}
+    L.push(px==='g'?(GIND+'領収書：'+rt):('【領収書】　'+rt));}
   /* 備考＝項目ごとに「・」で1行ずつ（2026-12-01 ユーザー指示「ごちゃごちゃしているので分かりやすく」）
      並び＝雨天→貸切の内容→連絡→検討中・未定→領収書→自由記入→処理済（台帳記載済は最後） */
   var rn=v('GRain').trim(), BL=[];

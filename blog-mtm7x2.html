@@ -69,7 +69,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hiragino Kaku Go
 @media(max-width:640px){.thumb{width:86px;height:58px}.name{font-size:12.5px}.prev .big{width:100%;max-height:220px}}
 /* ── 2026-12-05 総点検 ── */
 html:not(.jsr) .card[data-c="adimg"],html:not(.jsr) .card[data-c="admov"],html:not(.jsr) .card[data-c="pcolle"],html:not(.jsr) .card[data-c="myfans"],html:not(.jsr) .card[data-c="tabelog"]{display:none}/* 開いた直後の約1〜2秒、絞り込み前の全カード（食べログ一覧ほか）が先に見えていた＝最初の描画から隠す */
-.card{content-visibility:auto;contain-intrinsic-size:auto 160px}/* 画面外のカードの描画を後回しにして軽くする（約1,100枚・iPhone相当で操作可能まで1.7〜2.1秒→0.7〜0.9秒） */
+/* content-visibility は入れない＝再読み込み後の位置が数百〜千pxずれた（読みかけの場所が狂う）ため取りやめ 2026-12-05 */
 .cn{font-size:.8em}/* Newバッジが縮まず、PC（幅1200〜1536）でチップが2段になっていた */
 @media(pointer:coarse){#q{font-size:16px !important}}/* iPhoneは16px未満の入力欄で画面が拡大される */
 </style>
@@ -7310,7 +7310,7 @@ html:not(.jsr) .card[data-c="adimg"],html:not(.jsr) .card[data-c="admov"],html:n
 var q='';var cat='all';var qs=[];
 /* 2026-12-05 検索：入力だけ小文字にして比べていたため、英大文字を含む語が1件も当たらなかった（Kyotopi 0件・YouTube 2件/96枚）。両側を同じ形にそろえ、ブログ名・題名も対象に。空白区切り＝すべて含むもの */
 function _nz(s){s=String(s||'');try{s=s.normalize('NFKC');}catch(e){}return s.toLowerCase().replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});}
-function _qm(cd){if(!qs.length)return true;var t=cd._t||(cd._t=_nz((cd.dataset.txt||'')+' '+(cd.textContent||'')));for(var i=0;i<qs.length;i++){if(t.indexOf(qs[i])<0)return false;}return true;}
+function _qm(cd){if(!qs.length)return true;var t=cd._t||(cd._t=_nz((cd.dataset.txt||'')+' '+[].map.call(cd.querySelectorAll('.bnm,.name,.cat'),function(x){return x.textContent;}).join(' ')));for(var i=0;i<qs.length;i++){if(t.indexOf(qs[i])<0)return false;}return true;}
 var SEP=['adimg','admov','pcolle','myfans','tabelog'];
 var ADALL=['adimg','admov','pcolle','myfans'];
 function inAll(c){return SEP.indexOf(c)<0}

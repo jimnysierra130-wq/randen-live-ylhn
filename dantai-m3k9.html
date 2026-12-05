@@ -943,9 +943,12 @@ function garoon(px){
     var _km=(window.KAHI&&_ymd&&_ymd>=_td&&_ymd<=KAHI.until)?KAHI.m[_ymd]:'';
     if(_km==='x')wx.push('⚠ この日は連結運行・行事等で貸切の受付不可の日です（台帳で確認）。');else if(_km==='f')wx.push('⚠ この日は貸切が2件入っており満です（1日2件まで）。');
     if(_ymd&&window.KAHI&&_ymd>KAHI.until)wx.push('※ この日は受付可否の表（'+KAHI.until.replace(/-/g,'/')+'まで）の範囲外です。台帳で確認してください。');
-    if(_ymd&&TM.test(_dep)&&v('GA1').trim()==='四条大宮'){var _dm=+_dep.slice(0,2)*60+(+_dep.slice(3)),_dd=window.jkAutoDia?window.jkAutoDia(_ymd):'';
-      if(_dd==='平日'&&_dm>=890&&_dm<=950)wx.push('⚠ 平日ダイヤは四条大宮14:50頃〜15:50頃の発車は貸切不可の時間帯です。');
-      if(_dd==='休日'&&_dm>=770&&_dm<=830)wx.push('⚠ 土日・休日ダイヤは四条大宮12:50頃〜13:50頃の発車は貸切不可の時間帯です。');
+    /* 四条大宮の発車・到着のどちらかが時間帯にかかれば知らせる（早見表＝四条大宮の1・2番線を使用するため貸切不可）。駅名は「四条大宮駅」と打っても同じ */
+    var _dd=(_ymd&&window.jkAutoDia)?window.jkAutoDia(_ymd):'',_isS=function(x){return (x||'').trim().replace(/駅$/,'')==='四条大宮';},_hit='';
+    if(_dd)[['GA1','GA3','発'],['GA2','GA4','着']].concat((st.kKt>=2)?[['GB1','GB3','発'],['GB2','GB4','着']]:[]).forEach(function(q){var t=v(q[1]);if(_hit||!_isS(v(q[0]))||!TM.test(t))return;var m=+t.slice(0,2)*60+(+t.slice(3));
+      if((_dd==='平日'&&m>=890&&m<=950)||(_dd==='休日'&&m>=770&&m<=830))_hit=t+q[2];});
+    if(_hit)wx.push(_dd==='平日'?'⚠ 平日ダイヤは四条大宮14:50頃〜15:50頃は貸切不可の時間帯です（四条大宮 '+_hit+'）。':'⚠ 土日・休日ダイヤは四条大宮12:50頃〜13:50頃は貸切不可の時間帯です（四条大宮 '+_hit+'）。');
+    if(_ymd&&TM.test(_dep)&&_isS(v('GA1'))){var _dm=+_dep.slice(0,2)*60+(+_dep.slice(3));
       if(_dd==='平日'&&_dm>=240&&_dm<628)wx.push('⚠ 平日ダイヤの朝は四条大宮10:28以降の発車から受付できます。');
       if(_dd==='休日'&&_dm>=240&&_dm<628)wx.push('※ 土日・休日ダイヤの朝の受付開始時刻は運輸課で確認してください。');
       if(_dm>=1260||_dm<240)wx.push('※ 夜間は概ね21時頃までの乗車が目安です（可否は運輸課で確認）。');}}

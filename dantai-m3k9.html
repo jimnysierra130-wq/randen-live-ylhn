@@ -911,14 +911,14 @@ function garoon(px){
   /* 並び＝乗車日→団体名→代表者→種別→乗車区間→人数→運賃(料金)→支払方法→備考（2026-12-01 ユーザー指定で区間と人数を入替） */
   var NIN=[];
   /* 書き出し（2026-11-29 ユーザー指示）：団体タブ＝団体／貸切タブ＝貸切 */
-  var _kari=!!document.querySelector('#'+px+'GKari .gch.on');L.push('お疲れ様です。'+(px==='k'?'貸切':'団体')+'の'+(_kari?'仮予約':'予約')+'が入りました。'); /* 2026-12-04 仮予約のボタンを押した時は書き出しも「仮予約」 */L.push('');
+  var _kari=!!document.querySelector('#'+px+'GKari .gch.on');var _rk0=(px==='g')?v('GRk').trim():'';L.push('お疲れ様です。'+(px==='k'?'貸切':(/団体$/.test(_rk0)?_rk0:'団体'))+'の'+(_kari?'仮予約':'予約')+'が入りました。'); /* 2026-12-06 ユーザー指示＝団体タブは乗車種別（混乗団体・貸切団体）を書き出しに使う。「その他」等は従来どおり「団体」 */ /* 2026-12-04 仮予約のボタンを押した時は書き出しも「仮予約」 */L.push('');
   L.push('【乗車日】　'+_wd(v('GDt')));
   /* 2026-12-05 ユーザー決定＝団体の文面は文例の形：【乗車日】【団体名／学校名】【代表者】【人数】（種別・参考運賃はその下）【乗車区間】【支払い】（領収書はその下）【備考】。貸切は従来どおり */
   L.push(((px==='g'&&(st.gKind==='gakusei'||/学校|学園|保育|幼稚園|こども園|児童館/.test(v('GNm'))))?'【学校名】':'【団体名】')+'　'+_sama((v('GNm').trim()+' '+((document.getElementById(px+'GGrd')||{value:''}).value.trim())).trim())); /* 学校名＋学年（2026-12-02 欄を2つに分割） */
   if(v('GRp').trim()||v('GTel').trim())L.push('【代表者】　'+[v('GRp').trim()?_sama(v('GRp')):'',v('GTel').trim()?'TEL '+v('GTel').trim():''].filter(Boolean).join('　'));
   if(px==='g'&&GD){var d=GD;
     var _syu=GIND+'種別：'+(d.rate>0?d.KN.replace('団体',''):'団体扱いなし（24名以下＝通常運賃）')+'／'+v('GRk');
-    NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?'（うち障がい者割引 障がい者本人'+d.pairH+'名・介護者'+d.pairK+'名）':''));
+    NIN.push('【人　数】　大人'+d.ad+'名　小児'+d.ch+'名　計'+(d.ad+d.ch)+'名'+(d.pairK>0?(function(q){var h=[],k=[];if(q.adD)h.push('大人'+q.adD+'名');if(q.chD)h.push('小児'+q.chD+'名');if(q.hbD)h.push('6歳未満'+q.hbD+'名');if(q.kgAdU)k.push('大人'+q.kgAdU+'名');if(q.kgChU)k.push('小児'+q.kgChU+'名');return '（うち障がい者割引：障がい者本人 '+h.join('・')+'、介護者 '+k.join('・')+'）';})(d.sp):'') /* 2026-12-06 ユーザー指示＝障がい者本人・介護者にも大人・小児の別を書く */);
     if(document.querySelector('#gNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');NIN.push(_syu);
   }
   if(px==='k'&&KD){L.push('【種　別】　'+v('GRk')+'（'+KD.ry+'両・'+KD.kt+'）');NIN.push('【人　数】　'+KD.nn+'名');if(document.querySelector('#kNchg .gch.on'))NIN.push(GIND+'★人数は変更の可能性あり');}

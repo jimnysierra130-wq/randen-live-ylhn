@@ -350,13 +350,16 @@ function renderMap(){
     else if(p.st==='stop'||p.st==='rest'){hn=(p.line==='北野');kb=p.kb||'';anchor=(p.st==='rest')?(''+p.text).split(/ (?:休憩|出庫点検中)/)[0]:p.text;ind=(p.st==='rest')?'休':'停';da=(p.dir==='上り')?'▲':'▼';rtime=(p.st==='rest')?(p.rtime||''):'';shk=(p.st==='rest'&&p.shk)?1:0;}
     else continue;
     /* 2026-11-22 終点（四条大宮・嵐山・北野白梅町）に着いたら「停」ではなく次の発車（向きの矢印・発車時刻・次の列車番号・車番）を出す（ユーザー指示） */
-    var tdep='',dps=null;if(seg&&seg.at&&seg.dps!=null)dps=seg.dps;
+    var tdep='',dps=null,_xL=0;if(seg&&seg.at&&seg.dps!=null)dps=seg.dps;
     /* 2026-11-22 停車中は発車までの秒カウントダウン（ユーザー指示）。途中駅＝その駅の発車秒、行路の切れ目・終点＝次の行路の始発秒 */
     if(ind==='停'){var _rtL=ROUTE[d]&&ROUTE[d][s],_nl=null;if(_rtL&&_rtL.legs){for(var _q=0;_q<_rtL.legs.length;_q++){var _lq=_rtL.legs[_q],_oq=tmMin(_lq.ot);if(_lq.o===anchor&&_oq!=null&&_oq>=nm){_nl=_lq;break;}}}
       if(dps==null&&_nl)dps=(_nl.sp&&_nl.sp.length&&_nl.sp[0][2]!=null)?_nl.sp[0][2]:tmMin(_nl.ot)*60;
-      if((anchor==='四条大宮'||anchor==='嵐山'||anchor==='北野白梅町')&&_nl&&_nl.type!=='便乗'){tdep=_nl.ot;tr=_nl.tr;da=(_nl.dir==='上り')?'▲':'▼';typ=_nl.type||'営業';var _c2=car(_nl.tr);if(_c2)c=_c2;}}
+      if((anchor==='四条大宮'||anchor==='嵐山'||anchor==='北野白梅町')&&_nl&&_nl.type!=='便乗'){tdep=_nl.ot;tr=_nl.tr;da=(_nl.dir==='上り')?'▲':'▼';typ=_nl.type||'営業';var _c2=car(_nl.tr);if(_c2)c=_c2;}
+      /* 2026-12-07 ユーザー指示：本線から帷子ノ辻に着いて次が北野線（0591→0552等）なら、着いた時点で北野線の帷子ノ辻の枠へ移し次の発車を出す。逆（北野線→帷子ノ辻→本線）も着いた時点で本線の帷子ノ辻の枠へ。途中駅として帷子ノ辻に停まっているだけの電車・北野線内の折返しは対象外（直前の行路が別の線で帷子ノ辻着・次の発車まで30分以内のときだけ） */
+      if(anchor==='帷子ノ辻'&&_nl&&_rtL&&(tmMin(_nl.ot)-nm)<=30){var _nk=(_nl.line==='北野線'),_ja=false;for(var _q2=0;_q2<_rtL.legs.length;_q2++){var _lp=_rtL.legs[_q2],_dp=tmMin(_lp.dt);if(_lp!==_nl&&_lp.d==='帷子ノ辻'&&_lp.line!==_nl.line&&_dp!=null&&_dp<=nm+2&&_dp>=tmMin(_nl.ot)-30){_ja=true;break;}}
+        if(_ja){hn=_nk;_xL=1;da=(_nl.dir==='上り')?'▲':'▼';if(_nl.type!=='便乗'){tdep=_nl.ot;tr=_nl.tr;da=(_nl.dir==='上り')?'▲':'▼';typ=_nl.type||'営業';kb=(_nl.cpl?_nl.koubu:'');var _c3=car(_nl.tr);c=_c3||c;}}}}
     var _dst='';try{var _LL=ROUTE[d][s].legs;for(var _li=0;_li<_LL.length;_li++){if(_LL[_li].tr===tr){_dst=_LL[_li].d||'';break;}}}catch(e){}/* 2026-11-25 行き先（三角の横に略称） */
-    var r={sys:s,tr:tr,car:c,name:_nm,hn:hn,anchor:anchor,ind:ind,typ:typ,kb:kb,lo:(seg?seg.lo:''),lot:(seg?seg.lot:''),dir:(seg?seg.dir:(p.dir||'')),sline:(seg?seg.line:(p.line||'')),at:(seg?(seg.at||''):''),from:(seg?(seg.from||''):''),host:host,rear:rear,riders:null,vac:_vac,da:da,rtime:rtime,shk:shk,depban:(p.depban||''),wait:(p.wait||0),deptime:(p.deptime||''),tdep:tdep,dps:dps,dest:_dst};
+    var r={sys:s,tr:tr,car:c,name:_nm,hn:hn,anchor:anchor,ind:ind,typ:typ,kb:kb,lo:(seg?seg.lo:''),lot:(seg?seg.lot:''),dir:(seg?seg.dir:(p.dir||'')),sline:(_xL?(hn?'北野':'本線'):(seg?seg.line:(p.line||''))),at:(seg?(seg.at||''):''),from:(seg?(seg.from||''):''),host:host,rear:rear,riders:null,vac:_vac,da:da,rtime:rtime,shk:shk,depban:(p.depban||''),wait:(_xL?0:(p.wait||0)),deptime:(p.deptime||''),tdep:tdep,dps:dps,dest:_dst};
     recs.push(r);bySys[s]=r;}
   /* 2026-12-07 ユーザー指示：朝4時50分から、6時までに始発駅を出る電車（出庫）の枠を発車前から発車順に並べて出しておく（始発駅に「▼嵐山 5:30発」＋列車番号・車番・発車までのカウントダウン）。発車したら通常の走行表示に切り替わる */
   try{if(nm>=290&&nm<=360){var _fs=[];for(var _s0 in du){if(!du.hasOwnProperty(_s0)||bySys[_s0])continue;var _r0=ROUTE[d]&&ROUTE[d][_s0];if(!_r0||!_r0.legs||!_r0.legs.length)continue;var _L0=_r0.legs[0],_d0=(_L0.sp&&_L0.sp.length&&_L0.sp[0][2]!=null)?_L0.sp[0][2]:(tmMin(_L0.ot)!=null?tmMin(_L0.ot)*60:null);if(_d0==null)continue;_fs.push({s:_s0,L:_L0,dep:_d0});}

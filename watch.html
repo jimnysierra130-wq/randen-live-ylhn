@@ -358,12 +358,19 @@ function renderMap(){
     var _dst='';try{var _LL=ROUTE[d][s].legs;for(var _li=0;_li<_LL.length;_li++){if(_LL[_li].tr===tr){_dst=_LL[_li].d||'';break;}}}catch(e){}/* 2026-11-25 行き先（三角の横に略称） */
     var r={sys:s,tr:tr,car:c,name:_nm,hn:hn,anchor:anchor,ind:ind,typ:typ,kb:kb,lo:(seg?seg.lo:''),lot:(seg?seg.lot:''),dir:(seg?seg.dir:(p.dir||'')),sline:(seg?seg.line:(p.line||'')),at:(seg?(seg.at||''):''),from:(seg?(seg.from||''):''),host:host,rear:rear,riders:null,vac:_vac,da:da,rtime:rtime,shk:shk,depban:(p.depban||''),wait:(p.wait||0),deptime:(p.deptime||''),tdep:tdep,dps:dps,dest:_dst};
     recs.push(r);bySys[s]=r;}
+  /* 2026-12-07 ユーザー指示：朝5時から、その日の1本目・2本目の電車枠を発車前から出しておく（始発駅に「▼嵐山 5:30発」＋列車番号・車番・発車までのカウントダウン）。発車したら通常の走行表示に切り替わる */
+  try{if(nm>=300){var _fs=[];for(var _s0 in du){if(!du.hasOwnProperty(_s0)||bySys[_s0])continue;var _r0=ROUTE[d]&&ROUTE[d][_s0];if(!_r0||!_r0.legs||!_r0.legs.length)continue;var _L0=_r0.legs[0],_d0=(_L0.sp&&_L0.sp.length&&_L0.sp[0][2]!=null)?_L0.sp[0][2]:(tmMin(_L0.ot)!=null?tmMin(_L0.ot)*60:null);if(_d0==null)continue;_fs.push({s:_s0,L:_L0,dep:_d0});}
+    var _all=[];for(var _s1 in du){if(!du.hasOwnProperty(_s1))continue;var _r1=ROUTE[d]&&ROUTE[d][_s1];if(!_r1||!_r1.legs||!_r1.legs.length)continue;var _L1=_r1.legs[0],_d1=(_L1.sp&&_L1.sp.length&&_L1.sp[0][2]!=null)?_L1.sp[0][2]:(tmMin(_L1.ot)!=null?tmMin(_L1.ot)*60:null);if(_d1!=null)_all.push({s:_s1,dep:_d1});}
+    _all.sort(function(a,b){return a.dep-b.dep;});var _first2={};_all.slice(0,2).forEach(function(x){_first2[x.s]=1;});
+    _fs.forEach(function(f){if(!_first2[f.s]||sec>=f.dep)return;var _pp=sysPos(f.s,d,nm);if(_pp&&_pp.st!=='before'&&_pp.st!=='predep')return;var _nm0=(''+du[f.s]).replace('①','1').replace('②','2').replace('③','3');var L=f.L,kl=(L.line==='北野線'),an=L.o;
+      var r0={sys:f.s,tr:L.tr,car:car(L.tr),name:_nm0,hn:kl,onHon:(honN.indexOf(an)>=0),anchor:an,ind:'停',typ:L.type||'営業',kb:(L.cpl?L.koubu:''),lo:L.o,lot:L.ot,dir:L.dir,sline:(kl?'北野':'本線'),at:an,from:'',host:'',rear:(L.cpl?(L.rear||''):''),riders:null,vac:!isReal(_nm0),da:(L.dir==='上り')?'▲':'▼',rtime:'',shk:0,depban:'',wait:0,deptime:'',tdep:L.ot,dps:f.dep,dest:L.d||''};
+      recs.push(r0);bySys[f.s]=r0;});}}catch(_e1){}
   var merged={},_i;
   for(_i=0;_i<recs.length;_i++){var R=recs[_i];if(R.host&&bySys[R.host]){(bySys[R.host].riders=bySys[R.host].riders||[]).push({sys:R.sys,name:R.name});merged[R.sys]=1;}}
   for(_i=0;_i<recs.length;_i++){var R2=recs[_i];if(R2.rear&&bySys[R2.rear]&&!merged[R2.rear])merged[R2.rear]=1;}
   var restList=[],botList=[],waitList=[];
   for(_i=0;_i<recs.length;_i++){var R3=recs[_i];if(merged[R3.sys])continue;any=true;var sn=parseInt(R3.sys,10);
-    if(sn>=25&&sn<=27&&!R3.anchor){R3.showLoc=1;R3.noTap=1;botList.push(R3);}else if(R3.ind==='休'){R3.showLoc=1;restList.push(R3);}else if(R3.wait){R3.showLoc=1;waitList.push(R3);}else{if(sn>=25&&sn<=27)R3.noTap=1;var bk=R3.hn?kitB:honB;(bk[R3.anchor]=bk[R3.anchor]||[]).push(R3);}}
+    if(sn>=25&&sn<=27&&!R3.anchor){R3.showLoc=1;R3.noTap=1;botList.push(R3);}else if(R3.ind==='休'){R3.showLoc=1;restList.push(R3);}else if(R3.wait){R3.showLoc=1;waitList.push(R3);}else{if(sn>=25&&sn<=27)R3.noTap=1;var bk=(R3.hn&&!R3.onHon)?kitB:honB;(bk[R3.anchor]=bk[R3.anchor]||[]).push(R3);}}
   for(var _z=25;_z<=27;_z++){var _zs=''+_z;if(du[_zs]&&!bySys[_zs]){var _zn=(''+du[_zs]).replace('①','1').replace('②','2').replace('③','3');botList.push({sys:_zs,name:_zn,hn:false,ind:'',da:'',kb:'',typ:'営業',host:'',rear:'',riders:null,vac:!isReal(_zn),anchor:'',showLoc:0,noTap:1});}}
   botList.sort(function(a,b){return parseInt(a.sys,10)-parseInt(b.sys,10);});
   var note=any?'':'<div class="empty" style="padding:8px 8px 2px;">現在、運行中の電車はありません（路線図のみ表示）</div>';

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3">
 <meta name="robots" content="noindex,nofollow">
 <title>運転士表 Watch</title>
-<style>
+<style>.rjban{background:#d63031;color:#fff;border-radius:8px;padding:4px 6px;margin:2px 2px 6px;font-size:14px;line-height:1.3;text-align:center;}.rjban b{font-weight:400;font-size:15px;}
 :root{--bg:#000;--fg:#fff;--sub:#9aa4ac;--hon:#0a84ff;--kita:#ff9f0a;--card:#2a2e34;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;}
@@ -396,6 +396,10 @@ function renderMap(){
   return note+ladder(ord.hon,honB,'h','本線')+ladder(ord.kit,kitB,'k','北野線')+section(waitList,'次 帷子発')+section(restList,'休憩')+section(botList,'25〜27勤務');
 }
 function ovOpen(){var p=document.getElementById('pick'),d=document.getElementById('detail');return (p&&p.style.display==='block')||(d&&d.style.display==='flex');}
+/* 2026-12-12 ユーザー指示：年末の臨時電車（四条大宮23:30発→嵐山23:54着・担当は運転士表に無い）を、運転日の23:25〜23:56だけ一番上に1行で出す */
+var RJ_DAYS={'2026-12-18':1,'2026-12-19':1,'2026-12-25':1,'2026-12-26':1,'2026-12-27':1,'2026-12-28':1,'2026-12-29':1};
+var RJ_T=[['四条大宮',1410],['西院',1413],['西大路三条',1415],['山ノ内',1417],['嵐電天神川',1420],['蚕ノ社',1421],['太秦広隆寺',1423],['帷子ノ辻',1426],['有栖川',1428],['車折神社',1430],['鹿王院',1431],['嵐電嵯峨',1432],['嵐山',1434]];
+function _rjBan(){try{var ds=jstDateStr();if(!RJ_DAYS[ds])return '';var j=jstNow();var nm=j.getHours()*60+j.getMinutes()+j.getSeconds()/60;if(nm<1405||nm>1436)return '';var w;if(nm<1410)w='四条大宮 23:30発';else if(nm>=1434)w='嵐山 着';else{for(var i=0;i+1<RJ_T.length;i++){if(nm>=RJ_T[i][1]&&nm<RJ_T[i+1][1]){w=(nm<RJ_T[i][1]+0.01?RJ_T[i][0]:RJ_T[i][0]+'→'+RJ_T[i+1][0]);break;}}}return '<div class="rjban">臨時 四大23:30→嵐山23:54<br><b>'+(w||'')+'</b></div>';}catch(_e){return '';}}
 function render(){
   if(ovOpen())return;
   var j=jstNow();document.getElementById('clk').textContent=j.getHours()+':'+pad(j.getMinutes())+':'+pad(j.getSeconds());
@@ -408,7 +412,7 @@ function render(){
   if(scrolling&&!needScroll)return;
   lastSig=sig;
   var sc=document.scrollingElement||document.documentElement,sy=sc?sc.scrollTop:0;
-  document.getElementById('body').innerHTML=renderMap();_fitStops();
+  document.getElementById('body').innerHTML=_rjBan()+renderMap();_fitStops();
   if(needScroll){if(sc)sc.scrollTop=0;_rlOff();}
   else if(sc){sc.scrollTop=sy;}
   needScroll=false;
